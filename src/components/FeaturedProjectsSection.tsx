@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { projects, Project } from "../data/projects";
-import { Language, Translations } from "../lib/i18n";
+import { content, Language, Translations } from "../lib/i18n";
 import { SectionAnchorLink } from "./SectionAnchorLink";
 import { BeforeAfterSlider } from "./BeforeAfterSlider";
 
@@ -17,7 +17,7 @@ export function FeaturedProjectsSection({
   onSelectProject,
   onViewAllProjects,
 }: FeaturedProjectsSectionProps) {
-  const isDe = language === "de";
+  const ft = content[language].featuredProjectsSection;
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
@@ -49,17 +49,13 @@ export function FeaturedProjectsSection({
 
             <h2 className="font-sans text-2xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight leading-tight flex items-center">
               <span>
-                {isDe
-                  ? "Realisierte Bauvorhaben & Städtebau."
-                  : "Completed Architecture & Master Plans."}
+                {ft.heading}
               </span>
               <SectionAnchorLink sectionId="projects" language={language} />
             </h2>
 
             <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed">
-              {isDe
-                ? `Entdecken Sie unsere ${projects.length} realisierten Referenzprojekte — vom vorhabenbezogenen B-Plan bis zum energieeffizienten Gewerbe- und Wohnungsbau.`
-                : `Explore our ${projects.length} realized reference projects — from project-based zoning statutes to energy-efficient residential and commercial hubs.`}
+              {ft.subtitlePrefix} {projects.length} {ft.subtitleSuffix}
             </p>
           </div>
 
@@ -147,7 +143,7 @@ export function FeaturedProjectsSection({
                         {p.location[language]}
                       </span>
                       <span className="text-xs font-bold uppercase tracking-wider text-[#DC2626] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 shrink-0">
-                        <span>{isDe ? "Projekt ansehen" : "View Project"}</span>
+                        <span>{ft.viewProject}</span>
                         <span>→</span>
                       </span>
                     </div>
@@ -163,7 +159,7 @@ export function FeaturedProjectsSection({
           <button
             type="button"
             onClick={() => handleManualScroll("left")}
-            title={isDe ? "Nach links bewegen" : "Move left"}
+            title={ft.prevTitle}
             className="h-8 w-8 rounded-full bg-white hover:bg-zinc-100 text-zinc-600 border border-zinc-200 text-xs font-bold transition-all shadow-xs flex items-center justify-center cursor-pointer active:scale-95"
             aria-label="Previous"
           >
@@ -173,7 +169,7 @@ export function FeaturedProjectsSection({
           <button
             type="button"
             onClick={() => setIsPlaying(!isPlaying)}
-            title={isPlaying ? (isDe ? "Auto-Scroll pausieren" : "Pause scroll") : (isDe ? "Auto-Scroll starten" : "Start scroll")}
+            title={isPlaying ? ft.pauseTitle : ft.playTitle}
             className="h-8 w-8 rounded-full bg-white hover:bg-zinc-100 text-zinc-600 border border-zinc-200 text-xs font-bold transition-all shadow-xs flex items-center justify-center cursor-pointer active:scale-95"
             aria-label={isPlaying ? "Pause" : "Play"}
           >
@@ -183,7 +179,7 @@ export function FeaturedProjectsSection({
           <button
             type="button"
             onClick={() => handleManualScroll("right")}
-            title={isDe ? "Nach rechts bewegen" : "Move right"}
+            title={ft.nextTitle}
             className="h-8 w-8 rounded-full bg-white hover:bg-zinc-100 text-zinc-600 border border-zinc-200 text-xs font-bold transition-all shadow-xs flex items-center justify-center cursor-pointer active:scale-95"
             aria-label="Next"
           >
@@ -196,17 +192,13 @@ export function FeaturedProjectsSection({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1 max-w-2xl">
               <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#DC2626]">
-                {isDe ? "INTERAKTIVER PRAXISVERGLEICH" : "INTERACTIVE REAL-WORLD COMPARISON"}
+                {ft.interactiveBadge}
               </span>
               <h3 className="text-xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">
-                {isDe
-                  ? "Vom Rohbau zur Vollendung: Die Vorher-Nachher-Transformation"
-                  : "From Structural Shell to Reality: The Before & After Reveal"}
+                {ft.beforeAfterHeading}
               </h3>
               <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed">
-                {isDe
-                  ? "Erleben Sie realisierte Bauvorhaben im massiven Systemrohbau und anspruchsvollem Innenausbau. Bewegen Sie den Schieberegler interaktiv nach links und rechts."
-                  : "Experience delivered projects featuring precision structural components and interior design. Move the slider interactively left and right."}
+                {ft.beforeAfterDesc}
               </p>
             </div>
           </div>

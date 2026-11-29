@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { BlogPost, blogPosts } from "../data/blog";
-import { Language, Translations } from "../lib/i18n";
+import { content, Language, Translations } from "../lib/i18n";
 
 interface BlogDetailProps {
   post: BlogPost;
@@ -18,6 +19,8 @@ export function BlogDetail({
   onSelectPost,
   onBookConsultation,
 }: BlogDetailProps) {
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const extras = content[language].blogExtras;
   const others = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   const renderInline = (str: string) => {
@@ -111,7 +114,7 @@ export function BlogDetail({
 
             <div className="border-t sm:border-t-0 sm:border-l border-zinc-200 pt-3 sm:pt-0 sm:pl-5 text-left">
               <span className="text-[10px] font-mono uppercase tracking-wider text-[#DC2626] font-bold block">
-                {language === "de" ? "Planungskooperation" : "Planning Partnership"}
+                {extras.planningPartnership}
               </span>
               <a
                 href={href}
@@ -275,8 +278,89 @@ export function BlogDetail({
         )}
 
         {/* Main Article Content */}
-        <div className="max-w-3xl mx-auto pt-4 pb-10 border-b border-zinc-200">
-          {renderBody(post.body[language])}
+        <div className="max-w-3xl mx-auto pt-4 pb-10 border-b border-zinc-200 space-y-8">
+          {/* Answer-First Concise Definition Block */}
+          {post.quickAnswer && (
+            <aside
+              aria-label={extras.quickAnswerAria}
+              className="p-5 sm:p-6 rounded-2xl bg-zinc-50 border border-zinc-200 border-l-4 border-l-[#DC2626] space-y-1.5"
+            >
+              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#DC2626] block">
+                {extras.quickAnswerHeading}
+              </span>
+              <p className="text-sm sm:text-base text-zinc-900 font-normal leading-relaxed">
+                {post.quickAnswer[language]}
+              </p>
+            </aside>
+          )}
+
+          <div>{renderBody(post.body[language])}</div>
+
+          {/* Answer-First FAQ Block */}
+          {post.faqs && post.faqs.length > 0 && (
+            <section aria-label="FAQ" className="pt-8 border-t border-zinc-200 space-y-4">
+              <div>
+                <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#DC2626] block">
+                  {extras.faqEyebrow}
+                </span>
+                <h2 className="font-sans text-xl sm:text-2xl font-extrabold text-zinc-950 mt-1">
+                  {extras.faqHeading}
+                </h2>
+              </div>
+
+              <div className="space-y-3">
+                {post.faqs.map((faq, idx) => {
+                  const isOpen = openFaqIndex === idx;
+                  const panelId = `blog-faq-panel-${post.slug}-${idx}`;
+                  const buttonId = `blog-faq-trigger-${post.slug}-${idx}`;
+                  return (
+                    <div
+                      key={`${post.slug}-${faq.question[language]}`}
+                      className={`rounded-xl border transition-colors overflow-hidden ${
+                        isOpen ? "bg-white border-zinc-300 shadow-2xs" : "bg-zinc-50/70 border-zinc-200"
+                      }`}
+                    >
+                      <button
+                        id={buttonId}
+                        type="button"
+                        onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer"
+                      >
+                        <span className="text-sm sm:text-base font-bold text-zinc-950 leading-snug">
+                          {faq.question[language]}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-transform duration-200 ${
+                            isOpen ? "bg-[#DC2626] text-white rotate-180" : "bg-zinc-200/70 text-zinc-700"
+                          }`}
+                        >
+                          ▼
+                        </span>
+                      </button>
+                      <div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={buttonId}
+                        aria-hidden={!isOpen}
+                        className={`grid transition-[grid-template-rows] duration-200 ease-out ${
+                          isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="px-4 sm:px-5 pb-5 pt-3 text-xs sm:text-sm text-zinc-700 leading-relaxed border-t border-zinc-100">
+                            {faq.answer[language]}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
         </div>
 
         {/* Bottom Thumb-Friendly Navigation */}

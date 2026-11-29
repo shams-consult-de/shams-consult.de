@@ -31,6 +31,8 @@ export function FaqSection({ t, onBookConsultation }: FaqSectionProps) {
         <div className="space-y-3.5">
           {t.items.map((faq, idx) => {
             const isOpen = openFaqIndex === idx;
+            const panelId = `home-faq-panel-${idx}`;
+            const buttonId = `home-faq-trigger-${idx}`;
 
             return (
               <div
@@ -42,9 +44,11 @@ export function FaqSection({ t, onBookConsultation }: FaqSectionProps) {
                 }`}
               >
                 <button
+                  id={buttonId}
                   type="button"
                   onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
+                  aria-controls={panelId}
                   className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer min-h-[56px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]"
                 >
                   <span className="text-sm sm:text-base font-bold text-zinc-950 tracking-tight leading-snug">
@@ -62,11 +66,21 @@ export function FaqSection({ t, onBookConsultation }: FaqSectionProps) {
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div className="px-5 pb-6 sm:px-6 sm:pb-7 text-xs sm:text-sm text-zinc-700 font-light leading-relaxed border-t border-zinc-100 pt-4">
-                    <p>{faq.answer}</p>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  aria-hidden={!isOpen}
+                  className={`grid transition-[grid-template-rows] duration-200 ease-out ${
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-5 pb-6 sm:px-6 sm:pb-7 text-xs sm:text-sm text-zinc-700 font-light leading-relaxed border-t border-zinc-100 pt-4">
+                      <p>{faq.answer}</p>
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}
@@ -79,7 +93,7 @@ export function FaqSection({ t, onBookConsultation }: FaqSectionProps) {
               {t.actionPrompt}
             </h3>
             <p className="text-xs text-zinc-500 font-light">
-              Dipl.-Ing. Majeed Shams berät Sie persönlich zu Baurecht, Kosten & Machbarkeit.
+              {t.actionNote}
             </p>
           </div>
           <button

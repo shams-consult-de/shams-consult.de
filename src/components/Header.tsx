@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Icon } from "./icon";
-import { Language, Translations } from "../lib/i18n";
+import { content, Language, Translations } from "../lib/i18n";
 import { getLocalizedPath } from "../lib/i18nRouting";
 import { CONTACT, getWhatsappHref } from "../lib/contact";
 
@@ -97,7 +97,7 @@ export function Header({
           window.history.pushState(null, "", hash);
         }
       } else {
-        const targetPath = language === "en" ? `/en${hash}` : `/${hash}`;
+        const targetPath = getLocalizedPath(`/${hash}`, language);
         if (onNavigate) {
           onNavigate(targetPath);
         } else {
@@ -127,7 +127,7 @@ export function Header({
         window.history.pushState(null, "", "#contact");
       }
     } else if (onNavigate) {
-      onNavigate(language === "en" ? "/en#contact" : "/#contact");
+      onNavigate(getLocalizedPath("/#contact", language));
     }
   };
 
@@ -143,11 +143,11 @@ export function Header({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Official Brand Logo */}
         <a
-          href={language === "en" ? "/en" : "/"}
+          href={getLocalizedPath("/", language)}
           onClick={(e) => {
             e.preventDefault();
             if (onNavigateHome) onNavigateHome();
-            else if (onNavigate) onNavigate(language === "en" ? "/en" : "/");
+            else if (onNavigate) onNavigate(getLocalizedPath("/", language));
           }}
           className="flex items-center group focus:outline-none"
         >
@@ -220,7 +220,7 @@ export function Header({
           {navLinks.slice(1).map((link) => (
             <a
               key={link.label}
-              href={link.sectionId ? (language === "en" ? `/en#${link.sectionId}` : `/#${link.sectionId}`) : getLocalizedPath(link.path, language)}
+              href={link.sectionId ? getLocalizedPath(`/#${link.sectionId}`, language) : getLocalizedPath(link.path, language)}
               onClick={(e) => handleLinkClick(e, link)}
               className="hover:text-[#DC2626] transition-colors uppercase relative py-1 text-zinc-600"
             >
@@ -318,7 +318,7 @@ export function Header({
           {/* Target Audience Quick Selector (3 Paths) in Mobile Drawer */}
           <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-3 space-y-2">
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-zinc-500 block">
-              {language === "de" ? "Zielgruppe wählen (3 Wege)" : "Select Profile (3 Paths)"}
+              {content[language].headerExtra.selectProfileLabel}
             </span>
             <div className="grid grid-cols-3 gap-2 text-center">
               <button
@@ -330,7 +330,7 @@ export function Header({
                 className="py-2 px-1 rounded-lg bg-white border border-zinc-200 hover:border-[#DC2626] text-zinc-900 font-bold text-xs transition-all cursor-pointer shadow-2xs active:scale-95 flex flex-col items-center justify-center gap-1"
               >
                 <Icon name="house" className="text-xs text-[#DC2626]" />
-                <span className="text-[11px] leading-tight font-extrabold">{language === "de" ? "Privat" : "Residential"}</span>
+                <span className="text-[11px] leading-tight font-extrabold">{content[language].headerExtra.residential}</span>
               </button>
               <button
                 type="button"
@@ -341,7 +341,7 @@ export function Header({
                 className="py-2 px-1 rounded-lg bg-white border border-zinc-200 hover:border-[#DC2626] text-zinc-900 font-bold text-xs transition-all cursor-pointer shadow-2xs active:scale-95 flex flex-col items-center justify-center gap-1"
               >
                 <Icon name="building" className="text-xs text-zinc-700" />
-                <span className="text-[11px] leading-tight font-extrabold">{language === "de" ? "Gewerbe" : "Commercial"}</span>
+                <span className="text-[11px] leading-tight font-extrabold">{content[language].headerExtra.commercial}</span>
               </button>
               <button
                 type="button"
@@ -352,7 +352,7 @@ export function Header({
                 className="py-2 px-1 rounded-lg bg-white border border-zinc-200 hover:border-[#DC2626] text-zinc-900 font-bold text-xs transition-all cursor-pointer shadow-2xs active:scale-95 flex flex-col items-center justify-center gap-1"
               >
                 <Icon name="handshake" className="text-xs text-zinc-700" />
-                <span className="text-[11px] leading-tight font-extrabold">{language === "de" ? "Partner" : "Partners"}</span>
+                <span className="text-[11px] leading-tight font-extrabold">{content[language].headerExtra.partners}</span>
               </button>
             </div>
           </div>
@@ -361,7 +361,7 @@ export function Header({
             {mobileNavLinks.map((link) => (
               <a
                 key={link.label}
-                href={link.sectionId ? (language === "en" ? `/en#${link.sectionId}` : `/#${link.sectionId}`) : getLocalizedPath(link.path, language)}
+                href={link.sectionId ? getLocalizedPath(`/#${link.sectionId}`, language) : getLocalizedPath(link.path, language)}
                 onClick={(e) => handleLinkClick(e, link)}
                 className="text-zinc-900 hover:text-[#DC2626] font-bold text-sm tracking-wider uppercase py-3 border-b border-zinc-100 flex items-center justify-between min-h-[48px]"
               >
@@ -374,7 +374,7 @@ export function Header({
           {/* Mobile Language Switcher */}
           <div className="pt-2 flex items-center justify-between border-t border-zinc-100">
             <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">
-              {language === "de" ? "Sprache wählen" : "Language"}
+              {content[language].headerExtra.languageLabel}
             </span>
             <div className="inline-flex items-center rounded-full bg-zinc-100 border border-zinc-200 p-0.5 text-xs font-bold text-zinc-700">
               <button

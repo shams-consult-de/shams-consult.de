@@ -1,5 +1,5 @@
 import { useState, useEffect, useId, useMemo } from "react";
-import { Language } from "../lib/i18n";
+import { content, Language } from "../lib/i18n";
 import { portalClients, PortalClient, PortalFile } from "../data/flyers";
 import { FlyerViewerModal } from "./flyers";
 import { envConfig } from "../config/env";
@@ -14,7 +14,7 @@ export function FounderPortalPage({
   language,
   onBack,
 }: FounderPortalPageProps) {
-  const isDe = language === "de";
+  const ft = content[language].founderPortal;
   const passwordInputId = useId();
 
   // Password read strictly from centralized env config (zero hardcoded fallback)
@@ -79,11 +79,7 @@ export function FounderPortalPage({
         // sessionStorage unavailable
       }
     } else {
-      setErrorMsg(
-        isDe
-          ? "Das eingegebene Passwort ist nicht korrekt. Bitte prüfen Sie Ihre Eingabe."
-          : "The entered password is incorrect. Please check your input."
-      );
+      setErrorMsg(ft.invalidPassword);
     }
   };
 
@@ -119,12 +115,10 @@ export function FounderPortalPage({
       const nameMatch = client.name.toLowerCase().includes(q);
       const shortNameMatch = client.shortName.toLowerCase().includes(q);
       const locationMatch = client.location.toLowerCase().includes(q);
-      const industryMatch = (
-        isDe ? client.industry.de : client.industry.en
-      ).toLowerCase().includes(q);
+      const industryMatch = client.industry[language].toLowerCase().includes(q);
       const fileMatch = client.files.some((f) => {
-        const title = (isDe ? f.title.de : f.title.en).toLowerCase();
-        const desc = (isDe ? f.description.de : f.description.en).toLowerCase();
+        const title = f.title[language].toLowerCase();
+        const desc = f.description[language].toLowerCase();
         return title.includes(q) || desc.includes(q);
       });
 
@@ -132,7 +126,7 @@ export function FounderPortalPage({
         nameMatch || shortNameMatch || locationMatch || industryMatch || fileMatch
       );
     });
-  }, [searchQuery, isDe]);
+  }, [searchQuery, language]);
 
   // Current active client in detail pane
   const activeClient: PortalClient | undefined = useMemo(() => {
@@ -169,7 +163,7 @@ export function FounderPortalPage({
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-[#DC2626] transition-colors cursor-pointer"
           >
             <span>←</span>
-            <span>{isDe ? "Zurück zur Studio-Hauptseite" : "Back to Main Site"}</span>
+            <span>{ft.backToMain}</span>
           </button>
 
           <div className="flex items-center gap-3">
@@ -181,13 +175,7 @@ export function FounderPortalPage({
                     : "bg-[#DC2626] animate-pulse"
                 }`}
               />
-              {isAuthenticated
-                ? isDe
-                  ? "Gründer-Tresor entsperrt"
-                  : "Founder Vault Unlocked"
-                : isDe
-                ? "Geschützter Bereich"
-                : "Restricted Vault"}
+              {isAuthenticated ? ft.vaultUnlocked : ft.restrictedVault}
             </span>
 
             {isAuthenticated && (
@@ -196,7 +184,7 @@ export function FounderPortalPage({
                 onClick={handleLogout}
                 className="text-xs font-bold text-zinc-400 hover:text-white px-3.5 py-1.5 rounded-full border border-zinc-800 hover:border-red-500/50 bg-zinc-900 hover:bg-zinc-800 transition-all cursor-pointer"
               >
-                {isDe ? "Tresor sperren" : "Lock Vault"}
+                {ft.lockVault}
               </button>
             )}
           </div>
@@ -228,17 +216,13 @@ export function FounderPortalPage({
 
               <div className="space-y-2">
                 <div className="inline-block text-[10px] font-extrabold uppercase tracking-[0.25em] text-[#DC2626]">
-                  {isDe
-                    ? "STRENG VERTRAULICHER INHABER-BEREICH"
-                    : "STRICTLY CONFIDENTIAL FOUNDER ACCESS"}
+                  {ft.authBadge}
                 </div>
                 <h1 className="font-sans text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-                  {isDe ? "Gründer- & Management-Portal" : "Founder & Management Portal"}
+                  {ft.authTitle}
                 </h1>
                 <p className="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed max-w-md mx-auto">
-                  {isDe
-                    ? "Geschützter Dokumenten-Tresor für Dipl.-Ing. Majeed Shams mit unveröffentlichten B2B-Flyern, Partner-Profilen und direktem PDF-Generator."
-                    : "Protected document vault for Dipl.-Ing. Majeed Shams with unpublished B2B collateral, client files, and on-demand PDF generation."}
+                  {ft.authDesc}
                 </p>
               </div>
 
@@ -248,7 +232,7 @@ export function FounderPortalPage({
                     htmlFor={passwordInputId}
                     className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400"
                   >
-                    {isDe ? "Tresor-Passwort eingeben" : "Enter Vault Password"}
+                    {ft.passwordLabel}
                   </label>
                   <div className="relative">
                     <input
@@ -259,7 +243,7 @@ export function FounderPortalPage({
                         setPasswordInput(e.target.value);
                         if (errorMsg) setErrorMsg("");
                       }}
-                      placeholder={isDe ? "Passwort..." : "Password..."}
+                      placeholder={ft.passwordPlaceholder}
                       autoFocus
                       required
                       className="w-full px-4 py-3 text-sm rounded-xl border border-zinc-700 bg-zinc-950/80 focus:border-[#DC2626] focus:ring-1 focus:ring-red-500 outline-none transition-all pr-12 text-zinc-100 placeholder:text-zinc-600"
@@ -286,12 +270,12 @@ export function FounderPortalPage({
                   type="submit"
                   className="w-full py-3.5 px-6 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all transform hover:-translate-y-0.5 shadow-lg shadow-red-900/30 active:translate-y-0 cursor-pointer"
                 >
-                  {isDe ? "Tresor öffnen →" : "Unlock Vault →"}
+                  {ft.unlockButton}
                 </button>
               </form>
 
               <div className="pt-2 border-t border-zinc-800 text-[11px] text-zinc-500">
-                {isDe ? "Konfiguration: " : "Configuration: "}
+                {ft.configLabel}{" "}
                 <code className="text-zinc-400 font-mono font-semibold">
                   VITE_FOUNDER_PORTAL_PASSWORD
                 </code>
@@ -306,42 +290,34 @@ export function FounderPortalPage({
             {/* Executive Welcome & Secret Messaging Banner */}
             <div className="bg-gradient-to-r from-zinc-900 via-zinc-900/90 to-zinc-950 border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
               <div className="absolute top-0 left-0 bottom-0 w-1.5 bg-[#DC2626]" />
-              
+
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div className="space-y-2">
                   <div className="inline-block text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#DC2626]">
-                    <span>
-                      {isDe
-                        ? "VERTRAULICHE DATEIEN · INHABER-ZUGANG"
-                        : "CONFIDENTIAL REPOSITORY · FOUNDER VAULT"}
-                    </span>
+                    <span>{ft.repoBadge}</span>
                   </div>
 
                   <h1 className="font-sans text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-                    {isDe
-                      ? "Willkommen, Dipl.-Ing. Majeed Shams"
-                      : "Welcome, Dipl.-Ing. Majeed Shams"}
+                    {ft.welcomeHeading}
                   </h1>
 
                   <p className="text-xs sm:text-sm text-zinc-400 max-w-3xl leading-relaxed">
-                    {isDe
-                      ? "Ihr exklusiver Dokumenten-Tresor: Verwalten und generieren Sie B2B-Flyer, Whitepaper und Präsentationen für alle Partner und Kunden on-the-fly als PDF. Keine statischen PDF-Dateilasten auf dem Server."
-                      : "Your executive document vault: Access and generate B2B sales collateral, whitepapers, and presentation decks for clients on-demand as PDFs. Zero binary PDF server footprint."}
+                    {ft.welcomeDesc}
                   </p>
                 </div>
 
                 {/* Vault Metrics Indicator */}
                 <div className="flex flex-wrap lg:flex-col items-start lg:items-end gap-2 text-xs">
                   <span className="px-3 py-1.5 rounded-full bg-red-950/60 text-red-300 font-mono font-bold border border-red-800/40">
-                    🔒 {isDe ? "STRENG VERTRAULICH" : "STRICTLY CONFIDENTIAL"}
+                    🔒 {ft.confidentialBadge}
                   </span>
                   <div className="flex items-center gap-2 text-zinc-400 text-xs font-mono">
                     <span>
-                      {portalClients.length} {isDe ? "Partner" : "Clients"}
+                      {portalClients.length} {ft.clientsUnit}
                     </span>
                     <span>·</span>
                     <span>
-                      {totalFilesCount} {isDe ? "Dokumente" : "Files"}
+                      {totalFilesCount} {ft.filesUnit}
                     </span>
                     <span>·</span>
                     <span className="text-emerald-400">0 MB Server-PDF</span>
@@ -360,11 +336,7 @@ export function FounderPortalPage({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={
-                    isDe
-                      ? "Suchen nach Partner, Stadt, Schlagwort oder Dokument..."
-                      : "Search by client name, location, keyword, or document..."
-                  }
+                  placeholder={ft.searchPlaceholder}
                   className="w-full pl-11 pr-10 py-3.5 bg-zinc-900/90 border border-zinc-800 rounded-2xl text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-[#DC2626] focus:ring-1 focus:ring-red-600 transition-all shadow-inner"
                 />
                 {searchQuery && (
@@ -390,8 +362,7 @@ export function FounderPortalPage({
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
-                {isDe ? "1. Partner auswählen" : "1. Select Client"} (
-                {filteredClients.length})
+                {ft.step1SelectClient} ({filteredClients.length})
               </button>
               <button
                 type="button"
@@ -402,8 +373,7 @@ export function FounderPortalPage({
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
-                {isDe ? "2. Dokumente & PDF" : "2. Files & PDF"} (
-                {activeClient?.files.length || 0})
+                {ft.step2FilesPdf} ({activeClient?.files.length || 0})
               </button>
             </div>
 
@@ -419,42 +389,30 @@ export function FounderPortalPage({
               >
                 <div className="flex items-center justify-between pb-3 border-b border-zinc-800 px-1">
                   <div className="text-xs font-extrabold uppercase tracking-wider text-zinc-400">
-                    {isDe ? "Partner-Verzeichnis" : "Client Directory"}
+                    {ft.clientDirectory}
                   </div>
                   <span className="text-[11px] font-mono text-zinc-500 bg-zinc-950 px-2 py-0.5 rounded-full border border-zinc-800">
                     {filteredClients.length}{" "}
-                    {filteredClients.length === 1
-                      ? isDe
-                        ? "Eintrag"
-                        : "Entry"
-                      : isDe
-                      ? "Einträge"
-                      : "Entries"}
+                    {filteredClients.length === 1 ? ft.entrySingular : ft.entryPlural}
                   </span>
                 </div>
 
                 {filteredClients.length === 0 ? (
                   <div className="text-center py-10 px-4 space-y-3">
-                    <p className="text-xs text-zinc-400">
-                      {isDe
-                        ? "Kein Partner mit diesem Suchbegriff gefunden."
-                        : "No client matches your search."}
-                    </p>
+                    <p className="text-xs text-zinc-400">{ft.noMatch}</p>
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
                       className="text-xs font-bold text-[#DC2626] hover:underline cursor-pointer"
                     >
-                      {isDe ? "Suche zurücksetzen" : "Reset Search"}
+                      {ft.resetSearch}
                     </button>
                   </div>
                 ) : (
                   <div className="space-y-2 max-h-[580px] overflow-y-auto pr-1">
                     {filteredClients.map((client) => {
                       const isSelected = activeClient?.id === client.id;
-                      const industry = isDe
-                        ? client.industry.de
-                        : client.industry.en;
+                      const industry = client.industry[language];
 
                       return (
                         <button
@@ -535,20 +493,20 @@ export function FounderPortalPage({
                         </div>
                         <div>
                           <div className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-[#DC2626]">
-                            <span>●</span> {isDe ? "AUSGEWÄHLTER PARTNER" : "ACTIVE CLIENT"}
+                            <span>●</span> {ft.activeClientBadge}
                           </div>
                           <h2 className="font-sans text-lg sm:text-xl font-extrabold text-white tracking-tight">
                             {activeClient.name}
                           </h2>
                           <p className="text-xs text-zinc-400 font-light mt-0.5">
-                            {isDe ? activeClient.description.de : activeClient.description.en}
+                            {activeClient.description[language]}
                           </p>
                         </div>
                       </div>
 
                       <div className="shrink-0 flex items-center gap-2">
                         <span className="px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-mono text-zinc-300">
-                          {activeClient.files.length} {isDe ? "Dateien" : "Files"}
+                          {activeClient.files.length} {ft.filesCountUnit}
                         </span>
                       </div>
                     </div>
@@ -556,18 +514,14 @@ export function FounderPortalPage({
                     {/* Compact High-Density Files List */}
                     <div className="space-y-3">
                       <div className="text-xs font-bold uppercase tracking-wider text-zinc-400 px-1">
-                        {isDe ? "Verfügbare Dokumente & Druckvorlagen" : "Available Documents & Print Templates"}
+                        {ft.availableDocs}
                       </div>
 
                       <div className="space-y-3">
                         {activeClient.files.map((file) => {
-                          const title = isDe ? file.title.de : file.title.en;
-                          const desc = isDe ? file.description.de : file.description.en;
-                          const badge = file.badge
-                            ? isDe
-                              ? file.badge.de
-                              : file.badge.en
-                            : null;
+                          const title = file.title[language];
+                          const desc = file.description[language];
+                          const badge = file.badge ? file.badge[language] : null;
 
                           return (
                             <div
@@ -611,7 +565,7 @@ export function FounderPortalPage({
                                     setFlyerAutoPrint(true);
                                   }}
                                   className="inline-flex items-center gap-2 py-2 px-3.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider transition-all shadow-md shadow-red-950/30 cursor-pointer"
-                                  title={isDe ? "PDF direkt generieren & drucken" : "Generate & print PDF"}
+                                  title={ft.pdfTitle}
                                 >
                                   <svg
                                     className="w-3.5 h-3.5"
@@ -625,7 +579,7 @@ export function FounderPortalPage({
                                     <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
                                     <path d="M6 14h12v8H6z" />
                                   </svg>
-                                  <span>{isDe ? "PDF generieren" : "Generate PDF"}</span>
+                                  <span>{ft.pdfBtn}</span>
                                 </button>
 
                                 {/* Preview Button */}
@@ -636,10 +590,10 @@ export function FounderPortalPage({
                                     setFlyerAutoPrint(false);
                                   }}
                                   className="inline-flex items-center gap-1.5 py-2 px-3 rounded-xl border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 hover:border-zinc-500 text-zinc-200 text-xs font-semibold transition-colors cursor-pointer"
-                                  title={isDe ? "Vorschau im Studio Viewer" : "Preview in Studio Viewer"}
+                                  title={ft.previewTitle}
                                 >
                                   <span>👁</span>
-                                  <span>{isDe ? "Vorschau" : "Preview"}</span>
+                                  <span>{ft.previewBtn}</span>
                                 </button>
 
                                 {/* Copy Link */}
@@ -651,12 +605,12 @@ export function FounderPortalPage({
                                       ? "bg-emerald-950 border-emerald-500 text-emerald-300"
                                       : "bg-zinc-900 border-zinc-700 text-zinc-400 hover:text-zinc-200 hover:border-zinc-600"
                                   }`}
-                                  title={isDe ? "Link kopieren" : "Copy Link"}
+                                  title={ft.copyTitle}
                                 >
                                   {copiedId === file.id ? (
                                     <>
                                       <span>✓</span>
-                                      <span className="text-[11px]">{isDe ? "Kopiert" : "Copied"}</span>
+                                      <span className="text-[11px]">{ft.copiedText}</span>
                                     </>
                                   ) : (
                                     <>
@@ -673,9 +627,7 @@ export function FounderPortalPage({
                   </div>
                 ) : (
                   <div className="bg-zinc-900/80 border border-zinc-800 rounded-3xl p-12 text-center text-zinc-400 text-sm">
-                    {isDe
-                      ? "Wählen Sie links einen Partner aus, um die zugehörigen Dokumente anzuzeigen."
-                      : "Select a client from the left directory to view associated documents."}
+                    {ft.selectPrompt}
                   </div>
                 )}
               </div>

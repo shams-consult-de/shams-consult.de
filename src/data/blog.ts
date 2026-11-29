@@ -33,6 +33,14 @@ export interface BlogPost {
   };
   video?: string;
   videoPoster?: string;
+  quickAnswer: {
+    de: string;
+    en: string;
+  };
+  faqs: Array<{
+    question: { de: string; en: string };
+    answer: { de: string; en: string };
+  }>;
   body: {
     de: string;
     en: string;
@@ -68,6 +76,32 @@ export const blogPosts: BlogPost[] = [
       de: "Moderne Rechenzentrumsinfrastruktur mit nachhaltiger Energie- und Abwärmeplanung — Shams Consult",
       en: "Modern data center infrastructure with sustainable energy and waste heat planning — Shams Consult",
     },
+    quickAnswer: {
+      de: "Ein zukunftssicheres Rechenzentrum wird bereits in der Bauleitplanung (B-Plan) für Rückbau, veränderte Kühlprofile und Nachnutzung ausgelegt — statt einen starren 30-Jahre-Monolithen ohne Energie- und Abwärmeflexibilität zu bauen.",
+      en: "A future-proof data center is engineered at the zoning stage for adaptive reuse, evolving thermal profiles, and grid resilience—avoiding a rigid 30-year monolith locked into single-use energy and waste-heat assumptions.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Wie lange dauert die Genehmigung und Bauleitplanung für ein Rechenzentrum in Deutschland?",
+          en: "How long do permitting and master zoning take for a data center in Germany?",
+        },
+        answer: {
+          de: "Bebauungsplanverfahren inklusive Umweltprüfung, Artenschutz und Netzanschlusszusage dauern in der Praxis oft mehrere Jahre; bei großen Anschlussleistungen nennen Netzbetreiber teils 10–15 Jahre Wartezeit.",
+          en: "Master zoning including environmental assessment, species protection, and grid interconnection routinely takes multiple years, with grid operators sometimes quoting 10–15 year wait times for high-capacity connections.",
+        },
+      },
+      {
+        question: {
+          de: "Warum sollte ein Rechenzentrum eine eingebaute Nachnutzungsstrategie haben?",
+          en: "Why should a data center include an adaptive reuse strategy from day one?",
+        },
+        answer: {
+          de: "Weil sich Chip-Effizienz, Flüssigkühlung und Abwärmegesetze schneller verändern als 30-jährige Gebäudezyklen. Modulare Tragwerke und Erschließung sichern spätere Nutzungen wie Energiespeicher oder Logistik.",
+          en: "Because chip efficiency, liquid cooling, and waste-heat mandates evolve faster than 30-year building lifecycles. Modular structural grids preserve future conversion into energy storage or logistics hubs.",
+        },
+      },
+    ],
     body: {
       de: `**Wir planen Rechenzentren für eine Zukunft, die wir nicht kennen. Ist das mutig oder fahrlässig?**
 
@@ -225,6 +259,32 @@ I look forward to hearing counter-perspectives.
     },
     video: "/videos/ganz-oben-bei-google.mp4",
     videoPoster: "/images/ganz-oben-bei-google-poster.jpg",
+    quickAnswer: {
+      de: "Digitale Sichtbarkeit auf Platz 1 bei Google entsteht durch saubere Informationsarchitektur und strukturierte Daten – wirtschaftlicher Projekterfolg für Bauherren entsteht durch persönliche Baustellenpräsenz, Behördenabstimmung und Kostendisziplin.",
+      en: "Position #1 Google visibility stems from structured information architecture and semantic clarity—while real project success stems from on-site presence, direct authority coordination, and cost discipline.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Was unterscheidet ein inhabergeführtes Architekturbüro vor Ort von reinen Entwurfsbüros?",
+          en: "What distinguishes a hands-on boutique architecture practice from concept-only studios?",
+        },
+        answer: {
+          de: "Direkte Präsenz auf der Baustelle, persönliche Gespräche mit Ämtern und Fachplanern sowie schnelle Entscheidungen durch den Büroinhaber statt Weitergabe an wechselnde Junior-Kräfte.",
+          en: "Direct presence on the construction site, personal coordination with building authorities and specialist engineers, and fast founder-led decisions rather than handoffs to rotating junior staff.",
+        },
+      },
+      {
+        question: {
+          de: "Welche Regionen betreut Shams Consult vor Ort?",
+          en: "Which regions does Shams Consult serve on site?",
+        },
+        answer: {
+          de: "Von unseren Standorten Frankfurt am Main und Rödermark betreuen wir das gesamte Rhein-Main-Gebiet, den Taunus, Wiesbaden, Darmstadt, Offenbach und Hanau persönlich.",
+          en: "From our offices in Frankfurt am Main and Rödermark, we personally serve the entire Rhein-Main region, Taunus, Wiesbaden, Darmstadt, Offenbach, and Hanau.",
+        },
+      },
+    ],
     body: {
       de: `*Ein Blick hinter die Kulissen von SHAMS CONSULT*
 
@@ -342,6 +402,32 @@ The work behind it is.
       de: "Fachgespräch und Bauleitplanung zum Rechenzentrum Bebra bei Shams Consult mit Projektbeteiligten",
       en: "Technical consultation and statutory zoning planning for the Bebra data center at Shams Consult",
     },
+    quickAnswer: {
+      de: "Ein Angebotsbebauungsplan schafft flexibles Planungsrecht ohne festen Einzelinvestor, während ein vorhabenbezogener Bebauungsplan (§ 12 BauGB) an ein konkretes Vorhaben- und Erschließungskonzept gebunden ist.",
+      en: "A framework zoning plan (Angebotsbebauungsplan) establishes flexible land-use law without locking in one investor, whereas a project-specific zoning plan (§ 12 BauGB) binds the site to a fixed implementation contract.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Warum verlangen Fachbehörden bei Rechenzentren oft vorhabenbezogene Detailangaben?",
+          en: "Why do authorities demand project-specific engineering data for data center zoning?",
+        },
+        answer: {
+          de: "Wegen hoher Stromanschlüsse, Umspannwerke, Batteriespeicher, Artenschutz und Abwärmekonzepte prüfen Träger öffentlicher Belange konkrete Verbrauchs- und Umweltparameter bereits im B-Plan-Verfahren.",
+          en: "Due to high-voltage substations, battery storage, wildlife protection, and waste-heat systems, agencies scrutinize real load and environmental parameters early in the zoning process.",
+        },
+      },
+      {
+        question: {
+          de: "Welchen Vorteil bietet die Kombination aus Architekt und Stadtplaner aus einer Hand?",
+          en: "What is the advantage of combining architecture and urban planning in one firm?",
+        },
+        answer: {
+          de: "Technische Anlagen- und Gebäudeplanung werden direkt in rechtssichere B-Plan-Festsetzungen übersetzt – ohne Reibungsverluste zwischen getrennten Büros.",
+          en: "Building engineering and plant parameters are translated directly into legally resilient zoning bylaws without friction between separate consultancies.",
+        },
+      },
+    ],
     body: {
       de: `Ein Bebauungsplan für ein Rechenzentrum klingt zunächst nach einer klaren Aufgabe: Fläche ausweisen, Nutzung festsetzen, fertig. In der Praxis zeigt sich schnell, dass genau hier die eigentliche Herausforderung beginnt – nicht im Städtebaulichen, sondern in der Frage, welches Planinstrument überhaupt das richtige ist und wie viel Detailtiefe eine Gemeinde tatsächlich verlangt.
 
@@ -475,6 +561,32 @@ Secure statutory certainty and eliminate permitting delays from day one. Schedul
       de: "Fachabstimmung in den Räumen von Shams Consult zwischen Dipl.-Ing. Majeed Shams und Dipl.-Ing. Eigenbrodt zum nachhaltigen Rechenzentrum Bebra.",
       en: "Technical consultation at Shams Consult offices between Dipl.-Ing. Majeed Shams and Dipl.-Ing. Eigenbrodt regarding the sustainable Bebra data center.",
     },
+    quickAnswer: {
+      de: "Nachhaltige Rechenzentrumsplanung verbindet digitale Infrastruktur mit Sektorenkopplung: Beim Rechenzentrum Bebra wird Server-Abwärme direkt in angrenzende Gewächshäuser geleitet, ergänzt durch CO₂-neutrale Energiekonzepte, lokalen Artenschutz und landschaftliche Einbindung.",
+      en: "Sustainable data center planning pairs digital infrastructure with sector coupling: at the Bebra data center, server waste heat supplies adjacent commercial greenhouses alongside carbon-neutral energy concepts, active wildlife conservation, and landscape integration.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Wie nutzt das Rechenzentrum Bebra seine Server-Abwärme sinnvoll?",
+          en: "How does the Bebra data center reuse its server waste heat?",
+        },
+        answer: {
+          de: "Die entstehende Server-Abwärme wird über Sektorenkopplung direkt zur Beheizung angrenzender landwirtschaftlicher Gewächshausanlagen genutzt.",
+          en: "Server waste heat is redirected via smart sector coupling to heat adjacent commercial agricultural greenhouses.",
+        },
+      },
+      {
+        question: {
+          de: "Wie werden Artenschutz und Großprojekte bei Shams Consult vereinbart?",
+          en: "How are wildlife conservation and large infrastructure reconciled at Shams Consult?",
+        },
+        answer: {
+          de: "Bereits in der frühen Entwurfs- und Bauleitplanung stimmen wir mit Betreibern und Fachplanern konkrete Schutzmaßnahmen für lokale Tierhabitate während Bau und Betrieb ab.",
+          en: "From early zoning and architectural design, we coordinate habitat protection measures with operators and specialists for both construction and continuous operation.",
+        },
+      },
+    ],
     body: {
       de: `Das neue Rechenzentrum in Bebra zeigt eindrucksvoll, wie zukunftssichere und verantwortungsvolle Infrastruktur heute gedacht und realisiert werden muss: Mit intelligenter Abwärmenutzung für angrenzende Gewächshäuser, CO₂-neutralen Energiekonzepten und einem ganzheitlichen architektonischen Ansatz.
 
@@ -536,6 +648,32 @@ Our sincere thanks go to Mr. Eigenbrodt for the exceptional expert exchange and 
       de: "Minimalistischer, heller Innenraum mit Podest-Schlafbereich, großen Fenstern, Holzfußboden und klarer, ruhiger Möblierung.",
       en: "Minimalist, bright interior with platform bed, expansive windows, wooden flooring, and serene furnishings.",
     },
+    quickAnswer: {
+      de: "Reduktion in der Architektur bedeutet bewusste Konzentration auf Struktur, Material, Tageslicht und Proportion statt visueller Überfrachtung. Je weniger Elemente ein Raum nutzt, desto präziser müssen Fugen, Fluchten und Fachplanung ausgeführt werden.",
+      en: "Architectural reduction means deliberately focusing on structure, material honesty, daylight, and spatial proportion rather than visual excess. The fewer elements a space contains, the higher the precision required in joints, alignments, and MEP integration.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Bedeutet Reduktion in der Architektur Verzicht auf Wohnqualität?",
+          en: "Does architectural reduction mean sacrificing spatial comfort?",
+        },
+        answer: {
+          de: "Nein. Reduktion streicht nur Überflüssiges und stärkt dadurch Raumwirkung, Klarheit, Tageslichtführung und zeitlose Nutzbarkeit über 20 bis 30 Jahre.",
+          en: "No. Reduction removes only visual clutter, amplifying spatial calm, natural daylight, material warmth, and timeless usability over 20 to 30 years.",
+        },
+      },
+      {
+        question: {
+          de: "Warum erfordert minimalistische Architektur höhere Planungspräzision?",
+          en: "Why does minimalist architecture demand higher planning precision?",
+        },
+        answer: {
+          de: "Weil weniger Bauteile keine gestalterischen Ungenauigkeiten kaschieren: Fugen, Materialübergänge, Türbeschläge und Haustechnik müssen im Detail exakt aufeinander abgestimmt sein.",
+          en: "With fewer visual components, imperfections cannot be hidden—joints, material transitions, hardware, and MEP systems must be detailed to millimeter tolerances.",
+        },
+      },
+    ],
     body: {
       de: `Minimalismus ist in der Architektur allgegenwärtig – aber häufig missverstanden. Allzu oft wird Reduktion mit Verzicht verwechselt, mit Leere, Strenge oder gar kühler Distanz. Dabei geht es nicht um das Weglassen um des Weglassens willen. Es geht um das Fokussieren auf das Wesentliche.
 
@@ -649,6 +787,32 @@ The fewer visual components available, the higher the requirement for millimeter
       de: "Neubau Bürogebäude Adler in Seeheim-Jugenheim, Shams Consult mit F.C. Nüdling Fertigteiltechnik",
       en: "New Adler office building in Seeheim-Jugenheim, Shams Consult with F.C. Nüdling Fertigteiltechnik",
     },
+    quickAnswer: {
+      de: "Wirtschaftlich nachhaltiges Bauen gelingt ab Leistungsphase 0 durch frühe Integration von QNG-Standards und seriellem Systemrohbau: Beim Bürogebäude Adler in Seeheim-Jugenheim verkürzte die Kooperation mit FCN Systemrohbau die Rohbauzeit um über 50 % bei voller Kostensicherheit.",
+      en: "Cost-effective sustainable construction starts in HOAI Phase 0 by integrating QNG certification and serial precast engineering: on the Adler office building in Seeheim-Jugenheim, partnering with FCN Systemrohbau cut structural shell assembly time by over 50% with zero change orders.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Wie stark verkürzt serieller Fertigteil-Systemrohbau die Bauzeit?",
+          en: "How much faster is serial precast system construction?",
+        },
+        answer: {
+          de: "Durch industrielle Vorfertigung im Werk inklusive integrierter Leitungsführungen und Just-in-Time-Montage lässt sich die reine Rohbauzeit um über 50 % reduzieren.",
+          en: "Off-site factory prefabrication with pre-installed MEP conduits and just-in-time crane assembly cuts pure structural shell construction time by over 50%.",
+        },
+      },
+      {
+        question: {
+          de: "Welche finanziellen Vorteile bietet eine QNG-Zertifizierung?",
+          en: "What financial benefits does QNG certification provide?",
+        },
+        answer: {
+          de: "Das Qualitätssiegel Nachhaltiges Gebäude (QNG) erschließt zinsgünstige BEG-/KfW-Förderkredite, degressive AfA-Vorteile sowie bessere ESG-Finanzierungskonditionen und höhere Wiederverkaufswerte.",
+          en: "The federal QNG seal unlocks subsidized BEG/KfW loans, accelerated tax depreciation (AfA), favorable institutional ESG financing terms, and higher resale value.",
+        },
+      },
+    ],
     body: {
       de: `Der Schlüssel zu wirtschaftlich nachhaltigem Bauen liegt nicht allein in der Materialwahl oder Technik, sondern in der strategischen Projektentwicklung und einer nahtlos verzahnten Ausführungsplanung ab Leistungsphase 0. Bei Shams Consult zeigen wir: Wer frühzeitig und ganzheitlich plant, vermeidet teure Schnittstellenverluste und schafft Bauprojekte mit messbarem Mehrwert – ökologisch, terminlich und finanziell.
 
@@ -757,6 +921,32 @@ Evaluating long-term operational resilience, mineral durability, and ease of cir
       de: "Holztreppe über mehrere Etagen mit Blick auf ein Dachfenster in der Mitte",
       en: "Multi-story timber staircase with a centered skylight view",
     },
+    quickAnswer: {
+      de: "Proportion, Rhythmus und menschlicher Maßstab bilden das zeitlose Fundament guter Architektur: Harmonische geometrische Verhältnisse, klare Fassadenachsen und ergonomische Größenbezüge schaffen intuitive Orientierung und dauerhaftes Wohlbefinden.",
+      en: "Proportion, rhythm, and human scale form the timeless foundation of architecture: harmonious geometric ratios, legible facade axes, and human-centered dimensions create instinctive orientation and lasting spatial comfort.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Warum wirken bestimmte Räume sofort stimmig, auch ohne Dekoration?",
+          en: "Why do some rooms feel instinctively right without decoration?",
+        },
+        answer: {
+          de: "Weil geometrische Proportionen (wie 1:2, 2:3 oder der Goldene Schnitt), rhythmische Öffnungsachsen und ein zum Menschen passender Maßstab das Raumempfinden direkt lenken.",
+          en: "Because geometric ratios (such as 1:2, 2:3, or the golden ratio), rhythmic facade axes, and human-proportioned dimensions govern spatial perception directly.",
+        },
+      },
+      {
+        question: {
+          de: "Wie beeinflusst der Maßstab den Planungsalltag bei Shams Consult?",
+          en: "How does scale guide architectural detailing at Shams Consult?",
+        },
+        answer: {
+          de: "Wir prüfen Maßstäblichkeit auf jeder Ebene – von der städtebaulichen Einbindung in die Nachbarschaft bis zur angenehmen Haptik und Höhe eines Treppenhandlaufs.",
+          en: "We calibrate scale at every level—from urban massing in the neighborhood context down to the tactile ergonomics and height of a staircase handrail.",
+        },
+      },
+    ],
     body: {
       de: `Was macht einen Raum stimmig? Warum fühlt sich ein Gebäude „richtig“ an – lange bevor wir es bewusst analysieren? Die Antwort liegt oft in drei stillen, aber kraftvollen Prinzipien der Gestaltung: Proportion, Rhythmus und Maßstab.
 
@@ -809,6 +999,32 @@ Der Maßstab beschreibt die Größenverhältnisse im Bezug zum menschlichen Kör
       de: "Ansicht einer offenen Küche mit Esstisch und Barhockern",
       en: "Open-plan kitchen and dining area with barstools",
     },
+    quickAnswer: {
+      de: "Jeder eingesparte Quadratmeter senkt Materialverbrauch, Heiz- und Kühlenergie sowie Baukosten. Flächeneffizienz durch flexible Grundrisse, multifunktionale Zonen und barrierefreie Erschließung verbindet Ökologie mit sozialer Nachhaltigkeit.",
+      en: "Every saved square meter reduces embodied materials, heating and cooling demand, and construction cost. Spatial efficiency via flexible floor plans, shared zones, and barrier-free layouts unites ecology with social sustainability.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Wie lässt sich Wohn- und Arbeitsfläche reduzieren, ohne an Komfort zu verlieren?",
+          en: "How can floor area be reduced without sacrificing living quality?",
+        },
+        answer: {
+          de: "Durch zonierte, multifunktionale Grundrisse, nichttragende Trennwände für spätere Umnutzungen und intelligente Gemeinschaftsflächen statt selten genutzter Einzelräume.",
+          en: "Through multifunctional room zoning, non-load-bearing partitions for future reconfiguration, and well-designed shared spaces replacing underused private rooms.",
+        },
+      },
+      {
+        question: {
+          de: "Was verbindet Flächeneffizienz mit sozialer Nachhaltigkeit?",
+          en: "How does spatial efficiency support social sustainability?",
+        },
+        answer: {
+          de: "Geringere Baukosten und Nebenkosten halten Wohnraum bezahlbar, während schwellenlose Erschließung und Sharing-Konzepte generationsübergreifende Gemeinschaft fördern.",
+          en: "Lower build and operating costs keep housing affordable, while threshold-free accessibility and shared amenities foster multi-generational community cohesion.",
+        },
+      },
+    ],
     body: {
       de: `Nachhaltiges Bauen ist nicht nur eine technische oder ökologische Herausforderung – es ist auch eine soziale. Denn wie viel Raum wir nutzen, wie wir ihn gestalten und teilen, hat enorme Auswirkungen auf Umwelt, Kosten und gesellschaftlichen Zusammenhalt.
 
@@ -851,6 +1067,32 @@ In vielen Bauprojekten liegt das größte Einsparpotenzial in der Reduktion von 
       de: "Holztreppe mit geschwungenem Treppengeländer im Bürogebäude",
       en: "Timber staircase with curved railing in a modern building",
     },
+    quickAnswer: {
+      de: "Authentische Baustoffe wie Holz, Sichtbeton, Lehm und Naturstein tragen Atmosphäre, Herkunft und Identität. Statt künstlicher Imitationen wählt Shams Consult Materialien, die im Dialog mit Licht und Raum würdevoll altern.",
+      en: "Authentic materials such as timber, exposed concrete, clay, and natural stone carry atmosphere, origin, and identity. Rather than artificial imitations, Shams Consult curates honest materials that age gracefully in dialogue with daylight.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Warum bevorzugt Shams Consult alterungsfähige Naturmaterialien gegenüber Imitaten?",
+          en: "Why does Shams Consult prefer authentic aging materials over synthetic imitations?",
+        },
+        answer: {
+          de: "Echte Materialien wie Massivholz, Naturstein oder mineralischer Putz entwickeln eine wertige Patina und behalten ihren Ausdruck über Jahrzehnte, während Imitate schnell abgenutzt wirken.",
+          en: "Genuine timber, natural stone, and mineral plasters develop characterful patina over decades, whereas artificial finishes quickly look worn and dated.",
+        },
+      },
+      {
+        question: {
+          de: "Welche Rolle spielt das Material für Raumakustik und Atmosphäre?",
+          en: "How do materials influence acoustics and indoor atmosphere?",
+        },
+        answer: {
+          de: "Oberflächen wie Holz, Lehm oder strukturierter Putz steuern Haptik, Lichtreflexion, Raumklima und Nachhallzeit maßgeblich mit.",
+          en: "Surface textures such as timber, clay plaster, and stone directly shape tactile warmth, daylight reflection, indoor humidity, and acoustic comfort.",
+        },
+      },
+    ],
     body: {
       de: `Material ist nie neutral. Es ist Träger von Atmosphäre, Herkunft und Identität. Für uns ist Materialwahl ein zentraler Bestandteil des architektonischen Entwurfsprozesses.
 
@@ -886,6 +1128,32 @@ Wir bevorzugen Materialien, die in Würde altern und patinieren dürfen, statt k
       de: "Seitenansicht eines modernisierten Fachwerkhauses",
       en: "Side view of a modernized historic half-timbered building",
     },
+    quickAnswer: {
+      de: "Praxisnahe Energieeffizienz geht weit über Dämmung hinaus: Erst das Zusammenspiel aus kompaktem A/V-Verhältnis, wärmebrückenfreier Hülle mit 3-fach-Verglasung, Wärmepumpe, Lüftung mit Wärmerückgewinnung und Photovoltaik minimiert den Lebenszyklus-Energiebedarf.",
+      en: "Practical energy efficiency goes far beyond insulation: minimizing lifecycle energy demand requires combining compact A/V massing, a thermal-bridge-free triple-glazed envelope, heat pumps, heat-recovery ventilation, and integrated photovoltaics.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Warum reicht reine Fassadendämmung für ein effizientes Gebäude nicht aus?",
+          en: "Why is facade insulation alone insufficient for an energy-efficient building?",
+        },
+        answer: {
+          de: "Ohne kompakte Gebäudegeometrie (günstiges A/V-Verhältnis), Luftdichtheit ohne Wärmebrücken und abgestimmte Haustechnik (Wärmepumpe, KWL, PV) bleiben große Effizienzpotenziale ungenutzt.",
+          en: "Without compact massing (optimal surface-to-volume ratio), airtight thermal-bridge-free detailing, and coordinated HVAC (heat pumps, MVHR, PV), major efficiency gains are lost.",
+        },
+      },
+      {
+        question: {
+          de: "Wann sollte das Energiekonzept in die Gebäudeplanung einfließen?",
+          en: "When should the energy concept be integrated into architectural design?",
+        },
+        answer: {
+          de: "Bereits in der Vor- und Entwurfsplanung (HOAI LPH 2–3), weil Baukörperkompaktheit und Fensteranteile die Energiebilanz oft stärker und günstiger beeinflussen als spätere Haustechnik.",
+          en: "During preliminary and schematic design (HOAI Phases 2–3), because massing compactness and glazing ratios govern energy performance more cost-effectively than late HVAC add-ons.",
+        },
+      },
+    ],
     body: {
       de: `Energieeffizienz bedeutet, den Energiebedarf über den gesamten Gebäudelebenszyklus zu minimieren. Ein effektives Konzept kombiniert:
 - Kompakte Baukörper mit optimalem A/V-Verhältnis
@@ -922,6 +1190,32 @@ Wir bevorzugen Materialien, die in Würde altern und patinieren dürfen, statt k
       de: "Lichtdurchfluteter Raum mit markanter Schattenführung",
       en: "Sunlit room with distinctive architectural shadow play",
     },
+    quickAnswer: {
+      de: "Tageslicht ist ein aktiver Entwurfspartner: Durch gezielte Öffnungen – diffuses Nordlicht für Arbeitsbereiche und dynamisches Sonnenlicht für Aufenthaltsräume – sowie frühe Tageslichtsimulationen entstehen blendfreie, thermisch ausgewogene Räume.",
+      en: "Daylight is an active design partner: targeted openings—diffuse north light for workspaces and dynamic sunlight for living zones—backed by early daylight simulation create glare-free, thermally balanced architecture.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Wozu dient eine Tageslichtsimulation bereits in der Entwurfsphase?",
+          en: "Why run daylight simulations during early architectural design?",
+        },
+        answer: {
+          de: "Sie zeigt frühzeitig, wie Licht und Schatten im Tages- und Jahresverlauf wandern, und verhindert sowohl dunkle Raumzonen als auch Blendung und sommerliche Überhitzung.",
+          en: "Simulations predict sun and shadow paths across seasons, preventing dark interior zones as well as glare and summer overheating.",
+        },
+      },
+      {
+        question: {
+          de: "Wie werden Arbeits- und Wohnbereiche unterschiedlich belichtet?",
+          en: "How should workspaces and living areas be daylit differently?",
+        },
+        answer: {
+          de: "Arbeitsplätze profitieren von gleichmäßigem, blendfreiem Nordlicht, während Wohn- und Aufenthaltsbereiche gezielt dynamisches Sonnenlicht und Ausblicke nutzen.",
+          en: "Workstations benefit from even, glare-free north light, whereas living areas harness dynamic direct sunlight and framed exterior views.",
+        },
+      },
+    ],
     body: {
       de: `Licht ist für uns kein nachträgliches Detail, sondern ein aktiver Entwurfspartner. Durch gezielte Platzierung von Öffnungen, diffusem Nordlicht für Arbeitsplätze und dynamischem Sonnenlicht für Aufenthaltsbereiche bleibt das Gebäude im Tages- und Jahreszeitenverlauf lebendig.`,
       en: `Natural daylight defines volume, texture, and psychological well-being. Early daylight simulation ensures optimal illumination without glare or unwanted thermal loads.`,
@@ -955,6 +1249,32 @@ Wir bevorzugen Materialien, die in Würde altern und patinieren dürfen, statt k
       de: "Moderne Innenraumgestaltung mit Fokus auf Raumwirkung",
       en: "Modern interior design focusing on atmospheric perception",
     },
+    quickAnswer: {
+      de: "Gebaute Räume lenken Wahrnehmung, Wohlbefinden und Produktivität ohne ein einziges Wort. Über Akustik, Proportion, Material und Lichtführung steuern präzise planerische Entscheidungen, ob ein Raum Vertrauen oder Konzentration vermittelt.",
+      en: "Built environments shape perception, well-being, and productivity without uttering a word. Through acoustics, proportion, materiality, and daylighting, deliberate architectural sequencing guides emotion and behavior intuitively.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Wie beeinflusst Architektur Konzentration und Wohlbefinden der Nutzer?",
+          en: "How does architecture influence occupant focus and well-being?",
+        },
+        answer: {
+          de: "Raumakustik, Deckenhöhen, Tageslichtqualität und natürliche Materialien senken Stress, verbessern die Sprachverständlichkeit und unterstützen fokussiertes Arbeiten.",
+          en: "Room acoustics, ceiling proportions, natural daylight, and tactile materials reduce stress, improve speech clarity, and support concentrated work.",
+        },
+      },
+      {
+        question: {
+          de: "Was versteht man unter bewusster Raumsequenz?",
+          en: "What is intentional spatial sequencing?",
+        },
+        answer: {
+          de: "Die gezielte Abfolge von Eingang, Übergangszonen, Blickachsen und Aufenthaltsräumen, die Besucher intuitiv orientiert und passende Stimmungen erzeugt.",
+          en: "The deliberate progression from entry threshold through circulation and sightlines to main rooms, guiding visitors intuitively and establishing clear atmosphere.",
+        },
+      },
+    ],
     body: {
       de: `Jeder Raum hat Wirkung. Architektur spricht durch Akustik, Proportion, Material und Licht. Ob ein Foyer Vertrauen und Offenheit ausstrahlt oder ein Seminarraum maximale Konzentration unterstützt, ist das Ergebnis präziser planerischer Entscheidungen.`,
       en: `Built environments actively shape mood and social interactions. Intentional spatial sequencing guides human behavior naturally and intuitively.`,
@@ -988,6 +1308,32 @@ Wir bevorzugen Materialien, die in Würde altern und patinieren dürfen, statt k
       de: "Klares architektonisches Detail und Raumgeometrie",
       en: "Clean architectural detailing and spatial geometry",
     },
+    quickAnswer: {
+      de: "Gute Gestaltung ist kein dekorativer Effekt, sondern Haltung und Strategie: Sie beginnt bei der präzisen Analyse der Bauaufgabe und verbindet alltägliche Funktionalität, zeitlose Ästhetik und gesellschaftliche Verantwortung.",
+      en: "Good design is never decorative self-indulgence, but attitude and strategy: it starts with precise problem framing and unites everyday functionality, timeless aesthetics, and social responsibility.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Woran erkennt man gute architektonische Gestaltung in der Praxis?",
+          en: "How do you recognize good architectural design in practice?",
+        },
+        answer: {
+          de: "Daran, dass ein Gebäude im täglichen Gebrauch dauerhaft funktioniert, wirtschaftlich unterhalten werden kann und gestalterisch auch nach Jahrzehnten überzeugt.",
+          en: "A building proves its quality in everyday use, remains economical to maintain, and stays aesthetically compelling decades after completion.",
+        },
+      },
+      {
+        question: {
+          de: "Schließen sich gute Gestaltung und Kostendisziplin gegenseitig aus?",
+          en: "Are good design and strict budget discipline mutually exclusive?",
+        },
+        answer: {
+          de: "Nein. Gute Gestaltung entsteht durch kluge Grundrisse, klare Konstruktion und durchdachte Details – das vermeidet teure Umwege und Bauprobleme.",
+          en: "No. Strong design relies on efficient floor plans, clear structural logic, and well-resolved details—avoiding costly rework and construction errors.",
+        },
+      },
+    ],
     body: {
       de: `Gute Gestaltung beginnt bei der präzisen Fragestellung und endet erst dort, wo ein Raum im Alltag seine Qualität beweist. Sie verbindet Funktionalität, ästhetische Zeitlosigkeit und gesellschaftliche Verantwortung.`,
       en: `Design excellence unites purpose, material honesty, and emotional resonance into an enduring spatial statement.`,
@@ -1021,6 +1367,32 @@ Wir bevorzugen Materialien, die in Würde altern und patinieren dürfen, statt k
       de: "Dachgeschoss mit Holzbalken und gedämmten Wänden",
       en: "Attic with exposed timber rafters and insulated envelope",
     },
+    quickAnswer: {
+      de: "Die Baustoffwahl bestimmt die graue Energie und Wohngesundheit eines Gebäudes. Ökologische Alternativen wie Holz-Hybrid-Konstruktionen, Lehmbaustoffe und Hanfdämmung erreichen heute volle technische Reife bei hoher Recyclingfähigkeit.",
+      en: "Material selection defines a building's embodied carbon and indoor air quality. Ecological systems such as timber-hybrid structures, clay, and hemp insulation today match conventional performance while enabling cradle-to-cradle recyclability.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Sind Holz-Hybrid, Lehm und Hanf für mehrgeschossige Bauten technisch geeignet?",
+          en: "Are timber-hybrid, clay, and hemp suitable for multi-story buildings?",
+        },
+        answer: {
+          de: "Ja. Moderne Holz-Hybrid-Systeme, Lehmplatten und Hanfdämmstoffe erfüllen hohe Anforderungen an Statik, Brandschutz und Wärmeschutz bei deutlich geringerer grauer Energie.",
+          en: "Yes. Modern timber-hybrid assemblies, clay boards, and hemp insulation meet strict structural, fire, and thermal codes with far lower embodied carbon.",
+        },
+      },
+      {
+        question: {
+          de: "Was bedeutet graue Energie bei Baustoffen?",
+          en: "What does embodied energy mean in building materials?",
+        },
+        answer: {
+          de: "Graue Energie umfasst sämtliche Energie- und CO₂-Aufwendungen für Rohstoffgewinnung, Herstellung, Transport, Einbau und späteren Rückbau eines Bauteils.",
+          en: "Embodied energy covers all energy and carbon emissions required to extract, manufacture, transport, install, and eventually deconstruct or recycle a building component.",
+        },
+      },
+    ],
     body: {
       de: `Die Wahl der Baustoffe entscheidet über den CO₂-Fußabdruck und die Schadstofffreiheit eines Gebäudes. Holz-Hybrid-Konstruktionen, Lehmbaustoffe und Hanfdämmungen stehen heute technisch und gestalterisch auf Augenhöhe mit konventionellen Materialien und bieten überragende Recyclingfähigkeit.`,
       en: `Low embodied energy, cradle-to-cradle recyclability, and non-toxic indoor air quality define the next generation of building materials.`,
@@ -1054,6 +1426,32 @@ Wir bevorzugen Materialien, die in Würde altern und patinieren dürfen, statt k
       de: "Entwurf eines mehrstöckigen Mehrfamilienhauses mit Grünanlagen",
       en: "Architectural blueprint of a multi-family residential building with gardens",
     },
+    quickAnswer: {
+      de: "Nachhaltigkeit wird in den ersten Entwurfsphasen entschieden: Standortwahl, solare Ausrichtung, kompakte Hüllflächen, zonierte Grundrisse und effektiver sommerlicher Sonnenschutz senken den Energiebedarf dauerhaft ohne Mehrkosten.",
+      en: "Sustainability is decided during the earliest design phases: site selection, solar orientation, compact building massing, zoned layouts, and summer shading cut long-term energy demand at zero cost premium.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Welche Entwurfsentscheidungen sparen Energie ohne teure Zusatztechnik?",
+          en: "Which early design choices save energy without expensive technology?",
+        },
+        answer: {
+          de: "Ein kompakter Baukörper, nach Süden orientierte Winter-Solarfenster, zoniert angeordnete Nebenräume sowie baulicher Sonnenschutz und Begrünung für den Sommer.",
+          en: "Compact massing, winter solar orientation, thermally zoned floor plans, and passive architectural shading and greenery to prevent summer overheating.",
+        },
+      },
+      {
+        question: {
+          de: "Warum ist nachhaltiges Planen in HOAI LPH 1–2 am wirksamsten?",
+          en: "Why is sustainable planning most effective in HOAI Phases 1–2?",
+        },
+        answer: {
+          de: "In den frühen Phasen lassen sich Kubatur, Ausrichtung und Grundriss noch frei optimieren – spätere Korrekturen am fertigen Bauantrag sind teuer oder unmöglich.",
+          en: "Early phases allow free optimization of massing, orientation, and layout—retrofitting energy performance after permit submission is costly or impossible.",
+        },
+      },
+    ],
     body: {
       de: `Ein nachhaltiges Gebäude entsteht am Zeichentisch. Durch zonierte Grundrisse, passive Solargewinne im Winter, wirksamen sommerlichen Sonnenschutz und Begrünungskonzepte werden Energieverbräuche vorab ohne Zusatzkosten minimiert.`,
       en: `Passive architectural design — solar orientation, compact massing, natural ventilation — provides the greatest environmental impact at zero cost premium.`,
@@ -1087,6 +1485,32 @@ Wir bevorzugen Materialien, die in Würde altern und patinieren dürfen, statt k
       de: "Grafik und Baukonzept für nachhaltige Architektur",
       en: "Concept schematic for sustainable architectural planning",
     },
+    quickAnswer: {
+      de: "Nachhaltiges Bauen ruht auf drei gleichwertigen Säulen: Ökologie (Ressourcenschonung und CO₂-Reduktion), Ökonomie (niedrige Lebenszykluskosten und Werterhalt) sowie Soziales (Barrierefreiheit, Raumgesundheit und Inklusion) nach GEG und ESG.",
+      en: "Sustainable construction rests on three equal pillars: Ecology (resource conservation and carbon reduction), Economy (lifecycle cost optimization and asset resilience), and Social quality (accessibility, healthy interiors, and inclusion) aligned with GEG and ESG.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Welche drei Säulen definieren nachhaltiges Bauen nach GEG und ESG?",
+          en: "Which three pillars define sustainable building under GEG and ESG?",
+        },
+        answer: {
+          de: "Ökologie (Energie- und Materialbilanz), Ökonomie (Lebenszyklus- und Betriebskosten) und Soziales (Barrierefreiheit, Schallschutz, gesundes Raumklima und Flexibilität).",
+          en: "Ecology (energy and embodied carbon), Economy (lifecycle and operating costs), and Social sustainability (accessibility, indoor air quality, acoustics, and adaptability).",
+        },
+      },
+      {
+        question: {
+          de: "Warum lohnt sich nachhaltiges Bauen wirtschaftlich über den Lebenszyklus?",
+          en: "Why does sustainable building pay off economically across the lifecycle?",
+        },
+        answer: {
+          de: "Weil Betriebskosten über Jahrzehnte die reinen Baukosten übersteigen und ESG-konforme Gebäude geringere Finanzierungskosten sowie stabilere Wiederverkaufswerte erzielen.",
+          en: "Because multi-decade operating costs exceed upfront construction costs, and ESG-aligned buildings secure lower financing rates and stronger resale values.",
+        },
+      },
+    ],
     body: {
       de: `Nachhaltigkeit im Bauwesen stützt sich auf Ökologie (Ressourcenschonung & CO₂-Reduktion), Ökonomie (Lebenszykluskosten & Werterhalt) und Soziales (Barrierefreiheit, Raumgesundheit & Inklusion).`,
       en: `Sustainable architecture bridges ecological responsibility, long-term asset value preservation, and universal social accessibility.`,
@@ -1120,6 +1544,32 @@ Wir bevorzugen Materialien, die in Würde altern und patinieren dürfen, statt k
       de: "Porträt und Skizzen zur nachhaltigen Architektur",
       en: "Portrait and schematics on ecological architecture",
     },
+    quickAnswer: {
+      de: "Echte Nachhaltigkeit entsteht lange vor dem ersten Spatenstich: Nicht erst die Solaranlage auf dem Dach, sondern flächensparende Grundrisse, regionale Baustoffe, gestalterische Reduktion und zirkuläre Rückbaufähigkeit schaffen zukunftsfähige Baukultur.",
+      en: "True sustainability begins long before breaking ground: rather than relying solely on rooftop solar tech, compact layouts, regional materials, design restraint, and circular deconstructability establish lasting building culture.",
+    },
+    faqs: [
+      {
+        question: {
+          de: "Warum beginnt Nachhaltigkeit laut Dipl.-Ing. Majeed Shams vor dem Spatenstich?",
+          en: "Why does sustainability begin before breaking ground according to Dipl.-Ing. Majeed Shams?",
+        },
+        answer: {
+          de: "Weil die größten Hebel für Ressourcenschonung und Zirkularität bereits im Entwurfskonzept, bei der Grundstücksausnutzung und bei der Materialwahl festgelegt werden.",
+          en: "Because the biggest levers for resource conservation and circularity are locked in during conceptual layout, site planning, and material selection.",
+        },
+      },
+      {
+        question: {
+          de: "Reicht regenerative Haustechnik allein für ein nachhaltiges Gebäude aus?",
+          en: "Is renewable building technology alone enough for a sustainable building?",
+        },
+        answer: {
+          de: "Nein. Haustechnik ergänzt eine nachhaltige Architektur, kann aber überdimensionierte Grundrisse oder nicht recyclingfähige Konstruktionen nicht ausgleichen.",
+          en: "No. MEP tech complements sustainable architecture, but cannot compensate for oversized floor areas or non-recyclable structural assemblies.",
+        },
+      },
+    ],
     body: {
       de: `„Nachhaltigkeit ist nicht gleichbedeutend mit teurer Technik oder einer Solaranlage auf dem Dach. Architektur selbst kann durch kluge Grundrisse, regionale Baustoffe und Zirkularität nachhaltig sein.“ – Dipl.-Ing. Majeed Shams im Interview.`,
       en: `“Sustainability is not merely adding solar panels to a conventional structure; it begins with the spatial concept, material restraint, and circular longevity.” — Dipl.-Ing. Majeed Shams.`,

@@ -47,7 +47,14 @@ import { regionalLandingPages, RegionalLandingPageData } from "./data/regionalLa
 import { ComparisonPage } from "./components/ComparisonPage";
 import { comparisonTopics } from "./data/comparisons";
 import { trackPageView } from "./lib/analytics";
-import { updatePageSeo, getProjectSeo, getBlogPostSeo, getCaseStudySeo } from "./lib/seo";
+import {
+  updatePageSeo,
+  getProjectSeo,
+  getBlogPostSeo,
+  getCaseStudySeo,
+  getComparisonSeo,
+  getResearchTopicSeo,
+} from "./lib/seo";
 import { parsePathLocale, getLocalizedPath } from "./lib/i18nRouting";
 
 export function App() {
@@ -86,10 +93,25 @@ export function App() {
     document.documentElement.lang = detectedLang;
     setRequestedPath(rawPath);
     trackPageView(rawPath);
+    setActiveLegalPage(null);
     setActiveRegionalPage(null);
-    setIsB2BPage(false);
+    setActiveCaseStudy(null);
+    setActiveProject(null);
+    setActiveBlogPost(null);
+    setIsProjectsPage(false);
+    setIsFounderPage(false);
     setIsFounderPortalPage(false);
+    setIsVCardPage(false);
+    setIsAboutPage(false);
+    setIsClientsPage(false);
+    setIsSiteVisitsPage(false);
+    setIsBlogPage(false);
+    setIsResearchPage(false);
     setActiveResearchTopic(null);
+    setIsB2BPage(false);
+    setIsComparisonPage(false);
+    setActiveComparisonTopicId("boutique-vs-grossbuero");
+    setIsNotFound(false);
 
     // 0. Regional Hub-and-Spoke Landing Pages (/architektur-frankfurt, /architektur-roedermark, /architektur-dreieich, /stadtplanung-hessen)
     const regionalKey = path.replace(/^\//, "");
@@ -734,10 +756,10 @@ export function App() {
       updatePageSeo({
         title: activeRegionalPage.metaTitle[language] ?? activeRegionalPage.metaTitle.de,
         description: activeRegionalPage.metaDescription[language] ?? activeRegionalPage.metaDescription.de,
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en" : ""}${regCanonicalPath}`,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath(regCanonicalPath, language)}`,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
-          { name: activeRegionalPage.eyebrow[language] ?? activeRegionalPage.eyebrow.de, item: `${language === "en" ? "/en" : ""}${regCanonicalPath}` },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
+          { name: activeRegionalPage.eyebrow[language] ?? activeRegionalPage.eyebrow.de, item: getLocalizedPath(regCanonicalPath, language) },
         ],
         alternateLanguages: [
           { lang: "de", href: `https://shams-consult.de${regCanonicalPath}` },
@@ -757,18 +779,12 @@ export function App() {
       updatePageSeo(getCaseStudySeo(activeCaseStudy, language));
     } else if (isProjectsPage) {
       updatePageSeo({
-        title:
-          language === "en"
-            ? "Realized Projects & Architecture Portfolio | Shams Consult"
-            : "Realisierte Projekte & Bauten — Portfolio | Shams Consult",
-        description:
-          language === "en"
-            ? "Explore our architectural references: residential complexes, commercial developments, and urban master plans in Frankfurt & Rhine-Main."
-            : "Entdecken Sie unsere Referenzen: Wohnungsbau, Gewerbeimmobilien, Baugenehmigungen und Stadtplanung in Frankfurt am Main & Rhein-Main.",
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en/projects" : "/projects"}`,
+        title: t.routes.projects.title,
+        description: t.routes.projects.desc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/projects", language)}`,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
-          { name: language === "en" ? "Projects" : "Projekte", item: language === "en" ? "/en/projects" : "/projects" },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
+          { name: t.routes.projects.breadcrumb, item: getLocalizedPath("/projects", language) },
         ],
         alternateLanguages: [
           { lang: "de", href: "https://shams-consult.de/projects" },
@@ -778,18 +794,12 @@ export function App() {
       });
     } else if (isBlogPage) {
       updatePageSeo({
-        title:
-          language === "en"
-            ? "Architecture Journal & Insights | Shams Consult Frankfurt"
-            : "Fachmagazin für Architektur & Baurecht | Shams Consult",
-        description:
-          language === "en"
-            ? "Expert articles on German building codes (HBO), sustainability, and urban planning by Dipl.-Ing. Majeed Shams."
-            : "Fachartikel zu Architektur, Bauordnungsrecht Hessen, HBO, nachhaltigem Bauen und Städtebau von Architekt Dipl.-Ing. Majeed Shams.",
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en/blog" : "/blog"}`,
+        title: t.routes.blog.title,
+        description: t.routes.blog.desc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/blog", language)}`,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
-          { name: language === "en" ? "Journal" : "Magazin", item: language === "en" ? "/en/blog" : "/blog" },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
+          { name: t.routes.blog.breadcrumb, item: getLocalizedPath("/blog", language) },
         ],
         alternateLanguages: [
           { lang: "de", href: "https://shams-consult.de/blog" },
@@ -799,18 +809,12 @@ export function App() {
       });
     } else if (isAboutPage) {
       updatePageSeo({
-        title:
-          language === "en"
-            ? "About the Practice — Shams Consult Architecture"
-            : "Über uns — Architekturbüro Shams Consult | Frankfurt & Rhein-Main",
-        description:
-          language === "en"
-            ? "Learn about Shams Consult: Licensed architectural practice & urban planning consultancy (AKH Hessen No. 21886) in Frankfurt am Main."
-            : "Erfahren Sie mehr über Shams Consult: Staatlich anerkanntes Planungsbüro für Architektur & Stadtplanung (AKH Hessen Nr. 21886) in Frankfurt am Main.",
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en/about" : "/about"}`,
+        title: t.routes.about.title,
+        description: t.routes.about.desc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/about", language)}`,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
-          { name: language === "en" ? "About Us" : "Über uns", item: language === "en" ? "/en/about" : "/about" },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
+          { name: t.routes.about.breadcrumb, item: getLocalizedPath("/about", language) },
         ],
         alternateLanguages: [
           { lang: "de", href: "https://shams-consult.de/about" },
@@ -820,19 +824,13 @@ export function App() {
       });
     } else if (isFounderPortalPage) {
       updatePageSeo({
-        title:
-          language === "en"
-            ? "Founder Portal — Official Marketing & B2B Assets | Shams Consult"
-            : "Gründer-Portal — Offizielle Flyer & B2B-Unterlagen | Shams Consult",
-        description:
-          language === "en"
-            ? "Restricted Founder Portal for Dipl.-Ing. Majeed Shams. Access high-resolution brochures, LinkedIn PDFs, and partnership whitepapers."
-            : "Geschützter Inhaber-Bereich für Dipl.-Ing. Majeed Shams. Download hochauflösender Flyer, LinkedIn-Dokumente und B2B-Kooperationsunterlagen.",
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en/founder-portal" : "/founder-portal"}`,
+        title: t.routes.founderPortal.title,
+        description: t.routes.founderPortal.desc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/founder-portal", language)}`,
         noIndex: true,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
-          { name: language === "en" ? "Founder Portal" : "Gründer-Portal", item: language === "en" ? "/en/founder-portal" : "/founder-portal" },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
+          { name: t.routes.founderPortal.breadcrumb, item: getLocalizedPath("/founder-portal", language) },
         ],
         alternateLanguages: [
           { lang: "de", href: "https://shams-consult.de/founder-portal" },
@@ -842,18 +840,12 @@ export function App() {
       });
     } else if (isFounderPage) {
       updatePageSeo({
-        title:
-          language === "en"
-            ? "Dipl.-Ing. Majeed Shams — Architect & Urban Planner"
-            : "Dipl.-Ing. Majeed Shams — Architekt & Stadtplaner | Shams Consult",
-        description:
-          language === "en"
-            ? "Professional profile of Dipl.-Ing. (FH) Majeed Shams M.Eng.: Licensed German Architect & Urban Planner, AKH Hesse Member No. 21886."
-            : "Profil von Dipl.-Ing. (FH) Majeed Shams M.Eng.: Architekt & Stadtplaner, AKH Hessen Mitglied (Nr. 21886), 15+ Jahre Planungserfahrung.",
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en/founder" : "/founder"}`,
+        title: t.routes.founder.title,
+        description: t.routes.founder.desc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/founder", language)}`,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
-          { name: language === "en" ? "Founder" : "Gründer", item: language === "en" ? "/en/founder" : "/founder" },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
+          { name: t.routes.founder.breadcrumb, item: getLocalizedPath("/founder", language) },
         ],
         alternateLanguages: [
           { lang: "de", href: "https://shams-consult.de/founder" },
@@ -863,18 +855,12 @@ export function App() {
       });
     } else if (isVCardPage) {
       updatePageSeo({
-        title:
-          language === "en"
-            ? "Dipl.-Ing. Majeed Shams — Digital Business Card & Contact (vCard)"
-            : "Dipl.-Ing. Majeed Shams — Digitale Visitenkarte & Kontakt (vCard) | Shams Consult",
-        description:
-          language === "en"
-            ? "Digital business card of Dipl.-Ing. (FH) Majeed Shams M.Eng. (AKH Hesse No. 21886). Save contact details directly to your phone address book."
-            : "Digitale Visitenkarte von Dipl.-Ing. (FH) Majeed Shams M.Eng. (AKH Hessen Nr. 21886). Kontaktdaten direkt als vCard im Smartphone-Adressbuch speichern.",
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en/card" : "/card"}`,
+        title: t.routes.card.title,
+        description: t.routes.card.desc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/card", language)}`,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
-          { name: language === "en" ? "Business Card" : "Visitenkarte", item: language === "en" ? "/en/card" : "/card" },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
+          { name: t.routes.card.breadcrumb, item: getLocalizedPath("/card", language) },
         ],
         alternateLanguages: [
           { lang: "de", href: "https://shams-consult.de/card" },
@@ -884,20 +870,14 @@ export function App() {
       });
     } else if (isB2BPage) {
       updatePageSeo({
-        title:
-          language === "en"
-            ? "B2B Property Developers & Investors — Architecture & Master Planning | Shams Consult"
-            : "B2B Bauträger & Investoren — Architektur & Stadtplanung aus einer Hand | Shams Consult",
-        description:
-          language === "en"
-            ? "Specialized architectural and statutory zoning services for commercial developers and investors in Frankfurt & Rhine-Main. Maximized floor area, zero interface lag, and complete HOAI phases 1–8."
-            : "Spezialisierte Architektur- und Bauleitplanung für Bauträger und institutionelle Investoren in Frankfurt und Rhein-Main. BGF-Maximierung, B-Plan-Sicherheit und HOAI-Phasen 1–8 aus einer Hand.",
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en/bautraeger-investoren" : "/bautraeger-investoren"}`,
+        title: t.routes.b2b.title,
+        description: t.routes.b2b.desc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/bautraeger-investoren", language)}`,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
           {
-            name: language === "en" ? "Developers & Investors" : "Bauträger & Investoren",
-            item: language === "en" ? "/en/bautraeger-investoren" : "/bautraeger-investoren",
+            name: t.routes.b2b.breadcrumb,
+            item: getLocalizedPath("/bautraeger-investoren", language),
           },
         ],
         alternateLanguages: [
@@ -906,20 +886,16 @@ export function App() {
           { lang: "x-default", href: "https://shams-consult.de/bautraeger-investoren" },
         ],
       });
+    } else if (isResearchPage && activeResearchTopic) {
+      updatePageSeo(getResearchTopicSeo(activeResearchTopic, language, t.researchTopicPage));
     } else if (isResearchPage) {
       updatePageSeo({
-        title:
-          language === "en"
-            ? "Research, Academic Theses & Teaching | Shams Consult"
-            : "Forschung, Thesen & Lehre | Shams Consult Architektur",
-        description:
-          language === "en"
-            ? "Scientific theses and urban planning research by Shams Consult at the intersection of architecture and urbanism."
-            : "Wissenschaftliche Thesen und städtebauliche Forschungsschwerpunkte von Shams Consult an der Schnittstelle von Architektur und Urbanistik.",
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en/research" : "/research"}`,
+        title: t.routes.research.title,
+        description: t.routes.research.desc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/research", language)}`,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
-          { name: language === "en" ? "Research" : "Forschung", item: language === "en" ? "/en/research" : "/research" },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
+          { name: t.routes.research.breadcrumb, item: getLocalizedPath("/research", language) },
         ],
         alternateLanguages: [
           { lang: "de", href: "https://shams-consult.de/research" },
@@ -929,18 +905,12 @@ export function App() {
       });
     } else if (isClientsPage) {
       updatePageSeo({
-        title:
-          language === "en"
-            ? "Clients, Partners & References | Shams Consult"
-            : "Auftraggeber, Partner & Referenzen | Shams Consult",
-        description:
-          language === "en"
-            ? "Successful collaborations with institutional clients, developers, municipalities, and private builders in Germany."
-            : "Erfolgreiche Zusammenarbeiten mit institutionellen Bauherren, Bauträgern, Kommunen und privaten Auftraggebern in Hessen.",
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en/clients" : "/clients"}`,
+        title: t.routes.clients.title,
+        description: t.routes.clients.desc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/clients", language)}`,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
-          { name: language === "en" ? "Partners" : "Partner", item: language === "en" ? "/en/clients" : "/clients" },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
+          { name: t.routes.clients.breadcrumb, item: getLocalizedPath("/clients", language) },
         ],
         alternateLanguages: [
           { lang: "de", href: "https://shams-consult.de/clients" },
@@ -950,18 +920,12 @@ export function App() {
       });
     } else if (isSiteVisitsPage) {
       updatePageSeo({
-        title:
-          language === "en"
-            ? "Site Visits & Construction Insights | Shams Consult"
-            : "Baustelleneinblicke & Vor-Ort-Impressionen | Shams Consult",
-        description:
-          language === "en"
-            ? "On-site construction supervision, German VOB compliance, and progress updates from projects across Rhine-Main."
-            : "Direkte Einblicke von der Baustelle: Qualitätskontrolle, VOB-konforme Bauüberwachung und Baufortschritte in Frankfurt und Rhein-Main.",
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en/site-visits" : "/site-visits"}`,
+        title: t.routes.siteVisits.title,
+        description: t.routes.siteVisits.desc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/site-visits", language)}`,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
-          { name: language === "en" ? "Site Visits" : "Baustelleneinblicke", item: language === "en" ? "/en/site-visits" : "/site-visits" },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
+          { name: t.routes.siteVisits.breadcrumb, item: getLocalizedPath("/site-visits", language) },
         ],
         alternateLanguages: [
           { lang: "de", href: "https://shams-consult.de/site-visits" },
@@ -971,12 +935,12 @@ export function App() {
       });
     } else if (activeLegalPage === "impressum") {
       updatePageSeo({
-        title: language === "en" ? "Legal Notice & Regulatory Details | Shams Consult" : "Impressum & Rechtliche Angaben | Shams Consult",
-        description: "Impressum und berufsrechtliche Angaben des Architekturbüros Shams Consult in Frankfurt am Main.",
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en/impressum" : "/impressum"}`,
+        title: t.routes.impressum.title,
+        description: t.routes.impressum.desc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/impressum", language)}`,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
-          { name: language === "en" ? "Legal Notice" : "Impressum", item: language === "en" ? "/en/impressum" : "/impressum" },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
+          { name: t.routes.impressum.breadcrumb, item: getLocalizedPath("/impressum", language) },
         ],
         alternateLanguages: [
           { lang: "de", href: "https://shams-consult.de/impressum" },
@@ -986,12 +950,12 @@ export function App() {
       });
     } else if (activeLegalPage === "datenschutz") {
       updatePageSeo({
-        title: language === "en" ? "Privacy Policy | Shams Consult" : "Datenschutzerklärung | Shams Consult",
-        description: "Datenschutzerklärung der Shams Consult gemäß DSGVO.",
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en/datenschutz" : "/datenschutz"}`,
+        title: t.routes.datenschutz.title,
+        description: t.routes.datenschutz.desc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/datenschutz", language)}`,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
-          { name: language === "en" ? "Privacy Policy" : "Datenschutz", item: language === "en" ? "/en/datenschutz" : "/datenschutz" },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
+          { name: t.routes.datenschutz.breadcrumb, item: getLocalizedPath("/datenschutz", language) },
         ],
         alternateLanguages: [
           { lang: "de", href: "https://shams-consult.de/datenschutz" },
@@ -1001,12 +965,12 @@ export function App() {
       });
     } else if (activeLegalPage === "widerruf") {
       updatePageSeo({
-        title: language === "en" ? "Right of Withdrawal | Shams Consult" : "Widerrufsbelehrung | Shams Consult",
-        description: "Widerrufsbelehrung für Verbraucher gemäß Fernabsatzrecht.",
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en/widerruf" : "/widerruf"}`,
+        title: t.routes.widerruf.title,
+        description: t.routes.widerruf.desc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/widerruf", language)}`,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
-          { name: language === "en" ? "Right of Withdrawal" : "Widerruf", item: language === "en" ? "/en/widerruf" : "/widerruf" },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
+          { name: t.routes.widerruf.breadcrumb, item: getLocalizedPath("/widerruf", language) },
         ],
         alternateLanguages: [
           { lang: "de", href: "https://shams-consult.de/widerruf" },
@@ -1016,12 +980,12 @@ export function App() {
       });
     } else if (activeLegalPage === "barrierefreiheit") {
       updatePageSeo({
-        title: language === "en" ? "Accessibility Statement | Shams Consult" : "Erklärung zur Barrierefreiheit | Shams Consult",
-        description: "Erklärung zur digitalen Barrierefreiheit gemäß BITV 2.0 und WCAG 2.1 AA.",
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en/barrierefreiheit" : "/barrierefreiheit"}`,
+        title: t.routes.barrierefreiheit.title,
+        description: t.routes.barrierefreiheit.desc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/barrierefreiheit", language)}`,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
-          { name: language === "en" ? "Accessibility" : "Barrierefreiheit", item: language === "en" ? "/en/barrierefreiheit" : "/barrierefreiheit" },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
+          { name: t.routes.barrierefreiheit.breadcrumb, item: getLocalizedPath("/barrierefreiheit", language) },
         ],
         alternateLanguages: [
           { lang: "de", href: "https://shams-consult.de/barrierefreiheit" },
@@ -1030,46 +994,30 @@ export function App() {
         ],
       });
     } else if (isComparisonPage) {
+      const cleanComparePath = window.location.pathname.replace(/^\/(en|de)(?=\/|$)/, "") || "/";
+      const isHubRoot =
+        cleanComparePath === "/vergleich" ||
+        cleanComparePath === "/vergleiche" ||
+        cleanComparePath === "/comparison" ||
+        cleanComparePath === "/comparisons";
       const topic =
         comparisonTopics.find((t) => t.id === activeComparisonTopicId || t.slug === activeComparisonTopicId) ||
         comparisonTopics[0];
-      const topicTitle = topic.metaTitle[language] ?? topic.metaTitle.de;
-      const topicDesc = topic.metaDescription[language] ?? topic.metaDescription.de;
-      updatePageSeo({
-        title: topicTitle,
-        description: topicDesc,
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en" : ""}/vergleich/${topic.slug}`,
-        breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
-          { name: language === "en" ? "Comparisons" : "Vergleiche", item: language === "en" ? "/en/vergleich" : "/vergleich" },
-          { name: topic.badge[language] ?? topic.badge.de, item: `${language === "en" ? "/en" : ""}/vergleich/${topic.slug}` },
-        ],
-        alternateLanguages: [
-          { lang: "de", href: `https://shams-consult.de/vergleich/${topic.slug}` },
-          { lang: "en", href: `https://shams-consult.de/en/vergleich/${topic.slug}` },
-          { lang: "x-default", href: `https://shams-consult.de/vergleich/${topic.slug}` },
-        ],
-      });
+      updatePageSeo(getComparisonSeo(topic, language, isHubRoot));
     } else if (isNotFound) {
       updatePageSeo({
-        title: language === "en" ? "Page Not Found (404) | Shams Consult" : "Seite nicht gefunden (404) | Shams Consult",
-        description: language === "en" ? "The requested page could not be found." : "Die angeforderte Seite konnte leider nicht gefunden werden.",
+        title: t.routes.notFound.title,
+        description: t.routes.notFound.desc,
         canonicalUrl: `https://shams-consult.de${requestedPath}`,
         noIndex: true,
       });
     } else {
       updatePageSeo({
-        title:
-          language === "en"
-            ? "Shams Consult — Architecture, Urban Planning & Project Development | Frankfurt & Rödermark"
-            : "Shams Consult — Architekturbüro für Architektur, Stadtplanung & Projektentwicklung | Frankfurt & Rödermark",
-        description:
-          language === "en"
-            ? "Shams Consult — Architectural practice for architecture, urban planning & project development in Frankfurt & Rödermark (Rhine-Main). AKH Hessen Member (No. 21886). 15+ years experience."
-            : "Shams Consult — Architekturbüro für Architektur, Stadtplanung und Projektentwicklung in Frankfurt am Main & Rödermark (Rhein-Main). AKH Hessen Mitglied (Nr. 21886). 15+ Jahre Erfahrung. Jetzt Erstgespräch vereinbaren.",
-        canonicalUrl: `https://shams-consult.de${language === "en" ? "/en" : "/"}`,
+        title: t.routes.homeTitle,
+        description: t.routes.homeDesc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/", language)}`,
         breadcrumbs: [
-          { name: language === "en" ? "Home" : "Start", item: language === "en" ? "/en" : "/" },
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
         ],
         alternateLanguages: [
           { lang: "de", href: "https://shams-consult.de/" },
@@ -1103,6 +1051,7 @@ export function App() {
     isFounderPortalPage,
     isVCardPage,
     isResearchPage,
+    activeResearchTopic,
     isB2BPage,
     isClientsPage,
     isSiteVisitsPage,
@@ -1112,6 +1061,7 @@ export function App() {
     activeLegalPage,
     isNotFound,
     t.faqSection.items,
+    t.researchTopicPage,
   ]);
 
   const navigateTo = (path: string) => {
@@ -1194,7 +1144,7 @@ export function App() {
   const handleBookConsultation = () => {
     const isHome = window.location.pathname === "/" || window.location.pathname === "/en";
     if (!isHome) {
-      navigateTo(language === "en" ? "/en#contact" : "/#contact");
+      navigateTo(getLocalizedPath("/#contact", language));
     } else {
       const contactEl = document.getElementById("contact");
       if (contactEl) {
@@ -1308,8 +1258,8 @@ export function App() {
             topic={activeResearchTopic}
             t={t.researchTopicPage}
             language={language}
-            onBack={() => navigateTo(language === "en" ? "/en/research" : "/forschung")}
-            onNavigateTopic={(slug) => navigateTo(language === "en" ? `/en/research/${slug}` : `/forschung/${slug}`)}
+            onBack={() => navigateTo(getLocalizedPath("/forschung", language))}
+            onNavigateTopic={(slug) => navigateTo(getLocalizedPath(`/forschung/${slug}`, language))}
           />
         ) : isResearchPage ? (
           /* Dedicated Research & Theses Page */
@@ -1317,12 +1267,13 @@ export function App() {
             t={t.research}
             language={language}
             onBack={handleBackToHome}
-            onNavigateTopic={(slug) => navigateTo(language === "en" ? `/en/research/${slug}` : `/forschung/${slug}`)}
+            onNavigateTopic={(slug) => navigateTo(getLocalizedPath(`/forschung/${slug}`, language))}
             onBookConsultation={handleBookConsultation}
           />
         ) : activeBlogPost ? (
           /* Dedicated Blog Post Detail Page */
           <BlogDetail
+            key={activeBlogPost.slug}
             post={activeBlogPost}
             t={t.blog}
             language={language}

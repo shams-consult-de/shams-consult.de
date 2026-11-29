@@ -22,6 +22,12 @@ export interface Translations {
     titlePart1: string;
     titleHighlight: string;
     subtitle: string;
+    definitionLabel: string;
+    definitionText: string;
+    definitionFacts: Array<{
+      label: string;
+      value: string;
+    }>;
     philosophyStatement: string;
     bookConsultation: string;
     viewProjects: string;
@@ -454,6 +460,7 @@ export interface Translations {
     heading: string;
     subtitle: string;
     actionPrompt: string;
+    actionNote: string;
     actionCta: string;
     items: Array<{
       question: string;
@@ -574,6 +581,377 @@ export interface Translations {
     acceptAll: string;
     acceptEssential: string;
   };
+  blogExtras: {
+    planningPartnership: string;
+    quickAnswerAria: string;
+    quickAnswerHeading: string;
+    faqEyebrow: string;
+    faqHeading: string;
+  };
+  comparisonPage: {
+    breadcrumbHome: string;
+    breadcrumbCategory: string;
+    quickAnswerAria: string;
+    quickAnswerHeading: string;
+    scheduleConsultation: string;
+    backToHome: string;
+    topicsLabel: string;
+    keyTakeawayHeading: string;
+    comparisonHeading: string;
+    comparisonSubtitle: string;
+    criterionHeader: string;
+    coreTakeawaysBadge: string;
+    advantagesHeading: string;
+    faqEyebrow: string;
+    faqHeading: string;
+    personalConsultationBadge: string;
+    ctaHeading: string;
+    ctaDescription: string;
+  };
+  aboutPageExtra: {
+    teamRoles: {
+      principal: string;
+      architect: string;
+      siteSupervision: string;
+      conceptualDesign: string;
+      visualization: string;
+    };
+    teamCredentials: {
+      majeed: string;
+      hatice: string;
+      samuel: string;
+      ronak: string;
+      farhad: string;
+    };
+    statYearsExperience: string;
+    statBuiltProjects: string;
+    statLargestProject: string;
+    statMemberNumber: string;
+    ctaHeading: string;
+    ctaDesc: string;
+    ctaButton: string;
+  };
+  b2bPartnersPage: {
+    backToHome: string;
+    brandTag: string;
+    heroEyebrow: string;
+    heroTitleBefore: string;
+    heroTitleHighlight: string;
+    heroTitleAfter: string;
+    heroSubtitle: string;
+    badgeAkh: string;
+    badgeDegrees: string;
+    badgeHoai: string;
+    metrics: Array<{ value: string; label: string; sub: string }>;
+    lifecycleSteps: Array<{ step: string; name: string; lp: string; desc: string }>;
+    flyers: Array<{ id: string; title: string; subtitle: string; format: string; downloadUrl: string; accent: string }>;
+    gallery: Array<{ src: string; title: string; desc: string }>;
+    advantageBadge: string;
+    advantageHeading: string;
+    advantages: Array<{ title: string; desc: string }>;
+    flagshipBadge: string;
+    flagshipTitle: string;
+    flagshipDesc: string;
+    projectPartnerLabel: string;
+    aerialAlt: string;
+    siteBadge: string;
+    specs: Array<{ label: string; value: string; sub: string }>;
+    viewDossier: string;
+    visitPartner: string;
+    beforeAfterBadge: string;
+    beforeAfterHeading: string;
+    beforeAfterDesc: string;
+    lifecycleBadge: string;
+    lifecycleHeading: string;
+    lifecycleDesc: string;
+    siteVisitsBadge: string;
+    siteVisitsHeading: string;
+    siteVisitsDesc: string;
+    downloadBadge: string;
+    downloadHeading: string;
+    downloadDesc: string;
+    generatePdf: string;
+    ctaBadge: string;
+    ctaHeading: string;
+    ctaDesc: string;
+    ctaButton: string;
+    mobileCall: string;
+    mobileConsult: string;
+  };
+  beforeAfter: {
+    sliderAriaPrefix: string;
+    swipeHint: string;
+    beforeLabel: string;
+    afterLabel: string;
+    systemComponentLabel: string;
+    projectCounterUnit: string;
+    prevTitle: string;
+    pauseTitle: string;
+    playTitle: string;
+    nextTitle: string;
+  };
+  caseStudiesSection: {
+    verifiedBadge: string;
+    ratingLabel: string;
+    statement: string;
+    verifyOnGoogle: string;
+    gbpSubtext: string;
+    reviewsEyebrow: string;
+    reviewsHeading: string;
+    reviewsHint: string;
+    verifiedReviewFallback: string;
+    defaultLocation: string;
+    readCaseStudy: string;
+    prevTitle: string;
+    pauseTitle: string;
+    playTitle: string;
+    nextTitle: string;
+  };
+  caseStudyDetail: {
+    backToOverview: string;
+    viewOriginalGoogle: string;
+    trustBadge: string;
+    referralQuote: string;
+    founderTitle: string;
+    reviewerLabel: string;
+    serviceAreaLabel: string;
+    legalBasisLabel: string;
+    founderResponseLabel: string;
+    challengeLabel: string;
+    problemTitle: string;
+    solutionLabel: string;
+    approachTitle: string;
+    outcomeLabel: string;
+    approvedTitle: string;
+    ctaHeading: string;
+    ctaDesc: string;
+    ctaBook: string;
+    backToOverviewBtn: string;
+  };
+  featuredProjectsSection: {
+    heading: string;
+    subtitlePrefix: string;
+    subtitleSuffix: string;
+    viewProject: string;
+    prevTitle: string;
+    pauseTitle: string;
+    playTitle: string;
+    nextTitle: string;
+    interactiveBadge: string;
+    beforeAfterHeading: string;
+    beforeAfterDesc: string;
+  };
+  founderNarrative: {
+    h2Start: string;
+    p1Before: string;
+    p1Strong: string;
+    p1After: string;
+    p2Before: string;
+    p2Em: string;
+    h3Study: string;
+    p3: string;
+    p4: string;
+    h3Trust: string;
+    p5: string;
+    p6: string;
+  };
+  founderPortal: {
+    invalidPassword: string;
+    backToMain: string;
+    vaultUnlocked: string;
+    restrictedVault: string;
+    lockVault: string;
+    authBadge: string;
+    authTitle: string;
+    authDesc: string;
+    passwordLabel: string;
+    passwordPlaceholder: string;
+    unlockButton: string;
+    configLabel: string;
+    repoBadge: string;
+    welcomeHeading: string;
+    welcomeDesc: string;
+    confidentialBadge: string;
+    clientsUnit: string;
+    filesUnit: string;
+    searchPlaceholder: string;
+    step1SelectClient: string;
+    step2FilesPdf: string;
+    clientDirectory: string;
+    entrySingular: string;
+    entryPlural: string;
+    noMatch: string;
+    resetSearch: string;
+    activeClientBadge: string;
+    filesCountUnit: string;
+    availableDocs: string;
+    pdfTitle: string;
+    pdfBtn: string;
+    previewTitle: string;
+    previewBtn: string;
+    copyTitle: string;
+    copiedText: string;
+    selectPrompt: string;
+  };
+  leadMagnetModal: {
+    invalidEmail: string;
+    invalidPhone: string;
+    fullNameValue: string;
+    projectTypeValue: string;
+    closeAria: string;
+    editionBadge: string;
+    title: string;
+    description: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    phoneLabel: string;
+    phoneOptional: string;
+    phonePlaceholder: string;
+    preparing: string;
+    submitButton: string;
+    gdprNote: string;
+    successTitle: string;
+    successDesc: string;
+    fallbackLink: string;
+  };
+  legalShared: {
+    modalBadge: string;
+    closeAria: string;
+    closeBtn: string;
+    breadcrumbHome: string;
+    pageSubtitle: string;
+    titles: {
+      impressum: string;
+      datenschutz: string;
+      barrierefreiheit: string;
+      widerruf: string;
+    };
+    modalTitles: {
+      impressum: string;
+      datenschutz: string;
+      barrierefreiheit: string;
+      widerruf: string;
+    };
+    ddgHeading: string;
+    ownerLabel: string;
+    ownerRole: string;
+    countryLabel: string;
+    branchOfficeLabel: string;
+    contactHeading: string;
+    phoneFrankfurtLabel: string;
+    phoneRoedermarkLabel: string;
+    chamberHeading: string;
+    profTitleLabel: string;
+    profTitleValue: string;
+    profTitleAwarded: string;
+    competentChamberLabel: string;
+    competentChamberPageLabel: string;
+    akhMemberPrefix: string;
+    regulationsHeading: string;
+    regulationsIntroModal: string;
+    regulationsIntroPage: string;
+    regulationsInspect: string;
+    insuranceHeading: string;
+    insuranceText: string;
+    privacy1Heading: string;
+    privacy1Text: string;
+    privacy2Heading: string;
+    privacy3Heading: string;
+    privacy3Text: string;
+    privacy4Heading: string;
+    privacy4Text: string;
+    privacy5Heading: string;
+    privacy5TextModal: string;
+    privacy5TextPage: string;
+    adjustCookiesBtn: string;
+    privacy6Heading: string;
+    privacy6P1: string;
+    privacy6P2: string;
+    privacy6P3: string;
+    privacy7Heading: string;
+    privacy7Text: string;
+    accessibilityHeading: string;
+    accessibilityP1: string;
+    accessibilityP2: string;
+    withdrawalHeading: string;
+    withdrawalP1: string;
+    withdrawalP2Prefix: string;
+    withdrawalP2Middle: string;
+    withdrawalP2Suffix: string;
+  };
+  mobileBarExtra: {
+    pathPrefix: string;
+    residential: string;
+    commercial: string;
+    partners: string;
+  };
+  projectDetailExtra: {
+    partnershipLabel: string;
+    constructionBadge: string;
+    constructionHeading: string;
+    pressBadge: string;
+    readArticle: string;
+    pressArticle: string;
+    fallbackRefTitle: string;
+    fallbackRefDesc: string;
+  };
+  headerExtra: {
+    selectProfileLabel: string;
+    residential: string;
+    commercial: string;
+    partners: string;
+    languageLabel: string;
+  };
+  footerExtra: {
+    b2bLink: string;
+    comparisonsLink: string;
+    researchLink: string;
+    founderPortalLink: string;
+    brochurePdf: string;
+  };
+  researchExtra: {
+    authorLabel: string;
+    graduateLabel: string;
+  };
+  sectionAnchor: {
+    copyLabel: string;
+    copiedLabel: string;
+  };
+  siteVisitsMoving: {
+    cards: Array<{ tag: string; title: string; desc: string; cta: string }>;
+  };
+  routes: {
+    homeBreadcrumb: string;
+    homeTitle: string;
+    homeDesc: string;
+    projects: { title: string; desc: string; breadcrumb: string };
+    blog: { title: string; desc: string; breadcrumb: string };
+    about: { title: string; desc: string; breadcrumb: string };
+    founderPortal: { title: string; desc: string; breadcrumb: string };
+    founder: { title: string; desc: string; breadcrumb: string };
+    card: { title: string; desc: string; breadcrumb: string };
+    b2b: { title: string; desc: string; breadcrumb: string };
+    research: { title: string; desc: string; breadcrumb: string };
+    clients: { title: string; desc: string; breadcrumb: string };
+    siteVisits: { title: string; desc: string; breadcrumb: string };
+    impressum: { title: string; desc: string; breadcrumb: string };
+    datenschutz: { title: string; desc: string; breadcrumb: string };
+    widerruf: { title: string; desc: string; breadcrumb: string };
+    barrierefreiheit: { title: string; desc: string; breadcrumb: string };
+    notFound: { title: string; desc: string };
+  };
+  seoMeta: {
+    referenceLabel: string;
+    locationLabel: string;
+    journalLabel: string;
+    authorJobTitle: string;
+    caseStudyPrefix: string;
+    ratingSuffix: string;
+    comparisonsHubTitle: string;
+    comparisonsHubDesc: string;
+    comparisonsBreadcrumb: string;
+    researchTopicTitleSuffix: string;
+  };
 }
 
 export const content: Record<Language, Translations> = {
@@ -600,6 +978,15 @@ export const content: Record<Language, Translations> = {
       titleHighlight: "wie die Gebäude, die wir entwerfen.",
       subtitle:
         "Architektur, Stadtplanung und Projektentwicklung für öffentliche Auftraggeber, Investoren und private Bauherren in Frankfurt am Main, Rödermark & Rhein-Main.",
+      definitionLabel: "Kurzprofil · AKH Hessen Nr. 21886",
+      definitionText:
+        "Shams Consult ist ein staatlich eingetragenes Architekturbüro und Stadtplanungsbüro (AKH Hessen Nr. 21886) in Frankfurt am Main und Rödermark. Dipl.-Ing. Majeed Shams betreut private Bauherren, Investoren und Kommunen im Rhein-Main-Gebiet über alle HOAI-Leistungsphasen 1–9 — inklusive Bauantrag nach HBO, DIN 276 Kostenkontrolle und QNG-Nachhaltigkeitszertifizierung (KfW 297/298).",
+      definitionFacts: [
+        { label: "Kammer", value: "AKH #21886" },
+        { label: "Leistung", value: "HOAI 1–9" },
+        { label: "Förderung", value: "QNG & KfW 297/298" },
+        { label: "Region", value: "Frankfurt & Rhein-Main" },
+      ],
       philosophyStatement:
         "Die Beziehungen, die wir aufbauen, sind genauso wichtig wie die Gebäude, die wir entwerfen.",
       bookConsultation: "Erstgespräch anfragen",
@@ -1203,6 +1590,7 @@ export const content: Record<Language, Translations> = {
       heading: "Wichtige Fragen zu Architektenleistungen, Kosten & Genehmigungen",
       subtitle: "Fundierte Antworten zu HOAI-Honoraren, Genehmigungsfristen der Bauaufsicht, KfW-Förderungen und dem Planungsablauf.",
       actionPrompt: "Haben Sie eine konkrete Frage zu Ihrem Grundstück oder Projekt?",
+      actionNote: "Dipl.-Ing. Majeed Shams berät Sie persönlich zu Baurecht, Kosten & Machbarkeit.",
       actionCta: "Erstgespräch mit dem Architekten vereinbaren",
       items: [
         {
@@ -1367,6 +1755,535 @@ export const content: Record<Language, Translations> = {
       acceptAll: "Alle akzeptieren",
       acceptEssential: "Nur essenzielle",
     },
+    blogExtras: {
+      planningPartnership: "Planungskooperation",
+      quickAnswerAria: "Kurzantwort",
+      quickAnswerHeading: "Kurzantwort & Definition",
+      faqEyebrow: "Häufige Fragen zum Thema",
+      faqHeading: "Direkte Antworten im Überblick",
+    },
+    comparisonPage: {
+      breadcrumbHome: "Home",
+      breadcrumbCategory: "Entscheidungshilfe & Vergleiche",
+      quickAnswerAria: "Kurzantwort",
+      quickAnswerHeading: "Kurzantwort",
+      scheduleConsultation: "Erstgespräch vereinbaren",
+      backToHome: "Zurück zur Übersicht",
+      topicsLabel: "Themen:",
+      keyTakeawayHeading: "Das Wichtigste auf einen Blick",
+      comparisonHeading: "Wie unterscheiden sich beide Modelle bei Kosten, Baurecht & Bauleitung?",
+      comparisonSubtitle: "Objektiver Leistungs- und Modellvergleich nach Kriterien des deutschen Baurechts und der HOAI.",
+      criterionHeader: "Kriterium & Fragestellung",
+      coreTakeawaysBadge: "Fazit & Mehrwert",
+      advantagesHeading: "Ihre Vorteile bei Shams Consult",
+      faqEyebrow: "Häufige Entscheidungsfragen",
+      faqHeading: "Häufige Fragen zu Kosten, Bauantrag & Vertragsmodell",
+      personalConsultationBadge: "Persönliche Beratung",
+      ctaHeading: "Lassen Sie uns Ihr Bauvorhaben unverbindlich vergleichen",
+      ctaDescription: "Ob Neubau, Aufstockung, Umnutzung oder städtebaulicher Bebauungsplan: Wir analysieren Ihr Grundstück und zeigen Ihnen, wie Sie mit unserem Modell Planungssicherheit gewinnen.",
+    },
+    aboutPageExtra: {
+      teamRoles: {
+        principal: "Büroinhaber · Architekt & Stadtplaner",
+        architect: "Architektin",
+        siteSupervision: "Bauleitung & Projektsteuerung",
+        conceptualDesign: "Architektur & Konzeptentwurf",
+        visualization: "3D-Visualisierung & Modellierung",
+      },
+      teamCredentials: {
+        majeed: "Mitglied AKH Nr. 21886 · HsKA Diplom m. Auszeichnung 2008 · HfT Stuttgart M.Eng. 2011 · Dozent Frankfurt UAS",
+        hatice: "Hochschule Karlsruhe (HsKA) Diplom mit Auszeichnung 2009/10 · Master of Arts (M.A.)",
+        samuel: "Bachelor of Engineering · Bauingenieurwesen Hochschule Darmstadt",
+        ronak: "Master of Arts in Architecture · Staatliche Hochschule für Bildende Künste (Städelschule) Frankfurt am Main",
+        farhad: "Bachelor of Architecture · Spezialist für digitale Gebäudemodelle, Renderings & BIM",
+      },
+      statYearsExperience: "Jahre Büroerfahrung",
+      statBuiltProjects: "Realisierte Projekte",
+      statLargestProject: "Größtes Einzelprojekt",
+      statMemberNumber: "Mitglied Nr. 21886",
+      ctaHeading: "Möchten Sie ein konkretes Bauvorhaben besprechen?",
+      ctaDesc: "Vereinbaren Sie eine verbindliche Fachberatung mit unserem Büroinhaber für fundierte Planungssicherheit.",
+      ctaButton: "Erstgespräch anfragen →",
+    },
+    b2bPartnersPage: {
+      backToHome: "Zurück zur Startseite",
+      brandTag: "B2B Bauträger & Partner",
+      heroEyebrow: "B2B-PROJEKTENTWICKLUNG & INVESTOREN",
+      heroTitleBefore: "Architektur & Stadtplanung",
+      heroTitleHighlight: "aus einer Hand",
+      heroTitleAfter: "für Bauträger und Investoren",
+      heroSubtitle: "Vom ersten städtebaulichen Vorentwurf über die Schaffung von belastbarem Baurecht (BauGB) bis zur HOAI-Bauleitung vor Ort: Wir bündeln Hochbau und Stadtplanung, um Reibungsverluste zu eliminieren, Flächenpotenziale maximal auszuschöpfen und Genehmigungsverfahren im Rhein-Main-Gebiet spürbar zu beschleunigen.",
+      badgeAkh: "Mitglied AKH Nr. 21886",
+      badgeDegrees: "Dipl.-Ing. Architektur + M.Sc. Stadtplanung",
+      badgeHoai: "HOAI Leistungsphasen 1–8 vollumfänglich",
+      metrics: [
+        { value: "100%", label: "Rechtssicherheit", sub: "BauGB & HBO verzahnt" },
+        { value: "Ø 4–6 Mon.", label: "Zeitersparnis", sub: "Keine Reibungsverluste" },
+        { value: "100+", label: "Erfolgreiche Projekte", sub: "Wohnbau, Gewerbe & B-Pläne" },
+        { value: "17+ Jahre", label: "Praxiserfahrung", sub: "Mitglied AKH Nr. 21886" },
+      ],
+      lifecycleSteps: [
+        {
+          step: "01",
+          name: "Grundlagen & Machbarkeit",
+          lp: "LP 1–2",
+          desc: "Prüfung von Bebauungsplänen, § 34 BauGB, Abstandsflächen, BGF-Potenzial und Erschließung vor Grundstücksankauf.",
+        },
+        {
+          step: "02",
+          name: "Entwurf & Baugenehmigung",
+          lp: "LP 3–4",
+          desc: "Direkte behördliche Abstimmung auf Augenhöhe mit Bauaufsicht, Denkmal- und Umweltämtern für schnelle Genehmigungen.",
+        },
+        {
+          step: "03",
+          name: "Ausführungs- & Detailplanung",
+          lp: "LP 5",
+          desc: "Präzise 1:50- und Detailwerkplanung, Schnittstellenkoordination von Statik, TGA, Brandschutz und Baustoffen.",
+        },
+        {
+          step: "04",
+          name: "Vergabe & Bauleitung vor Ort",
+          lp: "LP 6–8",
+          desc: "VOB-konforme Ausschreibung, Kostenkontrolle und persönliche Präsenz auf der Baustelle bis zur Abnahme.",
+        },
+      ],
+      flyers: [
+        {
+          id: "b2b",
+          title: "B2B Bauträger & Investoren",
+          subtitle: "Flächeneffizienz, B-Plan-Sicherheit & BGF-Maximierung",
+          format: "DIN Lang Z-Falz (6 Seiten)",
+          downloadUrl: "/documents/flyer-b2b-developer.html?print=true",
+          accent: "from-red-600 to-rose-700",
+        },
+        {
+          id: "casestudy",
+          title: "Projektphasen & Bau-Story",
+          subtitle: "Vom Vorentwurf über den Rohbau bis zur Schlüsselübergabe",
+          format: "DIN Lang Z-Falz (6 Seiten)",
+          downloadUrl: "/documents/flyer-casestudy.html?print=true",
+          accent: "from-blue-700 to-slate-900",
+        },
+        {
+          id: "gallery",
+          title: "Fotogalerie & Portfolio",
+          subtitle: "Echte Baustellenbegehungen & Referenzen in Rhein-Main",
+          format: "DIN Lang Z-Falz (6 Seiten)",
+          downloadUrl: "/documents/flyer-gallery.html?print=true",
+          accent: "from-amber-700 to-zinc-900",
+        },
+      ],
+      gallery: [
+        { src: "/images/b2b/Image.jpg", title: "Moderne Mehrfamilienhaus-Architektur", desc: "Präzise Ausführung, großzügige Verglasungen und nachhaltige Bauweise." },
+        { src: "/images/b2b/1.png", title: "Projektplanung & Genehmigung", desc: "Konzeptskizzen, B-Plan-Abstimmung und Entwurfsoptimierung." },
+        { src: "/images/b2b/2.png", title: "Rohbau & Baustellenbegehung", desc: "Regelmäßige Qualitätskontrollen direkt vor Ort auf der Baustelle." },
+        { src: "/images/b2b/4.png", title: "Fassaden & Materialität", desc: "Hochwertige Kombination aus Klinker, Putz und seriellen Betonelementen." },
+        { src: "/images/b2b/5.png", title: "Innenausbau & Details", desc: "Lichtdurchflutete Grundrisse mit kompromissloser Flächeneffizienz." },
+        { src: "/images/b2b/6.png", title: "Fertigstellung & Schlüsselübergabe", desc: "Termin- und budgettreue Übergabe an zufriedene Bauherren und Investoren." },
+      ],
+      advantageBadge: "DER STRATEGISCHE VORTEIL",
+      advantageHeading: "Warum Projektentwickler und Bauträger auf Shams Consult setzen",
+      advantages: [
+        {
+          title: "Maximale Flächeneffizienz",
+          desc: "Wir reizen GRZ-, GFZ- und Abstandsflächenvorgaben planerisch und rechtlich optimal aus, um den wirtschaftlichen Ertrag Ihres Baugrundstücks zu maximieren.",
+        },
+        {
+          title: "Kein Reibungsverlust",
+          desc: "Schluss mit zeitraubendem Streit zwischen externem Stadtplaner und Hochbauarchitekt. Wir vereinen beide Disziplinen in einer Person und beschleunigen Abstimmungen.",
+        },
+        {
+          title: "Behördendialog auf Augenhöhe",
+          desc: "Dank fundierter Expertise im BauGB und Landesbauordnungen verhandeln wir mit Bauaufsichtsämtern sachlich, lösungsorientiert und durchsetzungsstark.",
+        },
+      ],
+      flagshipBadge: "B2B-LEUCHTTURMPROJEKT · KRITISCHE INFRASTRUKTUR & STÄDTEBAU",
+      flagshipTitle: "Bebauungsplan Nr. 18.1 „Rechenzentrum Robert-Bunsen-Straße“, Bebra",
+      flagshipDesc: "Entwicklung eines zukunftsweisenden Tier 3/4 Industrie- und Infrastrukturstandorts (>50 MW IT-Last) auf rund 56.000 m² mit kreislaufwirtschaftlicher Gewächshaus-Abwärmenutzung und Klärwasser-Kühlung in partnerschaftlicher Kooperation mit F&P Immobau und der Stadt Bebra.",
+      projectPartnerLabel: "Projektpartner",
+      aerialAlt: "Bebauungsplan Rechenzentrum Bebra Robert-Bunsen-Straße Luftbild",
+      siteBadge: "56.000 m² Plangebiet gem. § 2 & § 3 BauGB",
+      specs: [
+        { label: "IT-Kapazität & Redundanz", value: ">50 MW IT-Last · Tier 3/4", sub: "2N-Redundanz, 99,99% Verfügbarkeit" },
+        { label: "Energieinfrastruktur", value: "110 kV / 380 kV Umspannwerk", sub: "10.000 m² Batteriespeicher am Standort" },
+        { label: "Kreislaufwirtschaft", value: "20.000 m² Gewächshäuser", sub: "100% Abwärmenutzung & Nahwärmenetz" },
+        { label: "Wasserschonung", value: "Städtisches Klärwasser", sub: "Gereinigtes Brauchwasser zur Kühlung" },
+      ],
+      viewDossier: "Zum vollständigen Projektdossier",
+      visitPartner: "Partner F&P Immobau besuchen",
+      beforeAfterBadge: "PRAXISBEWEIS IN BETON & AUSBAU",
+      beforeAfterHeading: "Architektur & Rohbau in der Praxis: Der Vorher-Nachher-Vergleich",
+      beforeAfterDesc: "Erleben Sie die direkte Transformation: Bewegen Sie den Schieberegler von links nach rechts, um den Übergang vom Rohbau zur vollendeten Architektur sowie die anspruchsvolle Kernsanierung im Detail zu vergleichen.",
+      lifecycleBadge: "TRANSPARENTER PROJEKTABLAUF",
+      lifecycleHeading: "Von der grünen Wiese bis zur Schlüsselübergabe (HOAI LP 1–8)",
+      lifecycleDesc: "Wir begleiten Bauträger und Bauherren verlässlich durch alle Projektmeilensteine mit transparenter Kommunikation und lückenloser Präsenz vor Ort.",
+      siteVisitsBadge: "PRÄSENZ VOR ORT & REFERENZEN",
+      siteVisitsHeading: "Echte Baustellenbegehungen und realisierte Architektur",
+      siteVisitsDesc: "Keine anonymen Renderings ohne Substanz: Sehen Sie Einblicke in Bauphasen, Rohbauten und fertiggestellte Projekte in Frankfurt am Main, Rödermark und Rhein-Main.",
+      downloadBadge: "DOWNLOAD-HUB & UNTERLAGEN",
+      downloadHeading: "Die 3 gedruckten DIN-Lang Z-Falz Flyer als PDF herunterladen",
+      downloadDesc: "Kompaktes Wissen für Ihre interne Abstimmung, Investorenpräsentationen oder die Vorprüfung Ihres nächsten Bauvorhabens:",
+      generatePdf: "PDF generieren",
+      ctaBadge: "UNVERBINDLICHES ERSTGESPRÄCH",
+      ctaHeading: "Planen Sie ein Wohn- oder Gewerbeprojekt in Rhein-Main?",
+      ctaDesc: "Sprechen Sie direkt mit Dipl.-Ing. Majeed Shams über Machbarkeit, Bebauungsplanpotenziale und die nächsten strategischen Schritte für Ihr Grundstück.",
+      ctaButton: "Erstgespräch vereinbaren",
+      mobileCall: "Anrufen",
+      mobileConsult: "Erstgespräch",
+    },
+    beforeAfter: {
+      sliderAriaPrefix: "Vorher-Nachher Schieberegler für",
+      swipeHint: "◂ Regler wischen ▸",
+      beforeLabel: "Vorher",
+      afterLabel: "Nachher",
+      systemComponentLabel: "System-Komponente:",
+      projectCounterUnit: "Projekt",
+      prevTitle: "Vorheriges Projekt anzeigen",
+      pauseTitle: "Auto-Wechsel pausieren",
+      playTitle: "Auto-Wechsel starten",
+      nextTitle: "Nächstes Projekt anzeigen",
+    },
+    caseStudiesSection: {
+      verifiedBadge: "100% Verifizierte Kundenbewertungen",
+      ratingLabel: "Makellose 5,0-Sterne-Gesamtbewertung",
+      statement: "„Shams Consult steht für absolute Zuverlässigkeit und höchste Durchsetzungsstärke bei Baugenehmigungen, Bebauungsplänen und Legalisierungen in ganz Deutschland.“",
+      verifyOnGoogle: "Auf Google ansehen & verifizieren",
+      gbpSubtext: "Direkt im offiziellen Google-Unternehmensprofil",
+      reviewsEyebrow: "GOOGLE-BEWERTUNGEN IM DETAIL",
+      reviewsHeading: "Echte Google-Rezensionen – die Geschichten dahinter",
+      reviewsHint: "Die Rezensionen bewegen sich automatisch horizontal. Fahren Sie mit der Maus über eine Karte, um sie anzuhalten, oder nutzen Sie die Steuerung.",
+      verifiedReviewFallback: "Verifizierte Google-Bewertung",
+      defaultLocation: "Hessen / Deutschland",
+      readCaseStudy: "Fallstudie lesen",
+      prevTitle: "Nach links bewegen",
+      pauseTitle: "Auto-Scroll pausieren",
+      playTitle: "Auto-Scroll starten",
+      nextTitle: "Nach rechts bewegen",
+    },
+    caseStudyDetail: {
+      backToOverview: "Zurück zur Übersicht",
+      viewOriginalGoogle: "Original auf Google ansehen",
+      trustBadge: "VERTRAUEN & WEITEREMPFEHLUNG",
+      referralQuote: "„Wir sind stolz darauf, dass der Großteil unserer Aufträge aus Weiterempfehlungen entsteht.“",
+      founderTitle: "Architekt · Stadtplaner · Inhaber",
+      reviewerLabel: "Rezensent / Auftraggeber",
+      serviceAreaLabel: "Leistungsbereich",
+      legalBasisLabel: "Rechtsgrundlage",
+      founderResponseLabel: "Antwort des Gründers",
+      challengeLabel: "Ausgangslage",
+      problemTitle: "Die Problemstellung",
+      solutionLabel: "Lösungsweg",
+      approachTitle: "Architektur & Baurecht",
+      outcomeLabel: "Ergebnis",
+      approvedTitle: "Behördlicher Erfolg",
+      ctaHeading: "Haben Sie ein ähnliches Bau- oder Genehmigungsvorhaben?",
+      ctaDesc: "Lassen Sie Ihr Vorhaben unverbindlich baurechtlich und architektonisch von unserem Büroinhaber prüfen.",
+      ctaBook: "Erstgespräch vereinbaren →",
+      backToOverviewBtn: "Zur Übersicht",
+    },
+    featuredProjectsSection: {
+      heading: "Realisierte Bauvorhaben & Städtebau.",
+      subtitlePrefix: "Entdecken Sie unsere",
+      subtitleSuffix: "realisierten Referenzprojekte — vom vorhabenbezogenen B-Plan bis zum energieeffizienten Gewerbe- und Wohnungsbau.",
+      viewProject: "Projekt ansehen",
+      prevTitle: "Nach links bewegen",
+      pauseTitle: "Auto-Scroll pausieren",
+      playTitle: "Auto-Scroll starten",
+      nextTitle: "Nach rechts bewegen",
+      interactiveBadge: "INTERAKTIVER PRAXISVERGLEICH",
+      beforeAfterHeading: "Vom Rohbau zur Vollendung: Die Vorher-Nachher-Transformation",
+      beforeAfterDesc: "Erleben Sie realisierte Bauvorhaben im massiven Systemrohbau und anspruchsvollem Innenausbau. Bewegen Sie den Schieberegler interaktiv nach links und rechts.",
+    },
+    founderNarrative: {
+      h2Start: "Der Mut zum Neuanfang: Ankunft mit null Euro",
+      p1Before: "Vertraut haben mir dieses Land und seine herzlichen Menschen, als ich im Jahr 2005",
+      p1Strong: "mit null Euro",
+      p1After: "und meinen wenigen mitgenommenen Erinnerungsstücken aus Afghanistan am Düsseldorfer Flughafen ankam.",
+      p2Before: "Mein Reisekoffer samt all meinen Fotos, Büchern und persönlichen Habseligkeiten ging auf der Reise verloren. Doch was mir niemand nehmen konnte, war mein Traum:",
+      p2Em: "Architekt zu werden und durch ehrliche Arbeit Orte zu schaffen, die Menschen verbinden und schützen.",
+      h3Study: "Jahre des Lernens und der Disziplin",
+      p3: "Knapp zwanzig Jahre sind seitdem vergangen. Vier Jahre widmete ich mit ganzer Kraft dem Architekturstudium in Karlsruhe, gefolgt von zwei intensiven Jahren des berufsbegleitenden Masterstudiums der Stadtplanung in Stuttgart.",
+      p4: "Mit über 17 Jahren praktischer Erfahrung als Architekt und Stadtplaner stehe ich heute da — dankbar, diesem Land und seinen Menschen mit jedem Entwurf, jedem Bebauungsplan und jedem Bauantrag etwas von Herzen zurückzugeben.",
+      h3Trust: "Warum Architektur für mich Vertrauen bedeutet",
+      p5: "Zahlreiche Bauherren, Kommunen und institutionelle Partner haben ihr Vertrauen in mich und mein Büro gesetzt. Wir durften Projekte mit Budgets von 1.000 Euro bis hin zu über 13,5 Millionen Euro erfolgreich und rechtssicher realisieren.",
+      p6: "Für mich ist Architektur kein Beruf — es ist eine Berufung und ein Versprechen. Die Beziehungen, die wir zu unseren Bauherren aufbauen, sind genauso wertvoll wie die Gebäude, die wir für sie entwerfen.",
+    },
+    founderPortal: {
+      invalidPassword: "Das eingegebene Passwort ist nicht korrekt. Bitte prüfen Sie Ihre Eingabe.",
+      backToMain: "Zurück zur Studio-Hauptseite",
+      vaultUnlocked: "Gründer-Tresor entsperrt",
+      restrictedVault: "Geschützter Bereich",
+      lockVault: "Tresor sperren",
+      authBadge: "STRENG VERTRAULICHER INHABER-BEREICH",
+      authTitle: "Gründer- & Management-Portal",
+      authDesc: "Geschützter Dokumenten-Tresor für Dipl.-Ing. Majeed Shams mit unveröffentlichten B2B-Flyern, Partner-Profilen und direktem PDF-Generator.",
+      passwordLabel: "Tresor-Passwort eingeben",
+      passwordPlaceholder: "Passwort...",
+      unlockButton: "Tresor öffnen →",
+      configLabel: "Konfiguration: ",
+      repoBadge: "VERTRAULICHE DATEIEN · INHABER-ZUGANG",
+      welcomeHeading: "Willkommen, Dipl.-Ing. Majeed Shams",
+      welcomeDesc: "Ihr exklusiver Dokumenten-Tresor: Verwalten und generieren Sie B2B-Flyer, Whitepaper und Präsentationen für alle Partner und Kunden on-the-fly als PDF. Keine statischen PDF-Dateilasten auf dem Server.",
+      confidentialBadge: "STRENG VERTRAULICH",
+      clientsUnit: "Partner",
+      filesUnit: "Dokumente",
+      searchPlaceholder: "Suchen nach Partner, Stadt, Schlagwort oder Dokument...",
+      step1SelectClient: "1. Partner auswählen",
+      step2FilesPdf: "2. Dokumente & PDF",
+      clientDirectory: "Partner-Verzeichnis",
+      entrySingular: "Eintrag",
+      entryPlural: "Einträge",
+      noMatch: "Kein Partner mit diesem Suchbegriff gefunden.",
+      resetSearch: "Suche zurücksetzen",
+      activeClientBadge: "AUSGEWÄHLTER PARTNER",
+      filesCountUnit: "Dateien",
+      availableDocs: "Verfügbare Dokumente & Druckvorlagen",
+      pdfTitle: "PDF direkt generieren & drucken",
+      pdfBtn: "PDF generieren",
+      previewTitle: "Vorschau im Studio Viewer",
+      previewBtn: "Vorschau",
+      copyTitle: "Link kopieren",
+      copiedText: "Kopiert",
+      selectPrompt: "Wählen Sie links einen Partner aus, um die zugehörigen Dokumente anzuzeigen.",
+    },
+    leadMagnetModal: {
+      invalidEmail: "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+      invalidPhone: "Bitte geben Sie eine gültige Telefonnummer ein (z. B. 0176 12345678 oder +49 69 74223777).",
+      fullNameValue: "Broschüren-Interessent",
+      projectTypeValue: "Broschüren-Download 2026",
+      closeAria: "Schließen",
+      editionBadge: "Kostenlose Ausgabe 2026 · 12 Seiten",
+      title: "Offizielles Architektur- & Planungs-Portfolio",
+      description: "Erhalten Sie unsere vollständige 12-seitige Broschüre mit gebauten Referenzen, HOAI-Leistungsphasen 1–9, VOB-Sicherheitsleitfaden und Einblicken in Baugenehmigungen.",
+      emailLabel: "E-Mail-Adresse *",
+      emailPlaceholder: "ihre.adresse@unternehmen.de",
+      phoneLabel: "Telefonnummer",
+      phoneOptional: "(optional — für Rückfragen)",
+      phonePlaceholder: "z. B. 0176 12345678",
+      preparing: "Wird vorbereitet...",
+      submitButton: "Broschüre kostenlos herunterladen ↗",
+      gdprNote: "100% kostenlos & DSGVO-konform. Kein Spam, keine Weitergabe.",
+      successTitle: "Download gestartet!",
+      successDesc: "Ihre 12-seitige Shams Consult Portfolio-Broschüre wird heruntergeladen.",
+      fallbackLink: "Hier klicken, falls der Download nicht startete ↗",
+    },
+    legalShared: {
+      modalBadge: "Rechtliche Hinweise & Transparenz",
+      closeAria: "Schließen",
+      closeBtn: "Schließen",
+      breadcrumbHome: "Startseite",
+      pageSubtitle: "Rechtliche Angaben, berufsrechtliche Grundlagen und Datenschutzhinweise von Architekturbüro Shams Consult.",
+      titles: {
+        impressum: "Impressum",
+        datenschutz: "Datenschutzerklärung",
+        barrierefreiheit: "Erklärung zur Barrierefreiheit",
+        widerruf: "Widerrufsbelehrung für Verbraucher",
+      },
+      modalTitles: {
+        impressum: "Impressum",
+        datenschutz: "Datenschutzerklärung",
+        barrierefreiheit: "Erklärung zur Barrierefreiheit",
+        widerruf: "Widerrufsbelehrung für Verbraucher",
+      },
+      ddgHeading: "Angaben gemäß § 5 DDG",
+      ownerLabel: "Inhaber",
+      ownerRole: "Architekt & Stadtplaner · Büroinhaber",
+      countryLabel: "Deutschland",
+      branchOfficeLabel: "Zweigstelle",
+      contactHeading: "Kontakt",
+      phoneFrankfurtLabel: "Telefon Frankfurt",
+      phoneRoedermarkLabel: "Telefon Rödermark",
+      chamberHeading: "Berufsbezeichnung & Kammerzugehörigkeit",
+      profTitleLabel: "Gesetzliche Berufsbezeichnung",
+      profTitleValue: "Freier Architekt und Stadtplaner",
+      profTitleAwarded: "verliehen in der Bundesrepublik Deutschland",
+      competentChamberLabel: "Zuständige Kammer",
+      competentChamberPageLabel: "Zuständige Aufsichtsbehörde / Kammer",
+      akhMemberPrefix: "Mitgliedsnummer AKH",
+      regulationsHeading: "Berufsrechtliche Regelungen",
+      regulationsIntroModal: "Es gelten folgende berufsrechtliche Gesetze und Verordnungen:",
+      regulationsIntroPage: "Es gelten folgende berufsrechtliche Gesetze und Satzungsregelungen:",
+      regulationsInspect: "Die Regelungen sind einsehbar unter:",
+      insuranceHeading: "Berufshaftpflichtversicherung",
+      insuranceText: "Es besteht eine gesetzeskonforme Berufshaftpflichtversicherung für Personen-, Sach- und Vermögensschäden im gesamten Geltungsbereich der Bundesrepublik Deutschland.",
+      privacy1Heading: "1. Datenschutz auf einen Blick",
+      privacy1Text: "Wir nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend den gesetzlichen Datenschutzvorschriften (EU-DSGVO) sowie dieser Datenschutzerklärung.",
+      privacy2Heading: "2. Verantwortliche Stelle",
+      privacy3Heading: "3. Datenerfassung & Kontaktanfragen",
+      privacy3Text: "Wenn Sie uns per E-Mail, WhatsApp oder über unsere Microsoft 365 Terminbuchung kontaktieren, werden Ihre Angaben (Name, E-Mail-Adresse, Telefonnummer, Vorhabendetails) zur Bearbeitung der Anfrage und für etwaige Folgefragen verarbeitet. Wir geben diese Daten niemals ohne Ihre ausdrückliche Einwilligung weiter.",
+      privacy4Heading: "4. Hosting & Server-Log-Dateien",
+      privacy4Text: "Diese Website wird als performante Webpräsenz bei IONOS SE (Elgendorfer Str. 57, 56410 Montabaur) gehostet. Beim Aufruf der Seiten werden durch den Webserver technisch notwendige Server-Log-Files (Browsertyp, Betriebssystem, Referrer URL, Hostname, Uhrzeit, IP-Adresse) erhoben, um die Betriebssicherheit zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).",
+      privacy5Heading: "5. Cookies & Einwilligungsmanagement",
+      privacy5TextModal: "Unsere Website verwendet Cookies. Technisch notwendige Cookies gewährleisten Basisfunktionen der Website. Optionale Analyse-Cookies werden ausschließlich nach Ihrer vorherigen ausdrücklichen Einwilligung (Opt-In gemäß § 25 Abs. 1 TDDDG i. V. m. Art. 6 Abs. 1 lit. a DSGVO) aktiviert.",
+      privacy5TextPage: "Unsere Website verwendet Cookies. Technisch notwendige Cookies gewährleisten fundamentale Funktionen wie Seitennavigation und die Speicherung Ihrer Datenschutzauswahl. Optionale Cookies zu Analyse- und Statistikzwecken werden nur nach Ihrer ausdrücklichen Einwilligung (Opt-In gemäß § 25 Abs. 1 TDDDG i. V. m. Art. 6 Abs. 1 lit. a DSGVO) gesetzt.",
+      adjustCookiesBtn: "Cookie-Einstellungen anpassen",
+      privacy6Heading: "6. Webanalyse mit Google Analytics 4",
+      privacy6P1: "Diese Website nutzt bei erteilter Einwilligung Funktionen des Webanalysedienstes Google Analytics 4 (Mess-ID: G-X68PRZMTEE). Anbieter ist die Google Ireland Limited („Google“), Gordon House, Barrow Street, Dublin 4, Irland.",
+      privacy6P2: "Google Analytics verwendet Cookies, die eine pseudonymisierte Analyse der Benutzung der Website ermöglichen. Die IP-Anonymisierung ist in Google Analytics 4 standardmäßig aktiviert, sodass Ihre IP-Adresse von Google innerhalb der EU gekürzt wird. Die Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Die Datenübertragungen in die USA stützen sich auf die Standardvertragsklauseln der EU-Kommission sowie das EU-US Data Privacy Framework.",
+      privacy6P3: "Sie können Ihre Einwilligung jederzeit über unsere Cookie-Einstellungen oder über das offizielle Google Browser-Add-on zur Deaktivierung von Google Analytics (https://tools.google.com/dlpage/gaoptout) widerrufen.",
+      privacy7Heading: "7. Ihre gesetzlichen Betroffenenrechte",
+      privacy7Text: "Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung sowie ein Recht auf Berichtigung, Sperrung oder Löschung dieser Daten (Art. 15-21 DSGVO).",
+      accessibilityHeading: "Erklärung zur Barrierefreiheit",
+      accessibilityP1: "Shams Consult ist bestrebt, seinen Webauftritt im Einklang mit den Bestimmungen des Behindertengleichstellungsgesetzes (BGG) sowie der Barrierefreie-Informationstechnik-Verordnung (BITV 2.0) zur Umsetzung der Richtlinie (EU) 2016/2102 barrierefrei zugänglich zu machen.",
+      accessibilityP2: "Diese Website wurde unter Berücksichtigung von semantischem HTML5, skalierbaren Schriftgrößen, kontrastreichen Farbverhältnissen (WCAG 2.1 AA) und barrierefreier Tastaturnavigation gestaltet.",
+      withdrawalHeading: "Widerrufsbelehrung für Verbraucher",
+      withdrawalP1: "Als Verbraucher haben Sie das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.",
+      withdrawalP2Prefix: "Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (",
+      withdrawalP2Middle: ", E-Mail: ",
+      withdrawalP2Suffix: ") mittels einer eindeutigen Erklärung über Ihren Entschluss informieren.",
+    },
+    mobileBarExtra: {
+      pathPrefix: "Weg:",
+      residential: "Privat",
+      commercial: "Gewerbe",
+      partners: "Partner",
+    },
+    projectDetailExtra: {
+      partnershipLabel: "Kooperation",
+      constructionBadge: "BAUAUSFÜHRUNG & FOTODOKUMENTATION",
+      constructionHeading: "Vor-Ort-Einblicke & Technische Montage",
+      pressBadge: "FACHBEITRAG & PRESSEBERICHT",
+      readArticle: "Fachartikel lesen",
+      pressArticle: "Pressebericht",
+      fallbackRefTitle: "Tipps für die wirtschaftliche Umsetzung nachhaltiger Projekte",
+      fallbackRefDesc: "Erfahren Sie mehr über zukunftsfähige Projektsteuerung, QNG-Zertifizierung und Fördermittel in unserem Fachmagazin.",
+    },
+    headerExtra: {
+      selectProfileLabel: "Zielgruppe wählen (3 Wege)",
+      residential: "Privat",
+      commercial: "Gewerbe",
+      partners: "Partner",
+      languageLabel: "Sprache wählen",
+    },
+    footerExtra: {
+      b2bLink: "B2B Bauträger & Investoren",
+      comparisonsLink: "Entscheidungshilfe & Vergleiche",
+      researchLink: "Frankfurt UAS · Forschung & Thesen",
+      founderPortalLink: "Gründer-Portal (Intern)",
+      brochurePdf: "Portfolio-Broschüre (PDF)",
+    },
+    researchExtra: {
+      authorLabel: "Autor:",
+      graduateLabel: "Absolvent / Verfasser:",
+    },
+    sectionAnchor: {
+      copyLabel: "Direktlink zu diesem Abschnitt kopieren",
+      copiedLabel: "Link kopiert!",
+    },
+    siteVisitsMoving: {
+      cards: [
+        {
+          tag: "Bauherren",
+          title: "Privatbau & Sanierung",
+          desc: "Stadtvillen, Wohnhäuser, Aufstockung, Sanierung & anspruchsvolle Innenarchitektur.",
+          cta: "Wohnprojekte ansehen",
+        },
+        {
+          tag: "Gewerbebau",
+          title: "Gewerbe & Sonderbauten",
+          desc: "Bürogebäude, Gewerbehallen, Baurecht (§ 34 BauGB), Nutzungsänderungen & B-Pläne.",
+          cta: "Gewerbeprojekte ansehen",
+        },
+        {
+          tag: "B2B-Partner",
+          title: "Bauträger & Fachplaner",
+          desc: "HOAI LP 1–9, Ausführungs- & Detailplanung (LP 5), Ausschreibung & Bauüberwachung.",
+          cta: "B2B-Partner Portal",
+        },
+      ],
+    },
+    routes: {
+      homeBreadcrumb: "Start",
+      homeTitle: "Shams Consult — Architekturbüro für Architektur, Stadtplanung & Projektentwicklung | Frankfurt & Rödermark",
+      homeDesc: "Shams Consult — Architekturbüro für Architektur, Stadtplanung und Projektentwicklung in Frankfurt am Main & Rödermark (Rhein-Main). AKH Hessen Mitglied (Nr. 21886). 15+ Jahre Erfahrung. Jetzt Erstgespräch vereinbaren.",
+      projects: {
+        title: "Realisierte Projekte & Bauten — Portfolio | Shams Consult",
+        desc: "Entdecken Sie unsere Referenzen: Wohnungsbau, Gewerbeimmobilien, Baugenehmigungen und Stadtplanung in Frankfurt am Main & Rhein-Main.",
+        breadcrumb: "Projekte",
+      },
+      blog: {
+        title: "Fachmagazin für Architektur & Baurecht | Shams Consult",
+        desc: "Fachartikel zu Architektur, Bauordnungsrecht Hessen, HBO, nachhaltigem Bauen und Städtebau von Architekt Dipl.-Ing. Majeed Shams.",
+        breadcrumb: "Magazin",
+      },
+      about: {
+        title: "Über uns — Architekturbüro Shams Consult | Frankfurt & Rhein-Main",
+        desc: "Erfahren Sie mehr über Shams Consult: Staatlich anerkanntes Planungsbüro für Architektur & Stadtplanung (AKH Hessen Nr. 21886) in Frankfurt am Main.",
+        breadcrumb: "Über uns",
+      },
+      founderPortal: {
+        title: "Gründer-Portal — Offizielle Flyer & B2B-Unterlagen | Shams Consult",
+        desc: "Geschützter Inhaber-Bereich für Dipl.-Ing. Majeed Shams. Download hochauflösender Flyer, LinkedIn-Dokumente und B2B-Kooperationsunterlagen.",
+        breadcrumb: "Gründer-Portal",
+      },
+      founder: {
+        title: "Dipl.-Ing. Majeed Shams — Architekt & Stadtplaner | Shams Consult",
+        desc: "Profil von Dipl.-Ing. (FH) Majeed Shams M.Eng.: Architekt & Stadtplaner, AKH Hessen Mitglied (Nr. 21886), 15+ Jahre Planungserfahrung.",
+        breadcrumb: "Gründer",
+      },
+      card: {
+        title: "Dipl.-Ing. Majeed Shams — Digitale Visitenkarte & Kontakt (vCard) | Shams Consult",
+        desc: "Digitale Visitenkarte von Dipl.-Ing. (FH) Majeed Shams M.Eng. (AKH Hessen Nr. 21886). Kontaktdaten direkt als vCard im Smartphone-Adressbuch speichern.",
+        breadcrumb: "Visitenkarte",
+      },
+      b2b: {
+        title: "B2B Bauträger & Investoren — Architektur & Stadtplanung aus einer Hand | Shams Consult",
+        desc: "Spezialisierte Architektur- und Bauleitplanung für Bauträger und institutionelle Investoren in Frankfurt und Rhein-Main. BGF-Maximierung, B-Plan-Sicherheit und HOAI-Phasen 1–8 aus einer Hand.",
+        breadcrumb: "Bauträger & Investoren",
+      },
+      research: {
+        title: "Forschung, Thesen & Lehre | Shams Consult Architektur",
+        desc: "Wissenschaftliche Thesen und städtebauliche Forschungsschwerpunkte von Shams Consult an der Schnittstelle von Architektur und Urbanistik.",
+        breadcrumb: "Forschung",
+      },
+      clients: {
+        title: "Auftraggeber, Partner & Referenzen | Shams Consult",
+        desc: "Erfolgreiche Zusammenarbeiten mit institutionellen Bauherren, Bauträgern, Kommunen und privaten Auftraggebern in Hessen.",
+        breadcrumb: "Partner",
+      },
+      siteVisits: {
+        title: "Baustelleneinblicke & Vor-Ort-Impressionen | Shams Consult",
+        desc: "Direkte Einblicke von der Baustelle: Qualitätskontrolle, VOB-konforme Bauüberwachung und Baufortschritte in Frankfurt und Rhein-Main.",
+        breadcrumb: "Baustelleneinblicke",
+      },
+      impressum: {
+        title: "Impressum & Rechtliche Angaben | Shams Consult",
+        desc: "Impressum und berufsrechtliche Angaben des Architekturbüros Shams Consult in Frankfurt am Main.",
+        breadcrumb: "Impressum",
+      },
+      datenschutz: {
+        title: "Datenschutzerklärung | Shams Consult",
+        desc: "Datenschutzerklärung der Shams Consult gemäß DSGVO.",
+        breadcrumb: "Datenschutz",
+      },
+      widerruf: {
+        title: "Widerrufsbelehrung | Shams Consult",
+        desc: "Widerrufsbelehrung für Verbraucher gemäß Fernabsatzrecht.",
+        breadcrumb: "Widerruf",
+      },
+      barrierefreiheit: {
+        title: "Erklärung zur Barrierefreiheit | Shams Consult",
+        desc: "Erklärung zur digitalen Barrierefreiheit gemäß BITV 2.0 und WCAG 2.1 AA.",
+        breadcrumb: "Barrierefreiheit",
+      },
+      notFound: {
+        title: "Seite nicht gefunden (404) | Shams Consult",
+        desc: "Die angeforderte Seite konnte leider nicht gefunden werden.",
+      },
+    },
+    seoMeta: {
+      referenceLabel: "Referenz",
+      locationLabel: "Standort",
+      journalLabel: "Magazin",
+      authorJobTitle: "Architekt & Stadtplaner · Büroinhaber & Geschäftsführer",
+      caseStudyPrefix: "Fallstudie",
+      ratingSuffix: "/5 Sterne von",
+      comparisonsHubTitle: "Architektur-Vergleich & Entscheidungshilfe für Bauherren | Shams Consult",
+      comparisonsHubDesc: "Boutique-Architekturbüro vs. Großbüro, Freier Architekt vs. Bauträger, Vollarchitektur vs. reiner Entwurf: Objektiver Leitfaden für Bauherren in Hessen.",
+      comparisonsBreadcrumb: "Vergleiche",
+      researchTopicTitleSuffix: "Abschlussarbeit & Forschung | Shams Consult",
+    },
   },
   en: {
     nav: {
@@ -1391,6 +2308,15 @@ export const content: Record<Language, Translations> = {
       titleHighlight: "as the buildings we design.",
       subtitle:
         "Architecture, urban planning, and project development for public authorities, investors, and private clients in Frankfurt am Main, Rödermark, and Rhine-Main.",
+      definitionLabel: "Practice Profile · AKH Hesse No. 21886",
+      definitionText:
+        "Shams Consult is a state-registered architecture and urban planning practice (AKH Hesse No. 21886) based in Frankfurt am Main and Rödermark. Dipl.-Ing. Majeed Shams guides private owners, investors, and municipalities across the Rhine-Main region through all HOAI Phases 1–9—including HBO building permits, DIN 276 cost control, and QNG sustainability certification (KfW 297/298).",
+      definitionFacts: [
+        { label: "Chamber", value: "AKH #21886" },
+        { label: "Scope", value: "HOAI 1–9" },
+        { label: "Certification", value: "QNG & KfW 297/298" },
+        { label: "Region", value: "Frankfurt & Rhine-Main" },
+      ],
       philosophyStatement:
         "The relationships we build are just as important as the buildings we design.",
       bookConsultation: "Book Consultation",
@@ -1994,6 +2920,7 @@ export const content: Record<Language, Translations> = {
       heading: "Key Questions on Architectural Services, Costs & Building Permits",
       subtitle: "Authoritative answers regarding HOAI fee structures, municipal permit durations across Hesse, KfW subsidies, and workflow milestones.",
       actionPrompt: "Do you have a specific inquiry regarding your property or upcoming project?",
+      actionNote: "Dipl.-Ing. Majeed Shams advises you personally on building law, costs & feasibility.",
       actionCta: "Schedule a Consultation with the Architect",
       items: [
         {
@@ -2157,6 +3084,535 @@ export const content: Record<Language, Translations> = {
       saveSelection: "Save selection",
       acceptAll: "Accept all",
       acceptEssential: "Essential only",
+    },
+    blogExtras: {
+      planningPartnership: "Planning Partnership",
+      quickAnswerAria: "Quick Answer",
+      quickAnswerHeading: "Quick Answer & Direct Definition",
+      faqEyebrow: "Frequently Asked Questions",
+      faqHeading: "Direct Answers at a Glance",
+    },
+    comparisonPage: {
+      breadcrumbHome: "Home",
+      breadcrumbCategory: "Decision Guide & Comparisons",
+      quickAnswerAria: "Quick Answer",
+      quickAnswerHeading: "Quick Answer",
+      scheduleConsultation: "Schedule Initial Consultation",
+      backToHome: "Back to Home",
+      topicsLabel: "Topics:",
+      keyTakeawayHeading: "Key Takeaway at a Glance",
+      comparisonHeading: "How Do Both Models Compare on Cost, Permits & Supervision?",
+      comparisonSubtitle: "Objective performance and structural delivery comparison based on German building standards and HOAI regulations.",
+      criterionHeader: "Criterion & Context",
+      coreTakeawaysBadge: "Core Takeaways",
+      advantagesHeading: "Your Advantages with Shams Consult",
+      faqEyebrow: "Frequently Asked Questions",
+      faqHeading: "Frequently Asked Questions on Fees, Permits & Contracts",
+      personalConsultationBadge: "Personal Consultation",
+      ctaHeading: "Let's Benchmark Your Development in an Initial Consultation",
+      ctaDescription: "Whether new construction, vertical addition, adaptive reuse, or master planning: We audit your property and demonstrate how our approach ensures financial and permit certainty.",
+    },
+    aboutPageExtra: {
+      teamRoles: {
+        principal: "Managing Principal · Architect & Urban Planner",
+        architect: "Architect",
+        siteSupervision: "Site Supervision & Project Management",
+        conceptualDesign: "Architecture & Conceptual Design",
+        visualization: "3D Visualization & Computational Modeling",
+      },
+      teamCredentials: {
+        majeed: "Chamber Member AKH #21886 · HsKA with Honors 2008 · HfT Stuttgart M.Eng. 2011 · Lecturer Frankfurt UAS",
+        hatice: "Karlsruhe University of Applied Sciences (HsKA) with Honors 2009/10 · Master of Arts (M.A.)",
+        samuel: "Bachelor of Engineering · Civil Engineering Darmstadt University of Applied Sciences",
+        ronak: "Master of Arts in Architecture · Staedelschule Frankfurt am Main",
+        farhad: "Bachelor of Architecture · Specialist for Digital Building Models, Renderings & BIM",
+      },
+      statYearsExperience: "Years Experience",
+      statBuiltProjects: "Built Projects",
+      statLargestProject: "Largest Project",
+      statMemberNumber: "Member #21886",
+      ctaHeading: "Would you like to discuss your building project?",
+      ctaDesc: "Book a consultation with our principal for clear statutory direction and planning safety.",
+      ctaButton: "Book Consultation →",
+    },
+    b2bPartnersPage: {
+      backToHome: "Back to Home",
+      brandTag: "B2B Developers & Partners",
+      heroEyebrow: "B2B PROJECT DEVELOPMENT & INVESTORS",
+      heroTitleBefore: "Architecture & Master Planning",
+      heroTitleHighlight: "from a Single Hand",
+      heroTitleAfter: "for Developers and Investors",
+      heroSubtitle: "From preliminary statutory zoning through legally impervious building permits to on-site HOAI supervision: We fuse architecture and master planning in a single hand to eradicate friction, maximize usable floor area, and streamline permitting across Frankfurt and the Rhine-Main metropolitan area.",
+      badgeAkh: "Chamber Member AKH #21886",
+      badgeDegrees: "Dipl.-Ing. Architecture + M.Sc. Urban Planning",
+      badgeHoai: "Full HOAI Phases 1–8 Coverage",
+      metrics: [
+        { value: "100%", label: "Legal Certainty", sub: "Zoning & Building Code unified" },
+        { value: "Ø 4–6 Mon.", label: "Time Saved", sub: "Zero coordination lag" },
+        { value: "100+", label: "Delivered Projects", sub: "Residential, Commercial & Master Plans" },
+        { value: "17+ Years", label: "Hands-on Experience", sub: "AKH Chamber Member #21886" },
+      ],
+      lifecycleSteps: [
+        {
+          step: "01",
+          name: "Feasibility & Pre-Design",
+          lp: "LP 1–2",
+          desc: "Evaluation of binding zoning plans, BauGB § 34, setback codes, GFA upside, and access before land acquisition.",
+        },
+        {
+          step: "02",
+          name: "Design & Permitting",
+          lp: "LP 3–4",
+          desc: "Direct peer-level alignment with building authorities, heritage, and environmental agencies for prompt approvals.",
+        },
+        {
+          step: "03",
+          name: "Technical Execution Planning",
+          lp: "LP 5",
+          desc: "Precise 1:50 and fabrication details, cross-discipline coordination of structural, MEP, fire safety, and materials.",
+        },
+        {
+          step: "04",
+          name: "Tendering & On-Site Supervision",
+          lp: "LP 6–8",
+          desc: "Rigorous tendering, real-time cost control, and personal on-site presence through to client acceptance.",
+        },
+      ],
+      flyers: [
+        {
+          id: "b2b",
+          title: "B2B Developers & Investors",
+          subtitle: "GFA Optimization & Permitting Certainty",
+          format: "DIN Lang Z-Fold (6 Pages)",
+          downloadUrl: "/documents/flyer-b2b-developer.html?print=true",
+          accent: "from-red-600 to-rose-700",
+        },
+        {
+          id: "casestudy",
+          title: "Project Lifecycle & Build Story",
+          subtitle: "From Concept and Shell Construction to Handover",
+          format: "DIN Lang Z-Fold (6 Pages)",
+          downloadUrl: "/documents/flyer-casestudy.html?print=true",
+          accent: "from-blue-700 to-slate-900",
+        },
+        {
+          id: "gallery",
+          title: "Photo Gallery & Portfolio",
+          subtitle: "Authentic Site Inspections & Regional References",
+          format: "DIN Lang Z-Fold (6 Pages)",
+          downloadUrl: "/documents/flyer-gallery.html?print=true",
+          accent: "from-amber-700 to-zinc-900",
+        },
+      ],
+      gallery: [
+        { src: "/images/b2b/Image.jpg", title: "Modern Multi-Family Residential Architecture", desc: "Precise execution, expansive glazing, and sustainable construction." },
+        { src: "/images/b2b/1.png", title: "Project Planning & Permitting", desc: "Concept sketches, zoning alignment, and layout optimization." },
+        { src: "/images/b2b/2.png", title: "Structural Shell & Site Inspection", desc: "Routine on-site quality inspections where building happens." },
+        { src: "/images/b2b/4.png", title: "Facades & Materiality", desc: "High-grade tactile finishes, masonry, and precast concrete." },
+        { src: "/images/b2b/5.png", title: "Interior Fit-Out & Detailing", desc: "Daylit living spaces engineered for maximum usable floor area." },
+        { src: "/images/b2b/6.png", title: "Completion & Final Handover", desc: "On-schedule, on-budget delivery to clients and investors." },
+      ],
+      advantageBadge: "THE STRATEGIC ADVANTAGE",
+      advantageHeading: "Why Developers and Investors Partner with Shams Consult",
+      advantages: [
+        {
+          title: "Maximized Floor Area",
+          desc: "We optimize site coverage, floor-area ratios, and setback bylaws to maximize the commercial yield of every square meter.",
+        },
+        {
+          title: "Zero Interface Friction",
+          desc: "No more costly finger-pointing between disconnected zoning consultancies and architects. Both mindsets are unified under one responsible lead.",
+        },
+        {
+          title: "Peer-Level Regulatory Alignment",
+          desc: "Leveraging rigorous knowledge of German statutory building law, we coordinate with municipal planning authorities productively and swiftly.",
+        },
+      ],
+      flagshipBadge: "B2B FLAGSHIP PROJECT · CRITICAL INFRASTRUCTURE & ZONING",
+      flagshipTitle: "Zoning Plan No. 18.1 'Robert-Bunsen-Straße Data Center', Bebra",
+      flagshipDesc: "Development of a future-proof Tier 3/4 industrial and critical infrastructure hub (>50 MW IT load) spanning 56,000 m² featuring circular greenhouse waste-heat recovery and reclaimed wastewater cooling in close partnership with F&P Immobau and the City of Bebra.",
+      projectPartnerLabel: "Project Partner",
+      aerialAlt: "Bebra Data Center Master Plan Aerial Map",
+      siteBadge: "56,000 m² Site under German BauGB",
+      specs: [
+        { label: "IT Load & Redundancy", value: ">50 MW IT Load · Tier 3/4", sub: "2N redundancy, 99.99% uptime" },
+        { label: "Power Grid Infrastructure", value: "110 kV / 380 kV Substation", sub: "10,000 m² on-site battery storage" },
+        { label: "Circular Waste Heat", value: "20,000 m² Greenhouses", sub: "Full waste heat reuse & district heating" },
+        { label: "Water Conservation", value: "Municipal Effluent Cooling", sub: "Treated water preserves drinking water" },
+      ],
+      viewDossier: "View Full Project Dossier",
+      visitPartner: "Visit Partner F&P Immobau",
+      beforeAfterBadge: "REAL-WORLD EVIDENCE IN PRECAST & FINISHES",
+      beforeAfterHeading: "Architecture & Construction in Action: Interactive Before-and-After Reveal",
+      beforeAfterDesc: "Experience the real transformation: Move the slider from left to right to inspect the transition from structural shell assembly to turnkey architectural completion.",
+      lifecycleBadge: "TRANSPARENT PROJECT LIFECYCLE",
+      lifecycleHeading: "From Greenfield Feasibility to Final Handover (HOAI LP 1–8)",
+      lifecycleDesc: "We guide developers and investors reliably across every statutory milestone with candid communication and dependable on-site presence.",
+      siteVisitsBadge: "ON-SITE PRESENCE & REFERENCES",
+      siteVisitsHeading: "Authentic Site Inspections & Realized Architecture",
+      siteVisitsDesc: "No sterile 3D concepts disconnected from reality: discover real-life build phases, structural shells, and finished landmarks across the Rhine-Main metropolitan area.",
+      downloadBadge: "DOWNLOAD HUB & BROCHURES",
+      downloadHeading: "Download All 3 DIN-Lang Z-Fold Flyers as High-Res PDFs",
+      downloadDesc: "Compact reference dossiers for internal board reviews, investor pitches, or evaluating your upcoming development:",
+      generatePdf: "Generate PDF",
+      ctaBadge: "INITIAL FEASIBILITY DIALOGUE",
+      ctaHeading: "Planning a Residential or Commercial Development in Rhine-Main?",
+      ctaDesc: "Confer directly with Managing Principal Dipl.-Ing. Majeed Shams on feasibility, zoning parameters, and tactical next steps for your site.",
+      ctaButton: "Schedule Consultation",
+      mobileCall: "Call",
+      mobileConsult: "Consult",
+    },
+    beforeAfter: {
+      sliderAriaPrefix: "Before-After reveal slider for",
+      swipeHint: "◂ Swipe slider ▸",
+      beforeLabel: "Before",
+      afterLabel: "After",
+      systemComponentLabel: "Structural System:",
+      projectCounterUnit: "Project",
+      prevTitle: "Show previous project",
+      pauseTitle: "Pause auto-advance",
+      playTitle: "Start auto-advance",
+      nextTitle: "Show next project",
+    },
+    caseStudiesSection: {
+      verifiedBadge: "100% Verified Client Feedback",
+      ratingLabel: "Flawless 5.0-Star Overall Rating",
+      statement: "“Shams Consult stands for unyielding reliability and proven success in building approvals, master planning, and permit legalizations across Germany.”",
+      verifyOnGoogle: "Verify on Google",
+      gbpSubtext: "Directly on Google Business Profile",
+      reviewsEyebrow: "GOOGLE REVIEWS IN DETAIL",
+      reviewsHeading: "Real Google Reviews – The Stories Behind Them",
+      reviewsHint: "Reviews scroll automatically. Hover over any card to pause, or use the controls below to browse.",
+      verifiedReviewFallback: "Google Verified Review",
+      defaultLocation: "Hesse / Germany",
+      readCaseStudy: "Read Case Study",
+      prevTitle: "Move left",
+      pauseTitle: "Pause scroll",
+      playTitle: "Start scroll",
+      nextTitle: "Move right",
+    },
+    caseStudyDetail: {
+      backToOverview: "Back to Overview",
+      viewOriginalGoogle: "View Original on Google",
+      trustBadge: "TRUST & REFERRALS",
+      referralQuote: "“We're proud that most of our work comes from referrals.”",
+      founderTitle: "Architect · Urban Planner · Founder",
+      reviewerLabel: "Reviewer / Client",
+      serviceAreaLabel: "Service Area",
+      legalBasisLabel: "Legal Basis",
+      founderResponseLabel: "Response from Founder",
+      challengeLabel: "The Challenge",
+      problemTitle: "The Problem",
+      solutionLabel: "The Solution",
+      approachTitle: "Approach Taken",
+      outcomeLabel: "The Outcome",
+      approvedTitle: "Approved Result",
+      ctaHeading: "Do You Have a Similar Planning or Permitting Project?",
+      ctaDesc: "Have your project evaluated from a regulatory and architectural standpoint by our founder & principal architect.",
+      ctaBook: "Book Consultation →",
+      backToOverviewBtn: "Back to Overview",
+    },
+    featuredProjectsSection: {
+      heading: "Completed Architecture & Master Plans.",
+      subtitlePrefix: "Explore our",
+      subtitleSuffix: "realized reference projects — from project-based zoning statutes to energy-efficient residential and commercial hubs.",
+      viewProject: "View Project",
+      prevTitle: "Move left",
+      pauseTitle: "Pause scroll",
+      playTitle: "Start scroll",
+      nextTitle: "Move right",
+      interactiveBadge: "INTERACTIVE REAL-WORLD COMPARISON",
+      beforeAfterHeading: "From Structural Shell to Reality: The Before & After Reveal",
+      beforeAfterDesc: "Experience delivered projects featuring precision structural components and interior design. Move the slider interactively left and right.",
+    },
+    founderNarrative: {
+      h2Start: "The Courage to Begin Anew: Arriving with Zero Euros",
+      p1Before: "This country and its people placed their trust in me when I arrived at Düsseldorf Airport in 2005",
+      p1Strong: "with zero euros",
+      p1After: "and a few cherished memories from Afghanistan.",
+      p2Before: "My travel suitcase—containing all my photos, books, and belongings—was lost on the journey. But what no one could take away was my dream:",
+      p2Em: "to become an architect and dedicate my life to designing spaces that protect, inspire, and unite communities.",
+      h3Study: "Years of Relentless Study and Discipline",
+      p3: "Nearly twenty years have passed since that day. I dedicated four years to my architecture degree in Karlsruhe, followed by two rigorous years completing my Master of Science in Urban Planning in Stuttgart while working full-time.",
+      p4: "With over 17 years of professional practice as a licensed architect and urban planner, I stand today deeply grateful to give back to this society and its people through every design, master plan, and building approval.",
+      h3Trust: "Why Architecture is Founded on Trust",
+      p5: "Dozens of homeowners, investors, and public municipalities have placed their confidence in me and my team. We have successfully managed developments ranging from €1,000 up to €13.5 million with unyielding precision.",
+      p6: "To me, architecture is not merely a job—it is a lifelong calling. The relationships we build with our clients are just as important as the buildings we design for them.",
+    },
+    founderPortal: {
+      invalidPassword: "The entered password is incorrect. Please check your input.",
+      backToMain: "Back to Main Site",
+      vaultUnlocked: "Founder Vault Unlocked",
+      restrictedVault: "Restricted Vault",
+      lockVault: "Lock Vault",
+      authBadge: "STRICTLY CONFIDENTIAL FOUNDER ACCESS",
+      authTitle: "Founder & Management Portal",
+      authDesc: "Protected document vault for Dipl.-Ing. Majeed Shams with unpublished B2B collateral, client files, and on-demand PDF generation.",
+      passwordLabel: "Enter Vault Password",
+      passwordPlaceholder: "Password...",
+      unlockButton: "Unlock Vault →",
+      configLabel: "Configuration: ",
+      repoBadge: "CONFIDENTIAL REPOSITORY · FOUNDER VAULT",
+      welcomeHeading: "Welcome, Dipl.-Ing. Majeed Shams",
+      welcomeDesc: "Your executive document vault: Access and generate B2B sales collateral, whitepapers, and presentation decks for clients on-demand as PDFs. Zero binary PDF server footprint.",
+      confidentialBadge: "STRICTLY CONFIDENTIAL",
+      clientsUnit: "Clients",
+      filesUnit: "Files",
+      searchPlaceholder: "Search by client name, location, keyword, or document...",
+      step1SelectClient: "1. Select Client",
+      step2FilesPdf: "2. Files & PDF",
+      clientDirectory: "Client Directory",
+      entrySingular: "Entry",
+      entryPlural: "Entries",
+      noMatch: "No client matches your search.",
+      resetSearch: "Reset Search",
+      activeClientBadge: "ACTIVE CLIENT",
+      filesCountUnit: "Files",
+      availableDocs: "Available Documents & Print Templates",
+      pdfTitle: "Generate & print PDF",
+      pdfBtn: "Generate PDF",
+      previewTitle: "Preview in Studio Viewer",
+      previewBtn: "Preview",
+      copyTitle: "Copy Link",
+      copiedText: "Copied",
+      selectPrompt: "Select a client from the left directory to view associated documents.",
+    },
+    leadMagnetModal: {
+      invalidEmail: "Please provide a valid email address.",
+      invalidPhone: "Please provide a valid phone number (e.g. +49 176 12345678 or 069 74223777).",
+      fullNameValue: "Brochure Lead",
+      projectTypeValue: "Brochure Download 2026",
+      closeAria: "Close",
+      editionBadge: "Free 2026 Edition · 12 Pages",
+      title: "Official Architecture & Planning Monograph PDF",
+      description: "Download our complete 12-page monograph featuring delivered projects, HOAI phases 1–9, VOB compliance, and regional building permit insights.",
+      emailLabel: "Email Address *",
+      emailPlaceholder: "your.name@company.com",
+      phoneLabel: "Phone Number",
+      phoneOptional: "(optional)",
+      phonePlaceholder: "+49 176 12345678",
+      preparing: "Preparing...",
+      submitButton: "Download Free Brochure PDF ↗",
+      gdprNote: "100% free & GDPR compliant. No spam, never shared.",
+      successTitle: "Download Started!",
+      successDesc: "Your 12-page Shams Consult architectural monograph is downloading.",
+      fallbackLink: "Click here if download didn't start automatically ↗",
+    },
+    legalShared: {
+      modalBadge: "Legal Notice & Transparency",
+      closeAria: "Close",
+      closeBtn: "Close",
+      breadcrumbHome: "Home",
+      pageSubtitle: "Official statutory disclosures, professional chamber details, and data privacy policies of Shams Consult.",
+      titles: {
+        impressum: "Legal Notice (Impressum)",
+        datenschutz: "Privacy Policy",
+        barrierefreiheit: "Accessibility Statement",
+        widerruf: "Statutory Right of Withdrawal",
+      },
+      modalTitles: {
+        impressum: "Legal Notice (Impressum)",
+        datenschutz: "Privacy Policy",
+        barrierefreiheit: "Accessibility Statement",
+        widerruf: "Right of Withdrawal (Cancellation Policy)",
+      },
+      ddgHeading: "Information pursuant to § 5 German Digital Services Act (DDG)",
+      ownerLabel: "Managing Principal",
+      ownerRole: "Architect & Urban Planner · Managing Principal",
+      countryLabel: "Germany",
+      branchOfficeLabel: "Branch Office",
+      contactHeading: "Contact",
+      phoneFrankfurtLabel: "Phone Frankfurt",
+      phoneRoedermarkLabel: "Phone Rödermark",
+      chamberHeading: "Professional Title & Chamber Registration",
+      profTitleLabel: "Statutory Professional Title",
+      profTitleValue: "Independent Architect and Urban Planner",
+      profTitleAwarded: "awarded in the Federal Republic of Germany",
+      competentChamberLabel: "Competent Chamber",
+      competentChamberPageLabel: "Competent Supervisory Authority / Chamber",
+      akhMemberPrefix: "AKH Registration Number",
+      regulationsHeading: "Professional Regulations",
+      regulationsIntroModal: "The practice is governed by the following German professional codes and laws:",
+      regulationsIntroPage: "The practice is governed by the following German professional codes and laws:",
+      regulationsInspect: "The regulations can be inspected at:",
+      insuranceHeading: "Professional Indemnity Insurance",
+      insuranceText: "A comprehensive statutory professional liability insurance policy covers personal injury, property damage, and financial losses throughout the Federal Republic of Germany.",
+      privacy1Heading: "1. Privacy at a Glance",
+      privacy1Text: "We take the protection of your personal data very seriously. We treat your personal data confidentially and in accordance with statutory data protection regulations (EU GDPR) and this Privacy Policy.",
+      privacy2Heading: "2. Data Controller",
+      privacy3Heading: "3. Data Collection & Direct Inquiries",
+      privacy3Text: "When you contact us by email, WhatsApp, or via our Microsoft 365 calendar scheduling platform, your submitted information (name, email address, phone number, project details) is processed solely for scheduling and answering your inquiry. We never share your data with third parties without your explicit consent.",
+      privacy4Heading: "4. Hosting & Server Log Files",
+      privacy4Text: "This website is hosted by IONOS SE (Elgendorfer Str. 57, 56410 Montabaur, Germany). When visiting our pages, the web server automatically collects technically necessary server log files (browser type, operating system, referrer URL, hostname, time of request, IP address) to guarantee operational security (Art. 6 para. 1 lit. f GDPR).",
+      privacy5Heading: "5. Cookies & Consent Management",
+      privacy5TextModal: "Our website uses cookies. Strictly necessary cookies ensure essential website operations. Optional analytics cookies are only activated upon your explicit prior consent (Opt-In pursuant to § 25 para. 1 TDDDG and Art. 6 para. 1 lit. a GDPR).",
+      privacy5TextPage: "Our website uses cookies. Strictly necessary cookies enable core features such as page navigation and storage of your privacy choices. Optional analytics cookies are only set after your explicit consent (Opt-In pursuant to § 25 para. 1 TDDDG and Art. 6 para. 1 lit. a GDPR).",
+      adjustCookiesBtn: "Adjust Cookie Settings",
+      privacy6Heading: "6. Web Analytics with Google Analytics 4",
+      privacy6P1: "Subject to your prior consent, this website utilizes Google Analytics 4 (Measurement ID: G-X68PRZMTEE), provided by Google Ireland Limited ('Google'), Gordon House, Barrow Street, Dublin 4, Ireland.",
+      privacy6P2: "Google Analytics uses cookies enabling pseudonymized analysis of website traffic. IP anonymization is permanently activated by default in GA4, ensuring your IP address is truncated within the EU. The legal basis is your explicit consent (Art. 6 para. 1 lit. a GDPR and § 25 para. 1 TDDDG). Data transfers to the USA rely on EU Standard Contractual Clauses and the EU-US Data Privacy Framework.",
+      privacy6P3: "You can revoke your consent at any time via our Cookie Settings or by installing the Google Analytics opt-out browser add-on (https://tools.google.com/dlpage/gaoptout).",
+      privacy7Heading: "7. Your Statutory Rights",
+      privacy7Text: "You have the right at any time to obtain free information about your stored personal data, its origin and recipients, and the purpose of data processing, as well as the right to rectification, restriction, or erasure of this data (Articles 15–21 GDPR).",
+      accessibilityHeading: "Accessibility Statement",
+      accessibilityP1: "Shams Consult is dedicated to ensuring digital accessibility for people with disabilities, in compliance with the German Act on Equal Opportunities for Persons with Disabilities (BGG), BITV 2.0, and EU Directive 2016/2102.",
+      accessibilityP2: "This web platform was designed adhering to semantic HTML5 standards, responsive scalable typography, high-contrast color ratios (WCAG 2.1 AA standards), and seamless keyboard navigation.",
+      withdrawalHeading: "Statutory Right of Withdrawal for Consumers",
+      withdrawalP1: "As a consumer, you have the right to withdraw from this contract within fourteen days without giving any reason. The withdrawal period is fourteen days from the date of contract conclusion.",
+      withdrawalP2Prefix: "To exercise your right of withdrawal, you must notify us (",
+      withdrawalP2Middle: ", Email: ",
+      withdrawalP2Suffix: ") by means of a clear statement regarding your decision.",
+    },
+    mobileBarExtra: {
+      pathPrefix: "Path:",
+      residential: "Residential",
+      commercial: "Commercial",
+      partners: "Partners",
+    },
+    projectDetailExtra: {
+      partnershipLabel: "Partnership",
+      constructionBadge: "CONSTRUCTION & PHOTO DOCUMENTATION",
+      constructionHeading: "On-Site Field Records & Technical Assembly",
+      pressBadge: "RELATED ARTICLE & PRESS COVERAGE",
+      readArticle: "Read Article",
+      pressArticle: "Press Article",
+      fallbackRefTitle: "Tips for the Cost-Effective Execution of Sustainable Projects",
+      fallbackRefDesc: "Learn more about sustainable project management, QNG certification, and public funding programs.",
+    },
+    headerExtra: {
+      selectProfileLabel: "Select Profile (3 Paths)",
+      residential: "Residential",
+      commercial: "Commercial",
+      partners: "Partners",
+      languageLabel: "Language",
+    },
+    footerExtra: {
+      b2bLink: "B2B Developers & Investors",
+      comparisonsLink: "Decision Guide & Comparisons",
+      researchLink: "Frankfurt UAS · Research & Theses",
+      founderPortalLink: "Founder Portal (Internal)",
+      brochurePdf: "Portfolio Brochure (PDF)",
+    },
+    researchExtra: {
+      authorLabel: "Author:",
+      graduateLabel: "Author / Graduate:",
+    },
+    sectionAnchor: {
+      copyLabel: "Copy direct link to this section",
+      copiedLabel: "Link copied!",
+    },
+    siteVisitsMoving: {
+      cards: [
+        {
+          tag: "Homeowners",
+          title: "Private Residential",
+          desc: "Villas, modern family homes, extensions, and high-end residential interiors.",
+          cta: "Explore Residential",
+        },
+        {
+          tag: "Commercial",
+          title: "Business & Commercial",
+          desc: "Office spaces, commercial facilities, building law & master zoning plans (§ 34 BauGB).",
+          cta: "Explore Commercial",
+        },
+        {
+          tag: "Partners & B2B",
+          title: "Developers & Partners",
+          desc: "HOAI LP 1–9 execution planning, site supervision, tendering & legal certainty.",
+          cta: "B2B Partner Portal",
+        },
+      ],
+    },
+    routes: {
+      homeBreadcrumb: "Home",
+      homeTitle: "Shams Consult — Architecture, Urban Planning & Project Development | Frankfurt & Rödermark",
+      homeDesc: "Shams Consult — Architectural practice for architecture, urban planning & project development in Frankfurt & Rödermark (Rhine-Main). AKH Hessen Member (No. 21886). 15+ years experience.",
+      projects: {
+        title: "Realized Projects & Architecture Portfolio | Shams Consult",
+        desc: "Explore our architectural references: residential complexes, commercial developments, and urban master plans in Frankfurt & Rhine-Main.",
+        breadcrumb: "Projects",
+      },
+      blog: {
+        title: "Architecture Journal & Insights | Shams Consult Frankfurt",
+        desc: "Expert articles on German building codes (HBO), sustainability, and urban planning by Dipl.-Ing. Majeed Shams.",
+        breadcrumb: "Journal",
+      },
+      about: {
+        title: "About the Practice — Shams Consult Architecture",
+        desc: "Learn about Shams Consult: Licensed architectural practice & urban planning consultancy (AKH Hessen No. 21886) in Frankfurt am Main.",
+        breadcrumb: "About Us",
+      },
+      founderPortal: {
+        title: "Founder Portal — Official Marketing & B2B Assets | Shams Consult",
+        desc: "Restricted Founder Portal for Dipl.-Ing. Majeed Shams. Access high-resolution brochures, LinkedIn PDFs, and partnership whitepapers.",
+        breadcrumb: "Founder Portal",
+      },
+      founder: {
+        title: "Dipl.-Ing. Majeed Shams — Architect & Urban Planner",
+        desc: "Professional profile of Dipl.-Ing. (FH) Majeed Shams M.Eng.: Licensed German Architect & Urban Planner, AKH Hesse Member No. 21886.",
+        breadcrumb: "Founder",
+      },
+      card: {
+        title: "Dipl.-Ing. Majeed Shams — Digital Business Card & Contact (vCard)",
+        desc: "Digital business card of Dipl.-Ing. (FH) Majeed Shams M.Eng. (AKH Hesse No. 21886). Save contact details directly to your phone address book.",
+        breadcrumb: "Business Card",
+      },
+      b2b: {
+        title: "B2B Property Developers & Investors — Architecture & Master Planning | Shams Consult",
+        desc: "Specialized architectural and statutory zoning services for commercial developers and investors in Frankfurt & Rhine-Main. Maximized floor area, zero interface lag, and complete HOAI phases 1–8.",
+        breadcrumb: "Developers & Investors",
+      },
+      research: {
+        title: "Research, Academic Theses & Teaching | Shams Consult",
+        desc: "Scientific theses and urban planning research by Shams Consult at the intersection of architecture and urbanism.",
+        breadcrumb: "Research",
+      },
+      clients: {
+        title: "Clients, Partners & References | Shams Consult",
+        desc: "Successful collaborations with institutional clients, developers, municipalities, and private builders in Germany.",
+        breadcrumb: "Partners",
+      },
+      siteVisits: {
+        title: "Site Visits & Construction Insights | Shams Consult",
+        desc: "On-site construction supervision, German VOB compliance, and progress updates from projects across Rhine-Main.",
+        breadcrumb: "Site Visits",
+      },
+      impressum: {
+        title: "Legal Notice & Regulatory Details | Shams Consult",
+        desc: "Impressum und berufsrechtliche Angaben des Architekturbüros Shams Consult in Frankfurt am Main.",
+        breadcrumb: "Legal Notice",
+      },
+      datenschutz: {
+        title: "Privacy Policy | Shams Consult",
+        desc: "Datenschutzerklärung der Shams Consult gemäß DSGVO.",
+        breadcrumb: "Privacy Policy",
+      },
+      widerruf: {
+        title: "Right of Withdrawal | Shams Consult",
+        desc: "Widerrufsbelehrung für Verbraucher gemäß Fernabsatzrecht.",
+        breadcrumb: "Right of Withdrawal",
+      },
+      barrierefreiheit: {
+        title: "Accessibility Statement | Shams Consult",
+        desc: "Erklärung zur digitalen Barrierefreiheit gemäß BITV 2.0 und WCAG 2.1 AA.",
+        breadcrumb: "Accessibility",
+      },
+      notFound: {
+        title: "Page Not Found (404) | Shams Consult",
+        desc: "The requested page could not be found.",
+      },
+    },
+    seoMeta: {
+      referenceLabel: "Reference",
+      locationLabel: "Location",
+      journalLabel: "Journal",
+      authorJobTitle: "Architect & Urban Planner · Managing Director",
+      caseStudyPrefix: "Case Study",
+      ratingSuffix: "/5 stars from",
+      comparisonsHubTitle: "Architecture Comparisons & Decision Guide for Clients | Shams Consult",
+      comparisonsHubDesc: "Boutique architecture firm vs. large corporate firm, licensed architect vs. general contractor: Objective decision guide for builders in Germany.",
+      comparisonsBreadcrumb: "Comparisons",
+      researchTopicTitleSuffix: "Thesis Research Topic | Shams Consult",
     },
   },
 };

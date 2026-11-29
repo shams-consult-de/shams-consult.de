@@ -39,6 +39,31 @@ export function Hero({
               {t.subtitle}
             </p>
 
+            {/* Answer-First Architectural Definition Strip */}
+            <aside
+              aria-label={t.definitionLabel}
+              className="max-w-2xl rounded-xl bg-zinc-50/90 border border-zinc-200 border-l-4 border-l-[#DC2626] p-3.5 sm:p-4 space-y-2.5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#DC2626]">
+                  {t.definitionLabel}
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {t.definitionFacts.map((fact) => (
+                    <span
+                      key={fact.label}
+                      className="text-[10px] font-semibold text-zinc-700 bg-white border border-zinc-200 px-2 py-0.5 rounded-full"
+                    >
+                      {fact.value}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <p className="text-xs sm:text-[13px] text-zinc-800 leading-relaxed font-normal">
+                {t.definitionText}
+              </p>
+            </aside>
+
             {/* Dual CTAs Above The Fold */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
@@ -64,7 +89,7 @@ export function Hero({
             <div
               onClick={onNavigateFounder}
               className="group relative z-10 w-full max-w-sm flex flex-col items-center justify-center cursor-pointer block"
-              title="Geschichte des Gründers lesen"
+              title={t.founderStoryCta}
             >
               {/* Majeed Shams Portrait */}
               <div className="relative flex justify-center">

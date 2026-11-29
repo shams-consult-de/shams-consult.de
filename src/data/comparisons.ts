@@ -17,6 +17,7 @@ export interface ComparisonTopic {
   badge: { de: string; en: string };
   title: { de: string; en: string };
   subtitle: { de: string; en: string };
+  quickAnswer: { de: string; en: string };
   metaTitle: { de: string; en: string };
   metaDescription: { de: string; en: string };
   shamsLabel: { de: string; en: string };
@@ -24,6 +25,10 @@ export interface ComparisonTopic {
   summary: { de: string; en: string };
   criteria: ComparisonCriterion[];
   takeaways: Array<{ de: string; en: string }>;
+  faqs: Array<{
+    question: { de: string; en: string };
+    answer: { de: string; en: string };
+  }>;
 }
 
 export const comparisonTopics: ComparisonTopic[] = [
@@ -41,6 +46,10 @@ export const comparisonTopics: ComparisonTopic[] = [
     subtitle: {
       de: "Persönliche Inhaberführung und agile Bauamtsabstimmung versus mehrstufige Konzernstrukturen. Ein ehrlicher Entscheidungskompass für anspruchsvolle Bauherren in Frankfurt und Rhein-Main.",
       en: "Personal founder stewardship and agile municipal approvals versus multi-tier corporate hierarchies. An honest decision guide for discerning building owners in Frankfurt & Rhein-Main.",
+    },
+    quickAnswer: {
+      de: "Für private Bauherren, Investoren und Mittelstandsprojekte in Frankfurt und Rhein-Main bietet ein inhabergeführtes Boutique-Architekturbüro wie Shams Consult (AKH #21886) das bessere Preis-Leistungs-Verhältnis: Beide rechnen regulär nach HOAI ab, doch beim Boutique-Büro steuert der Inhaber Entwurf, Bauantrag (§ 65 HBO) und Bauleitung (LPH 1–9) persönlich ohne Konzern-Overhead.",
+      en: "For private owners, investors, and mid-scale developments in Frankfurt & Rhine-Main, a principal-led boutique studio like Shams Consult (AKH #21886) delivers superior value: both follow statutory HOAI fees, yet a boutique practice provides direct principal leadership across design, HBO permitting, and site supervision (Phases 1–9) without corporate overhead.",
     },
     metaTitle: {
       de: "Boutique-Architekturbüro vs. Großbüro: Der Vergleich | Shams Consult",
@@ -174,6 +183,48 @@ export const comparisonTopics: ComparisonTopic[] = [
         en: "Full HOAI Phases 1–9 from a single accountable source without expensive corporate overhead.",
       },
     ],
+    faqs: [
+      {
+        question: {
+          de: "Was kostet ein Architekt nach HOAI in Frankfurt — ist ein Boutique-Büro teurer als ein Großbüro?",
+          en: "What does an architect cost under HOAI in Frankfurt—is a boutique studio more expensive than a large firm?",
+        },
+        answer: {
+          de: "Nein. Beide rechnen nach der Honorarordnung für Architekten und Ingenieure (HOAI) auf Basis der anrechenbaren Baukosten nach DIN 276 und Honorarzone (meist Zone III–IV) ab. Ein Boutique-Büro vermeidet jedoch teure Konzern-Overheads und Management-Zuschläge, sodass Ihr Honorar direkt in leitende Planungsqualität fließt.",
+          en: "No. Both charge according to the statutory HOAI fee schedule based on DIN 276 eligible construction costs and complexity zone (typically Zone III–IV). A boutique studio avoids corporate overheads and multi-layer management markups, channeling your entire fee directly into senior engineering.",
+        },
+      },
+      {
+        question: {
+          de: "Wie lange dauert ein Bauantrag in Hessen (HBO) beim Boutique-Büro im Vergleich?",
+          en: "How long does a building permit take in Hesse (HBO) with a boutique studio?",
+        },
+        answer: {
+          de: "Im vereinfachten Genehmigungsverfahren nach § 65 HBO beträgt die behördliche Bearbeitungszeit in Frankfurt und Hessen meist 3 bis 5 Monate. Durch flache Hierarchien beantwortet Dipl.-Ing. Majeed Shams Rückfragen der Bauaufsicht innerhalb von 24–48 Stunden direkt statt über interne Abstimmungsschleifen.",
+          en: "Under Hesse's simplified permitting procedure (§ 65 HBO), municipal review in Frankfurt and surrounding districts typically takes 3 to 5 months. With flat hierarchies, Dipl.-Ing. Majeed Shams resolves authority inquiries directly within 24–48 hours rather than losing weeks in internal corporate sign-off chains.",
+        },
+      },
+      {
+        question: {
+          de: "Wer betreut mein Bauvorhaben bei Shams Consult im Alltag?",
+          en: "Who manages my project day-to-day at Shams Consult?",
+        },
+        answer: {
+          de: "Inhaber Dipl.-Ing. Majeed Shams (AKH Hessen Nr. 21886) führt Ihr Vorhaben persönlich durch Entwurf, Bauantrag und Baustellenabstimmung (LPH 1–9) — ohne Weitergabe an wechselnde Junior-Kräfte.",
+          en: "Founder Dipl.-Ing. Majeed Shams (AKH Hesse No. 21886) leads your project personally across design, permitting, and site coordination (Phases 1–9)—with zero delegation to rotating junior staff.",
+        },
+      },
+      {
+        question: {
+          de: "Kann ein Boutique-Architekturbüro auch QNG-Zertifizierung und Projekte bis 13,5 Mio. € abwickeln?",
+          en: "Can a boutique architecture firm handle QNG certification and complex projects up to €13.5M?",
+        },
+        answer: {
+          de: "Ja. Mit unserem eingespielten Netzwerk aus 16 Architekten und Fachplanern steuern wir komplexe Wohn- und Gewerbebauten bis 13,5 Mio. € Projektvolumen inklusive Ökobilanzierung (LCA), QNG-Siegel und KfW-Förderung (Programme 297/298 mit bis zu 150.000 € je Wohneinheit).",
+          en: "Yes. Supported by our integrated network of 16 architects and specialist engineers, we deliver residential and commercial developments up to €13.5M including LCA lifecycle analysis, federal QNG certification, and KfW 297/298 subsidies (up to €150,000 per residential unit).",
+        },
+      },
+    ],
   },
   {
     id: "architekt-vs-bautraeger",
@@ -189,6 +240,10 @@ export const comparisonTopics: ComparisonTopic[] = [
     subtitle: {
       de: "Unabhängige treuhänderische Vertretung versus gewinnorientierter Bauträgervertrag. Wo liegen die echten Risiken bei Festpreis, Baumängeln und Nachträgen?",
       en: "Independent fiduciary advocacy versus profit-driven turnkey development contracts. Where the real risks lie regarding fixed pricing, defects, and change orders.",
+    },
+    quickAnswer: {
+      de: "Ein freier Architekt (AKH #21886) handelt als gesetzlicher Treuhänder ausschließlich im Interesse des Bauherrn, während ein Bauträger oder Generalübernehmer am Festpreis-Spread verdient. Mit Einzelvergabe nach VOB und Kostenkontrolle nach DIN 276 vermeiden Bauherren in Hessen verdeckte Margen, Nachtragsfallen und Qualitätsabstriche auf der Baustelle.",
+      en: "An independent architect (AKH #21886) acts by law as your sole fiduciary trustee, whereas a turnkey developer or general contractor profits from the lump-sum margin spread. With open-book VOB trade tendering and DIN 276 cost audits, owners in Hesse avoid hidden markups, change-order traps, and site quality shortcuts.",
     },
     metaTitle: {
       de: "Freier Architekt oder Bauträger? Vor- und Nachteile im Vergleich | Shams Consult",
@@ -322,6 +377,48 @@ export const comparisonTopics: ComparisonTopic[] = [
         en: "Uncompromising on-site supervision under VOB prevents hidden construction defects before final sign-off.",
       },
     ],
+    faqs: [
+      {
+        question: {
+          de: "Wann lohnt sich ein freier Architekt gegenüber einem Bauträger?",
+          en: "When is an independent architect better than a turnkey developer?",
+        },
+        answer: {
+          de: "Immer dann, wenn Sie volle Kostentransparenz nach DIN 276, individuellen Grundriss, eigenen Grundstückserhalt und unabhängige Qualitätskontrolle statt pauschaler Bauträger-Margen wünschen.",
+          en: "Whenever you want DIN 276 open-book cost control, bespoke floor plans, land ownership retention, and independent quality inspection instead of bundled developer markups.",
+        },
+      },
+      {
+        question: {
+          de: "Ist ein Bauträger-Festpreis wirklich günstiger als Bauen mit Architekt nach HOAI und DIN 276?",
+          en: "Is a developer fixed-price contract actually cheaper than building with an architect under HOAI and DIN 276?",
+        },
+        answer: {
+          de: "In der Regel nicht. Bauträger kalkulieren 15–25 % Gewinn- und Risikoaufschlag in den Festpreis ein und berechnen Sonderwünsche oder Baugrundänderungen als teure Nachträge. Durch Einzelvergabe nach VOB/C (LPH 6–7) sparen Bauherren häufig 10–20 % der reinen Baukosten bei voller Einsicht in jedes Handwerkerangebot.",
+          en: "Usually not. Turnkey developers embed 15–25% profit and contingency markups into fixed prices and charge steep premiums for change orders. Open-book VOB/C trade tendering (HOAI Phases 6–7) routinely saves 10–20% on construction costs while letting you audit every subcontractor bid.",
+        },
+      },
+      {
+        question: {
+          de: "Welche Vorteile hat der freie Architekt bei QNG-Siegel und KfW-Förderung (297/298)?",
+          en: "What advantages does an independent architect offer for QNG certification and KfW subsidies (297/298)?",
+        },
+        answer: {
+          de: "Während Bauträger oft starre Standardpakete verkaufen, optimiert der freie Architekt Gebäudehülle, Ökobilanz (LCA) und Haustechnik gezielt für das Qualitätssiegel Nachhaltiges Gebäude (QNG) — und erschließt damit zinsgünstige KfW-Kredite (297/298) bis 150.000 € pro Wohneinheit.",
+          en: "Whereas developers sell rigid catalogue packages, an independent architect tailors envelope geometry, lifecycle assessment (LCA), and MEP systems specifically for the federal QNG seal—unlocking subsidized KfW 297/298 loans of up to €150,000 per unit.",
+        },
+      },
+      {
+        question: {
+          de: "Wie schützt mich die unabhängige Bauleitung (HOAI LPH 8) vor Baumängeln und Nachträgen?",
+          en: "How does independent Phase 8 site supervision protect me against construction defects and change orders?",
+        },
+        answer: {
+          de: "Bei Shams Consult prüft kein unternehmenseigener Bauleiter die eigenen Subunternehmer. Wir führen unabhängige Abnahmen nach DIN und VOB/B durch, rügen Mängel sofort schriftlich und geben Handwerkerrechnungen erst nach mangelfreier Ausführung frei.",
+          en: "At Shams Consult, there is zero self-inspection conflict. We conduct independent site inspections under DIN and VOB/B, issue formal defect notices immediately, and only authorize contractor payments once deficiencies are fully remediated.",
+        },
+      },
+    ],
   },
   {
     id: "vollarchitektur-vs-reiner-entwurf",
@@ -337,6 +434,10 @@ export const comparisonTopics: ComparisonTopic[] = [
     subtitle: {
       de: "Hübsche 3D-Visualisierungen nützen nichts, wenn Ausführung und Bauleitung scheitern. Warum durchgehende Verantwortung vom Entwurf bis zur Schlüsselübergabe Risiken minimiert.",
       en: "Beautiful 3D renderings are meaningless if technical execution and site management fail. Why end-to-end accountability from concept to keys minimizes risk.",
+    },
+    quickAnswer: {
+      de: "Eine reine Entwurfs- und Genehmigungsplanung (HOAI LPH 1–4) lässt Bauherren bei Werkplanung (LPH 5), Ausschreibung (LPH 6–7) und Bauüberwachung (LPH 8) allein. Vollarchitektur nach HOAI LPH 1–9 aus einer Hand verhindert Ausführungsfehler an Wärmebrücken und Abdichtungen sowie 10–20 % unnötige Nachtragskosten.",
+      en: "Concept and permit-only planning (HOAI Phases 1–4) leaves owners unsupported during working drawings (Phase 5), tendering (Phases 6–7), and site supervision (Phase 8). End-to-end HOAI Phases 1–9 from one accountable architect prevents detailing defects and saves 10–20% in avoidable change orders.",
     },
     metaTitle: {
       de: "HOAI Vollarchitektur vs. Reines Entwurfsbüro | Shams Consult",
@@ -444,6 +545,48 @@ export const comparisonTopics: ComparisonTopic[] = [
       {
         de: "Ein durchgehender Ansprechpartner mit voller rechtlicher Haftung bis zur endgültigen Verjährung.",
         en: "One continuous trusted partner with full statutory liability through final warranty expiration.",
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          de: "Warum reicht ein reiner Bauantrag (LPH 1–4) bei anspruchsvollen Projekten oft nicht aus?",
+          en: "Why is permit-only planning (HOAI Phases 1–4) often risky for complex builds?",
+        },
+        answer: {
+          de: "Ohne Ausführungsplanung (LPH 5) und Objektüberwachung (LPH 8) fehlen Detailanschlüsse 1:5 bis 1:1 — Handwerker improvisieren auf der Baustelle, was häufig zu Bauschäden und Nachträgen führt.",
+          en: "Without Phase 5 working drawings and Phase 8 site supervision, contractors lack 1:5 to 1:1 junction details and improvise on site, causing costly defects and change orders.",
+        },
+      },
+      {
+        question: {
+          de: "Wie verteilen sich die HOAI-Kosten zwischen Entwurf/Bauantrag (LPH 1–4) und Ausführung/Bauleitung (LPH 5–9)?",
+          en: "How are HOAI fees split between design/permitting (Phases 1–4) and execution/supervision (Phases 5–9)?",
+        },
+        answer: {
+          de: "Nach der gesetzlichen Gewichtung der HOAI (§ 34) entfallen rund 27 % des Grundhonorars auf die Phasen 1–4 und rund 73 % auf Werkplanung, Ausschreibung und Bauüberwachung (LPH 5–9). Genau in den Phasen 6–8 amortisiert sich das Honorar meist durch VOB-Preiswettbewerb (10–20 % Ersparnis) und Mängelvermeidung.",
+          en: "Under statutory HOAI § 34 weighting, roughly 27% of the base fee covers Phases 1–4 while 73% covers working drawings, VOB tendering, and site supervision (Phases 5–9). Phases 6–8 typically pay for themselves through 10–20% competitive tender savings and avoided defects.",
+        },
+      },
+      {
+        question: {
+          de: "Wie lange dauert die Umsetzung von der Baugenehmigung (LPH 4) bis zur Fertigstellung (LPH 8–9)?",
+          en: "How long does execution take from permit approval (Phase 4) to handover (Phases 8–9)?",
+        },
+        answer: {
+          de: "Nach der Baugenehmigung nach § 65 HBO benötigen Ausführungsplanung (LPH 5) und VOB-Ausschreibung/Vergabe (LPH 6–7) je nach Projektgröße etwa 2 bis 4 Monate. Anschließend begleitet unsere Bauleitung (LPH 8) den gesamten Rohbau und Ausbau lückenlos bis zur formalen Abnahme.",
+          en: "Following § 65 HBO permit approval, working drawings (Phase 5) and VOB tendering/award (Phases 6–7) typically take 2 to 4 months depending on project scale. Phase 8 site supervision then runs continuously from groundbreaking through formal handover.",
+        },
+      },
+      {
+        question: {
+          de: "Warum ist Vollarchitektur (LPH 1–9) für QNG-Zertifizierung und KfW-Abnahme entscheidend?",
+          en: "Why is full-service HOAI (Phases 1–9) critical for QNG certification and KfW sign-off?",
+        },
+        answer: {
+          de: "Förderprogramme wie KfW 297/298 und das QNG-Siegel verlangen den lückenlosen Nachweis der gebauten Qualität — von wärmebrückenfreien Detailzeichnungen in LPH 5 bis zur Materialdokumentation und Luftdichtheitsprüfung während LPH 8.",
+          en: "Subsidy programs such as KfW 297/298 and the QNG seal require documented as-built verification—from thermal-bridge detailing in Phase 5 to certified material tracking and airtightness testing during Phase 8.",
+        },
       },
     ],
   },

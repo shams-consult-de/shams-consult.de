@@ -19,6 +19,10 @@ function escapeHtml(str = "") {
     .replace(/'/g, "&#39;");
 }
 
+function safeJsonLdStringify(data) {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 function getHreflangs(dePath, enPath) {
   const deNormalized = dePath === "/" || dePath === "" ? "/" : (dePath.startsWith("/") ? dePath : `/${dePath}`);
   const enNormalized = enPath === "/en" || enPath === "/en/" ? "/en" : (enPath.startsWith("/") ? enPath : `/${enPath}`);
@@ -29,8 +33,14 @@ function getHreflangs(dePath, enPath) {
   ];
 }
 
+function isEnglishMeta(meta) {
+  if (meta.lang) return meta.lang === "en";
+  if (!meta.canonicalUrl) return false;
+  return /https?:\/\/[^/]+\/en(?:\/|$)/.test(meta.canonicalUrl);
+}
+
 function generateSsrBody(meta) {
-  const isEn = meta.lang === "en" || meta.canonicalUrl.includes("/en");
+  const isEn = isEnglishMeta(meta);
   const lang = isEn ? "en" : "de";
   const h1 = meta.h1 || meta.title.split("|")[0].split("—")[0].trim();
   const desc = meta.description || "";
@@ -201,20 +211,272 @@ function generateSsrBody(meta) {
         </div>
       </article>
     `;
+  } else if (meta.pageType === "home" && meta.heroData && meta.faqData) {
+    const hero = meta.heroData;
+    const faqSection = meta.faqData;
+    const factsHtml = (hero.definitionFacts || [])
+      .map(
+        (fact) =>
+          `<span class="text-[10px] font-semibold text-zinc-700 bg-white border border-zinc-200 px-2 py-0.5 rounded-full">${escapeHtml(fact.value)}</span>`
+      )
+      .join("");
+    const faqsHtml = (faqSection.items || [])
+      .map(
+        (faq) => `
+          <div class="rounded-2xl border bg-white border-zinc-200 p-5 sm:p-6">
+            <h3 class="text-sm sm:text-base font-bold text-zinc-950 tracking-tight leading-snug mb-2">${escapeHtml(faq.question)}</h3>
+            <p class="text-xs sm:text-sm text-zinc-700 font-light leading-relaxed">${escapeHtml(faq.answer)}</p>
+          </div>
+        `
+      )
+      .join("");
+
+    mainContent = `
+      <section class="relative pt-8 pb-10 bg-white text-zinc-900 border-b border-zinc-200">
+        <div class="max-w-5xl mx-auto space-y-5 text-left">
+          <h1 class="space-y-2">
+            <span class="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#DC2626]">${escapeHtml(hero.eyebrow)}</span>
+            <span class="block font-sans text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 uppercase leading-[1.15]">
+              <span>${escapeHtml(hero.titlePart1)} </span>
+              <span class="text-[#DC2626]">${escapeHtml(hero.titleHighlight)}</span>
+            </span>
+          </h1>
+          <p class="text-sm sm:text-base text-zinc-700 font-light leading-relaxed max-w-2xl">${escapeHtml(hero.subtitle)}</p>
+          <aside aria-label="${escapeHtml(hero.definitionLabel)}" class="max-w-2xl rounded-xl bg-zinc-50/90 border border-zinc-200 border-l-4 border-l-[#DC2626] p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#DC2626]">${escapeHtml(hero.definitionLabel)}</span>
+              <div class="flex flex-wrap gap-1.5">${factsHtml}</div>
+            </div>
+            <p class="text-xs sm:text-[13px] text-zinc-800 leading-relaxed font-normal">${escapeHtml(hero.definitionText)}</p>
+          </aside>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="${contactHref}" class="bg-[#DC2626] text-white px-5 py-3 rounded-sm text-xs font-bold uppercase tracking-wider">${escapeHtml(hero.bookConsultation)}</a>
+            <a href="${projectsHref}" class="border border-zinc-900 text-zinc-900 px-5 py-3 rounded-sm text-xs font-bold uppercase tracking-wider">${escapeHtml(hero.viewProjects)}</a>
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="py-12 bg-zinc-50 border-b border-zinc-200">
+        <div class="mx-auto max-w-4xl space-y-6 text-left">
+          <div class="space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-[#DC2626] block">${escapeHtml(faqSection.badge)}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">${escapeHtml(faqSection.heading)}</h2>
+            <p class="text-sm sm:text-base text-zinc-600 font-light leading-relaxed">${escapeHtml(faqSection.subtitle)}</p>
+          </div>
+          <div class="space-y-3.5">${faqsHtml}</div>
+          <div class="p-6 rounded-2xl bg-white border border-zinc-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <h3 class="text-sm sm:text-base font-bold text-zinc-950">${escapeHtml(faqSection.actionPrompt)}</h3>
+              <p class="text-xs text-zinc-500 font-light">${escapeHtml(faqSection.actionNote)}</p>
+            </div>
+            <a href="${contactHref}" class="bg-zinc-950 text-white px-6 py-3 rounded-sm text-xs font-bold uppercase tracking-wider">${escapeHtml(faqSection.actionCta)}</a>
+          </div>
+        </div>
+      </section>
+    `;
+  } else if (meta.pageType === "comparison" && meta.comparisonData) {
+    const comp = meta.comparisonData;
+    const badge = comp.badge?.[lang] ?? comp.badge?.de ?? "";
+    const title = comp.title?.[lang] ?? comp.title?.de ?? h1;
+    const subtitle = comp.subtitle?.[lang] ?? comp.subtitle?.de ?? desc;
+    const quickAnswer = comp.quickAnswer?.[lang] ?? comp.quickAnswer?.de ?? "";
+    const summary = comp.summary?.[lang] ?? comp.summary?.de ?? "";
+    const shamsLabel = comp.shamsLabel?.[lang] ?? comp.shamsLabel?.de ?? "Shams Consult";
+    const competitorLabel = comp.competitorLabel?.[lang] ?? comp.competitorLabel?.de ?? "";
+
+    const criteriaHtml = (comp.criteria || [])
+      .map((c) => {
+        const cTitle = c.title?.[lang] ?? c.title?.de ?? "";
+        const cExpl = c.explanation?.[lang] ?? c.explanation?.de ?? "";
+        const cShams = c.shamsConsult?.text?.[lang] ?? c.shamsConsult?.text?.de ?? "";
+        const cComp = c.competitorModel?.text?.[lang] ?? c.competitorModel?.text?.de ?? "";
+        return `
+          <div class="p-5 bg-white rounded-xl border border-zinc-200 space-y-3">
+            <h3 class="text-base font-bold text-zinc-950">${escapeHtml(cTitle)}</h3>
+            <p class="text-xs text-zinc-500 italic">${escapeHtml(cExpl)}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-3 rounded-lg bg-red-50/60 border border-red-100">
+                <strong class="text-xs text-[#DC2626] block mb-1">${escapeHtml(shamsLabel)}</strong>
+                <p class="text-xs sm:text-sm text-zinc-900">${escapeHtml(cShams)}</p>
+              </div>
+              <div class="p-3 rounded-lg bg-zinc-50 border border-zinc-200">
+                <strong class="text-xs text-zinc-700 block mb-1">${escapeHtml(competitorLabel)}</strong>
+                <p class="text-xs sm:text-sm text-zinc-600">${escapeHtml(cComp)}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    const takeawaysHtml = (comp.takeaways || [])
+      .map((tk) => `<li class="text-xs sm:text-sm text-zinc-800">✓ ${escapeHtml(tk[lang] ?? tk.de ?? "")}</li>`)
+      .join("");
+
+    const faqsHtml = (comp.faqs || [])
+      .map((faq) => {
+        const q = faq.question?.[lang] ?? faq.question?.de ?? "";
+        const a = faq.answer?.[lang] ?? faq.answer?.de ?? "";
+        return `
+          <div class="rounded-xl border border-zinc-200 bg-zinc-50/70 p-5">
+            <h3 class="text-sm sm:text-base font-bold text-zinc-950 mb-2">${escapeHtml(q)}</h3>
+            <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed">${escapeHtml(a)}</p>
+          </div>
+        `;
+      })
+      .join("");
+
+    mainContent = `
+      <article class="max-w-5xl mx-auto py-8 space-y-8 text-left">
+        <div class="space-y-4">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#DC2626] bg-red-50 border border-red-200/60 px-3 py-1 rounded-full">${escapeHtml(badge)}</span>
+          <h1 class="text-3xl md:text-5xl font-extrabold text-zinc-950 leading-tight">${escapeHtml(title)}</h1>
+          <p class="text-base sm:text-lg text-zinc-700 font-light leading-relaxed max-w-3xl">${escapeHtml(subtitle)}</p>
+          ${quickAnswer ? `
+            <aside aria-label="${isEn ? "Quick Answer" : "Kurzantwort"}" class="p-4 sm:p-5 rounded-xl bg-white border border-zinc-200 border-l-4 border-l-[#DC2626] space-y-1 max-w-3xl">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-[#DC2626] block">${isEn ? "Quick Answer" : "Kurzantwort"}</span>
+              <p class="text-xs sm:text-sm text-zinc-800 leading-relaxed">${escapeHtml(quickAnswer)}</p>
+            </aside>
+          ` : ""}
+        </div>
+        ${summary ? `
+          <section class="p-6 rounded-2xl bg-red-50/40 border border-red-200/80 space-y-1">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-[#DC2626]">${isEn ? "Key Takeaway at a Glance" : "Das Wichtigste auf einen Blick"}</h2>
+            <p class="text-sm sm:text-base text-zinc-800 leading-relaxed">${escapeHtml(summary)}</p>
+          </section>
+        ` : ""}
+        <section class="space-y-4">
+          <h2 class="text-2xl font-extrabold text-zinc-950">${isEn ? "How Do Both Models Compare on Cost, Permits & Supervision?" : "Wie unterscheiden sich beide Modelle bei Kosten, Baurecht & Bauleitung?"}</h2>
+          <div class="space-y-4">${criteriaHtml}</div>
+        </section>
+        ${takeawaysHtml ? `
+          <section class="p-6 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-3">
+            <h2 class="text-xl font-bold text-zinc-950">${isEn ? "Your Advantages with Shams Consult" : "Ihre Vorteile bei Shams Consult"}</h2>
+            <ul class="space-y-2">${takeawaysHtml}</ul>
+          </section>
+        ` : ""}
+        ${faqsHtml ? `
+          <section aria-label="FAQ" class="space-y-4">
+            <h2 class="text-xl sm:text-2xl font-bold text-zinc-950">${isEn ? "Frequently Asked Questions on Fees, Permits & Contracts" : "Häufige Fragen zu Kosten, Bauantrag & Vertragsmodell"}</h2>
+            <div class="space-y-3">${faqsHtml}</div>
+          </section>
+        ` : ""}
+      </article>
+    `;
+  } else if (meta.pageType === "research-topic" && meta.topicData) {
+    const topic = meta.topicData;
+    const researchT = meta.researchTopicT || {};
+    const statsHtml = (topic.stats || [])
+      .map(
+        (s) => `
+          <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200">
+            <div class="text-xl font-extrabold text-[#DC2626]">${escapeHtml(s.value)}</div>
+            <p class="text-xs text-zinc-700 mt-1">${escapeHtml(s.label)}</p>
+          </div>
+        `
+      )
+      .join("");
+    const questionsHtml = (topic.researchQuestions || [])
+      .map(
+        (rq) => `
+          <div class="p-4 rounded-xl bg-white border border-zinc-200">
+            <h3 class="text-sm font-bold text-zinc-950 mb-1">${escapeHtml(rq.title)}</h3>
+            <p class="text-xs sm:text-sm text-zinc-700">${escapeHtml(rq.desc)}</p>
+          </div>
+        `
+      )
+      .join("");
+    const faqsHtml = (researchT.faqs || [])
+      .map(
+        (faq) => `
+          <div class="rounded-xl border border-zinc-200 bg-zinc-50/60 p-5">
+            <h3 class="text-sm sm:text-base font-bold text-zinc-950 mb-2">${escapeHtml(faq.question)}</h3>
+            <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed">${escapeHtml(faq.answer)}</p>
+          </div>
+        `
+      )
+      .join("");
+
+    mainContent = `
+      <article class="max-w-4xl mx-auto py-8 space-y-8 text-left">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-md bg-[#DC2626] text-white text-xs font-extrabold uppercase tracking-wider">${escapeHtml(topic.number)}</span>
+            <span class="px-3 py-1 rounded-md bg-zinc-100 text-zinc-800 text-xs font-mono font-medium">${escapeHtml(topic.degrees)}</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-zinc-950 leading-tight">${escapeHtml(topic.title)}</h1>
+          <p class="text-base sm:text-lg text-zinc-600 leading-relaxed">${escapeHtml(topic.subtitle)}</p>
+          <div class="p-5 rounded-2xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-700 leading-relaxed">
+            <span class="font-bold text-zinc-950 block mb-1">${escapeHtml(researchT.overviewLabel || (isEn ? "Overview" : "Überblick"))}</span>
+            ${escapeHtml(topic.teaser)}
+          </div>
+        </div>
+        ${statsHtml ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${statsHtml}</div>` : ""}
+        ${questionsHtml ? `
+          <section class="space-y-3">
+            <h2 class="text-xl font-bold text-zinc-950">${escapeHtml(researchT.researchQuestionsTitle || (isEn ? "Core Research Questions" : "Zentrale Forschungsfragen"))}</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${questionsHtml}</div>
+          </section>
+        ` : ""}
+        ${faqsHtml ? `
+          <section aria-label="FAQ" class="space-y-4">
+            <h2 class="text-xl font-bold text-zinc-950">${escapeHtml(researchT.faqHeading || (isEn ? "Frequently Asked Questions" : "Häufige Fragen zur Abschlussarbeit"))}</h2>
+            <div class="space-y-3">${faqsHtml}</div>
+          </section>
+        ` : ""}
+      </article>
+    `;
   } else if (meta.pageType === "blog" && meta.blogData) {
     const post = meta.blogData;
     const title = typeof post.title === "object" ? (post.title[lang] || post.title.de) : post.title;
     const excerpt = typeof post.excerpt === "object" ? (post.excerpt[lang] || post.excerpt.de) : desc;
+    const catText = typeof post.category === "object" ? (post.category[lang] || post.category.de) : (isEn ? "Architecture Journal" : "Architektur-Magazin");
+    const dateText = typeof post.date === "object" ? (post.date[lang] || post.date.de) : (post.date || "");
+    const quickAnswerText = post.quickAnswer ? (post.quickAnswer[lang] || post.quickAnswer.de) : "";
+    const faqsHtml = (post.faqs || [])
+      .map((faq) => {
+        const q = faq.question?.[lang] ?? faq.question?.de ?? "";
+        const a = faq.answer?.[lang] ?? faq.answer?.de ?? "";
+        return `
+          <div class="rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 sm:p-5">
+            <h3 class="text-sm sm:text-base font-bold text-zinc-950 mb-2">${escapeHtml(q)}</h3>
+            <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed">${escapeHtml(a)}</p>
+          </div>
+        `;
+      })
+      .join("");
 
     mainContent = `
-      <article class="max-w-3xl mx-auto py-8">
-        <span class="text-xs font-bold tracking-wider uppercase text-red-600 mb-2 inline-block">${isEn ? "Architecture Journal" : "Architektur-Magazin"} · ${post.date || ""}</span>
-        <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-4">
-          ${escapeHtml(title)}
-        </h1>
-        <p class="text-lg text-gray-700 leading-relaxed mb-8">
-          ${escapeHtml(excerpt)}
-        </p>
+      <article class="max-w-3xl mx-auto py-8 space-y-6 text-left">
+        <div>
+          <span class="text-xs font-bold tracking-wider uppercase text-red-600 mb-2 inline-block">${escapeHtml(catText)} · ${escapeHtml(dateText)}</span>
+          <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-4">
+            ${escapeHtml(title)}
+          </h1>
+          <p class="text-lg text-gray-700 leading-relaxed">
+            ${escapeHtml(excerpt)}
+          </p>
+        </div>
+        ${quickAnswerText ? `
+          <aside aria-label="${isEn ? "Quick Answer" : "Kurzantwort"}" class="p-5 sm:p-6 rounded-2xl bg-zinc-50 border border-zinc-200 border-l-4 border-l-[#DC2626] space-y-1.5">
+            <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-[#DC2626] block">
+              ${isEn ? "Quick Answer & Direct Definition" : "Kurzantwort & Definition"}
+            </span>
+            <p class="text-sm sm:text-base text-zinc-900 font-normal leading-relaxed">${escapeHtml(quickAnswerText)}</p>
+          </aside>
+        ` : ""}
+        ${faqsHtml ? `
+          <section aria-label="FAQ" class="pt-6 border-t border-zinc-200 space-y-4">
+            <div>
+              <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-[#DC2626] block">
+                ${isEn ? "Frequently Asked Questions" : "Häufige Fragen zum Thema"}
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-1">
+                ${isEn ? "Direct Answers at a Glance" : "Direkte Antworten im Überblick"}
+              </h2>
+            </div>
+            <div class="space-y-3">${faqsHtml}</div>
+          </section>
+        ` : ""}
         <div class="mt-8">
           <a href="${isEn ? '/en/blog' : '/blog'}" class="text-sm font-semibold text-gray-900 hover:underline">← ${isEn ? "Back to Journal" : "Zurück zum Magazin"}</a>
         </div>
@@ -337,7 +599,7 @@ function renderHtmlWithMeta(baseHtml, meta) {
   let html = baseHtml;
 
   // 0. Update <html lang="...">
-  const lang = meta.lang || (meta.canonicalUrl.includes("/en") ? "en" : "de");
+  const lang = isEnglishMeta(meta) ? "en" : "de";
   html = html.replace(/<html\s+lang=["'][^"']*["']/i, `<html lang="${lang}"`);
 
   // 1. Replace Title
@@ -431,6 +693,10 @@ function renderHtmlWithMeta(baseHtml, meta) {
   );
 
   // 7. Inject Route Breadcrumb Schema & Structured Data into <head>
+  html = html.replace(/<!--\s*FAQPage Schema\.org JSON-LD\s*-->\s*/gi, "");
+  html = html.replace(/<script\b(?![^>]*\bid=)[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?"FAQPage"[\s\S]*?<\/script>\s*/gi, "");
+  html = html.replace(/<script\b[^>]*\bid=["']route-(?:breadcrumb|detail)-schema["'][^>]*>[\s\S]*?<\/script>\s*/gi, "");
+
   let extraHead = "";
   if (meta.breadcrumbs && meta.breadcrumbs.length > 0) {
     const breadcrumbData = {
@@ -443,11 +709,11 @@ function renderHtmlWithMeta(baseHtml, meta) {
         item: b.item.startsWith("http") ? b.item : `${SITE_URL}${b.item.startsWith("/") ? "" : "/"}${b.item}`,
       })),
     };
-    extraHead += `\n    <script id="route-breadcrumb-schema" type="application/ld+json">${JSON.stringify(breadcrumbData)}</script>`;
+    extraHead += `\n    <script id="route-breadcrumb-schema" type="application/ld+json">${safeJsonLdStringify(breadcrumbData)}</script>`;
   }
 
   if (meta.customJsonLd) {
-    extraHead += `\n    <script id="route-detail-schema" type="application/ld+json">${JSON.stringify(meta.customJsonLd)}</script>`;
+    extraHead += `\n    <script id="route-detail-schema" type="application/ld+json">${safeJsonLdStringify(meta.customJsonLd)}</script>`;
   }
 
   if (extraHead) {
@@ -478,6 +744,8 @@ async function generateStaticRoutes() {
   const { caseStudies } = await import(pathToFileURL(path.join(rootDir, "src", "data", "caseStudies.ts")).href);
   const { regionalLandingPages } = await import(pathToFileURL(path.join(rootDir, "src", "data", "regionalLandingPages.ts")).href);
   const { comparisonTopics } = await import(pathToFileURL(path.join(rootDir, "src", "data", "comparisons.ts")).href);
+  const { content } = await import(pathToFileURL(path.join(rootDir, "src", "lib", "i18n.ts")).href);
+  const { openThesesData } = await import(pathToFileURL(path.join(rootDir, "src", "lib", "openTheses.ts")).href);
 
   // Route definition map
   const routeConfigs = new Map();
@@ -485,6 +753,9 @@ async function generateStaticRoutes() {
   // 0. Home Routes (DE + EN)
   const homeHreflangs = getHreflangs("/", "/en");
   routeConfigs.set("/", {
+    pageType: "home",
+    heroData: content.de.hero,
+    faqData: content.de.faqSection,
     title: "Shams Consult — Architekturbüro für Architektur, Stadtplanung & Projektentwicklung | Frankfurt & Rödermark",
     description: "Shams Consult — Architekturbüro für Architektur, Stadtplanung und Projektentwicklung in Frankfurt am Main & Rödermark (Rhein-Main). AKH Hessen Mitglied (Nr. 21886). 15+ Jahre Erfahrung. Jetzt Erstgespräch vereinbaren.",
     canonicalUrl: `${SITE_URL}/`,
@@ -493,9 +764,24 @@ async function generateStaticRoutes() {
     changefreq: "weekly",
     lang: "de",
     alternateLanguages: homeHreflangs,
+    customJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: content.de.faqSection.items.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
   });
 
   routeConfigs.set("/en", {
+    pageType: "home",
+    heroData: content.en.hero,
+    faqData: content.en.faqSection,
     title: "Shams Consult — Architecture, Urban Planning & Project Development | Frankfurt & Rödermark",
     description: "Shams Consult — Architectural practice for architecture, urban planning & project development in Frankfurt & Rödermark (Rhine-Main). AKH Hessen Member (No. 21886). 15+ years experience. Schedule your consultation today.",
     canonicalUrl: `${SITE_URL}/en`,
@@ -504,6 +790,18 @@ async function generateStaticRoutes() {
     changefreq: "weekly",
     lang: "en",
     alternateLanguages: homeHreflangs,
+    customJsonLd: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: content.en.faqSection.items.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
   });
 
   // 1. Primary Top-Level Routes (German + English)
@@ -607,42 +905,6 @@ async function generateStaticRoutes() {
       changefreq: "monthly",
     },
     {
-      deRoute: "/forschung/schwammstadt",
-      enRoute: "/en/research/schwammstadt",
-      deTitle: "Schwammstadt ohne Kunststoff | Abschlussarbeit & Forschung | Shams Consult",
-      deDesc: "Abschlussarbeit Thema 01: Mineralische Rigolen als Baustein der Regenwasserbewirtschaftung – vom Einzelprojekt zum städtebaulichen Quartierskonzept.",
-      enTitle: "Plastic-Free Sponge City | Thesis Research Topic | Shams Consult",
-      enDesc: "Thesis Topic 01: Mineral rainwater infiltration systems – from single pilot projects to urban district frameworks.",
-      deName: "Schwammstadt",
-      enName: "Sponge City",
-      priority: "0.8",
-      changefreq: "monthly",
-    },
-    {
-      deRoute: "/forschung/cradle-to-cradle",
-      enRoute: "/en/research/cradle-to-cradle",
-      deTitle: "Cradle to Cradle: Bauteile im Kreislauf | Abschlussarbeit | Shams Consult",
-      deDesc: "Abschlussarbeit Thema 02: Werkzeuge für nachhaltige Mehrfamilienhäuser nach dem Qualitätssiegel Nachhaltiges Gebäude (QNG) – vom Rückbau bis zur Wiederverwendung.",
-      enTitle: "Cradle to Cradle: Circular Components | Thesis Research Topic | Shams Consult",
-      enDesc: "Thesis Topic 02: Tools for sustainable multi-family housing under the QNG sustainability seal – from gentle deconstruction to reuse.",
-      deName: "Cradle to Cradle",
-      enName: "Cradle to Cradle",
-      priority: "0.8",
-      changefreq: "monthly",
-    },
-    {
-      deRoute: "/forschung/gebaeudetyp-e",
-      enRoute: "/en/research/gebaeudetyp-e",
-      deTitle: "Gebäudetyp E: einfach, aber gut | Abschlussarbeit | Shams Consult",
-      deDesc: "Abschlussarbeit Thema 03: Mehr Wohnraum im Bestand ohne Qualitätsverlust – ein Best-Practice-Modell für Umbau und Nutzungsänderung.",
-      enTitle: "Building Type E: Simple, Affordable Quality | Thesis Topic | Shams Consult",
-      enDesc: "Thesis Topic 03: More housing in existing fabric without quality loss – a best-practice model for conversions and adaptive reuse.",
-      deName: "Gebäudetyp E",
-      enName: "Building Type E",
-      priority: "0.8",
-      changefreq: "monthly",
-    },
-    {
       deRoute: "/blog",
       enRoute: "/en/blog",
       deTitle: "Fachmagazin für Architektur & Baurecht | Shams Consult",
@@ -723,9 +985,124 @@ async function generateStaticRoutes() {
     });
   }
 
+  // 1.02 Research Topic Routes (DE + EN) with ResearchProject + FAQPage @graph
+  for (const deTopic of openThesesData.de) {
+    const enTopic = openThesesData.en.find((t) => t.id === deTopic.id) || deTopic;
+    const deRoute = `/forschung/${deTopic.slug}`;
+    const enRoute = `/en/research/${enTopic.slug}`;
+    const hreflangs = getHreflangs(deRoute, enRoute);
+
+    const buildResearchGraph = (topic, researchT, currentPath) => ({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ResearchProject",
+          name: topic.title,
+          headline: topic.subtitle,
+          description: topic.teaser,
+          url: `${SITE_URL}${currentPath}`,
+          funder: {
+            "@type": "EducationalOrganization",
+            name: "Frankfurt University of Applied Sciences",
+            alternateName: "Frankfurt UAS",
+            department: "Fachbereich 1: Architektur, Bauingenieurwesen, Geomatik",
+          },
+          provider: {
+            "@type": "ProfessionalService",
+            name: "Shams Consult — Architektur & Stadtplanung",
+            url: SITE_URL,
+            founder: {
+              "@type": "Person",
+              name: "Dipl.-Ing. (FH) Majeed Shams M.Eng.",
+              jobTitle: "Architekt, Stadtplaner & Dozent",
+            },
+          },
+          educationalCredentialAwarded: topic.degrees,
+          about: topic.disciplines.map((d) => ({
+            "@type": "Thing",
+            name: d,
+          })),
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: researchT.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        },
+      ],
+    });
+
+    routeConfigs.set(deRoute, {
+      pageType: "research-topic",
+      topicData: deTopic,
+      researchTopicT: content.de.researchTopicPage,
+      h1: deTopic.title,
+      title: `${deTopic.title} | Abschlussarbeit & Forschung | Shams Consult`,
+      description: deTopic.teaser,
+      canonicalUrl: `${SITE_URL}${deRoute}`,
+      breadcrumbs: [
+        { name: "Start", item: "/" },
+        { name: "Forschung", item: "/research" },
+        { name: deTopic.title, item: deRoute },
+      ],
+      priority: "0.8",
+      changefreq: "monthly",
+      lastmod: "2026-10-15",
+      lang: "de",
+      alternateLanguages: hreflangs,
+      customJsonLd: buildResearchGraph(deTopic, content.de.researchTopicPage, deRoute),
+    });
+
+    routeConfigs.set(enRoute, {
+      pageType: "research-topic",
+      topicData: enTopic,
+      researchTopicT: content.en.researchTopicPage,
+      h1: enTopic.title,
+      title: `${enTopic.title} | Thesis Research Topic | Shams Consult`,
+      description: enTopic.teaser,
+      canonicalUrl: `${SITE_URL}${enRoute}`,
+      breadcrumbs: [
+        { name: "Home", item: "/en" },
+        { name: "Research", item: "/en/research" },
+        { name: enTopic.title, item: enRoute },
+      ],
+      priority: "0.8",
+      changefreq: "monthly",
+      lastmod: "2026-10-15",
+      lang: "en",
+      alternateLanguages: hreflangs,
+      customJsonLd: buildResearchGraph(enTopic, content.en.researchTopicPage, enRoute),
+    });
+  }
+
   // 1.05 Comparison & Decision Guide Routes (DE + EN)
+  const buildComparisonFaqJsonLd = (comp, lang) =>
+    comp.faqs && comp.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: comp.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question[lang] ?? faq.question.de,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer[lang] ?? faq.answer.de,
+            },
+          })),
+        }
+      : undefined;
+
   const compHreflangs = getHreflangs("/vergleich", "/en/vergleich");
+  const hubTopic = comparisonTopics[0];
   routeConfigs.set("/vergleich", {
+    pageType: "comparison",
+    comparisonData: hubTopic,
+    h1: hubTopic.title.de,
     title: "Architektur-Vergleich & Entscheidungshilfe für Bauherren | Shams Consult",
     description: "Boutique-Architekturbüro vs. Großbüro, Freier Architekt vs. Bauträger, Vollarchitektur vs. reiner Entwurf: Objektiver Leitfaden für Bauherren in Hessen.",
     canonicalUrl: `${SITE_URL}/vergleich`,
@@ -735,8 +1112,12 @@ async function generateStaticRoutes() {
     lastmod: "2026-09-23",
     lang: "de",
     alternateLanguages: compHreflangs,
+    customJsonLd: buildComparisonFaqJsonLd(hubTopic, "de"),
   });
   routeConfigs.set("/en/vergleich", {
+    pageType: "comparison",
+    comparisonData: hubTopic,
+    h1: hubTopic.title.en || hubTopic.title.de,
     title: "Architecture Comparisons & Decision Guide for Clients | Shams Consult",
     description: "Boutique architecture firm vs. large corporate firm, licensed architect vs. general contractor: Objective decision guide for builders in Germany.",
     canonicalUrl: `${SITE_URL}/en/vergleich`,
@@ -746,11 +1127,15 @@ async function generateStaticRoutes() {
     lastmod: "2026-09-23",
     lang: "en",
     alternateLanguages: compHreflangs,
+    customJsonLd: buildComparisonFaqJsonLd(hubTopic, "en"),
   });
 
   for (const comp of comparisonTopics) {
     const hreflangs = getHreflangs(`/vergleich/${comp.slug}`, `/en/vergleich/${comp.slug}`);
     const metaDe = {
+      pageType: "comparison",
+      comparisonData: comp,
+      h1: comp.title.de,
       title: comp.metaTitle.de,
       description: comp.metaDescription.de,
       canonicalUrl: `${SITE_URL}/vergleich/${comp.slug}`,
@@ -764,8 +1149,12 @@ async function generateStaticRoutes() {
       changefreq: "monthly",
       lang: "de",
       alternateLanguages: hreflangs,
+      customJsonLd: buildComparisonFaqJsonLd(comp, "de"),
     };
     const metaEn = {
+      pageType: "comparison",
+      comparisonData: comp,
+      h1: comp.title.en || comp.title.de,
       title: comp.metaTitle.en || comp.metaTitle.de,
       description: comp.metaDescription.en || comp.metaDescription.de,
       canonicalUrl: `${SITE_URL}/en/vergleich/${comp.slug}`,
@@ -779,6 +1168,7 @@ async function generateStaticRoutes() {
       changefreq: "monthly",
       lang: "en",
       alternateLanguages: hreflangs,
+      customJsonLd: buildComparisonFaqJsonLd(comp, "en"),
     };
     routeConfigs.set(`/vergleich/${comp.slug}`, metaDe);
     routeConfigs.set(`/${comp.slug}`, { ...metaDe, isAlias: true });
@@ -1085,6 +1475,61 @@ async function generateStaticRoutes() {
     const hreflangs = getHreflangs(`/blog/${post.slug}`, `/en/blog/${post.slug}`);
     const blogLastmod = post.isoDate || "2026-09-16";
 
+    const buildBlogJsonLd = (langKey, canonicalUrl, jobTitle, founderUrl) => {
+      const blogPostingSchema = {
+        "@type": "BlogPosting",
+        headline: post.title[langKey],
+        description: post.quickAnswer ? post.quickAnswer[langKey] : post.excerpt[langKey],
+        inLanguage: langKey,
+        image: postImg,
+        datePublished: post.isoDate,
+        dateModified: post.isoDate,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": canonicalUrl,
+        },
+        author: {
+          "@type": "Person",
+          name: "Dipl.-Ing. Majeed Shams",
+          jobTitle,
+          url: founderUrl,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "Shams Consult",
+          logo: {
+            "@type": "ImageObject",
+            url: `${SITE_URL}/logo.png`,
+          },
+        },
+      };
+
+      if (post.faqs && post.faqs.length > 0) {
+        return {
+          "@context": "https://schema.org",
+          "@graph": [
+            blogPostingSchema,
+            {
+              "@type": "FAQPage",
+              mainEntity: post.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question[langKey],
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer[langKey],
+                },
+              })),
+            },
+          ],
+        };
+      }
+
+      return {
+        "@context": "https://schema.org",
+        ...blogPostingSchema,
+      };
+    };
+
     const metaDe = {
       pageType: "blog",
       blogData: post,
@@ -1102,33 +1547,7 @@ async function generateStaticRoutes() {
       ],
       lang: "de",
       alternateLanguages: hreflangs,
-      customJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline: post.title.de,
-        description: post.excerpt.de,
-        image: postImg,
-        datePublished: post.isoDate,
-        dateModified: post.isoDate,
-        mainEntityOfPage: {
-          "@type": "WebPage",
-          "@id": `${SITE_URL}/blog/${post.slug}`,
-        },
-        author: {
-          "@type": "Person",
-          name: "Dipl.-Ing. Majeed Shams",
-          jobTitle: "Freier Architekt & Stadtplaner",
-          url: `${SITE_URL}/founder`,
-        },
-        publisher: {
-          "@type": "Organization",
-          name: "Shams Consult",
-          logo: {
-            "@type": "ImageObject",
-            url: `${SITE_URL}/logo.png`,
-          },
-        },
-      },
+      customJsonLd: buildBlogJsonLd("de", `${SITE_URL}/blog/${post.slug}`, "Freier Architekt & Stadtplaner", `${SITE_URL}/founder`),
       priority: "0.8",
       changefreq: "monthly",
     };
@@ -1150,33 +1569,7 @@ async function generateStaticRoutes() {
       ],
       lang: "en",
       alternateLanguages: hreflangs,
-      customJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline: post.title.en,
-        description: post.excerpt.en,
-        image: postImg,
-        datePublished: post.isoDate,
-        dateModified: post.isoDate,
-        mainEntityOfPage: {
-          "@type": "WebPage",
-          "@id": `${SITE_URL}/en/blog/${post.slug}`,
-        },
-        author: {
-          "@type": "Person",
-          name: "Dipl.-Ing. Majeed Shams",
-          jobTitle: "Licensed Architect & Urban Planner",
-          url: `${SITE_URL}/en/founder`,
-        },
-        publisher: {
-          "@type": "Organization",
-          name: "Shams Consult",
-          logo: {
-            "@type": "ImageObject",
-            url: `${SITE_URL}/logo.png`,
-          },
-        },
-      },
+      customJsonLd: buildBlogJsonLd("en", `${SITE_URL}/en/blog/${post.slug}`, "Licensed Architect & Urban Planner", `${SITE_URL}/en/founder`),
       priority: "0.8",
       changefreq: "monthly",
     };

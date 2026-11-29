@@ -1,4 +1,4 @@
-import { Language, Translations } from "../lib/i18n";
+import { content, Language, Translations } from "../lib/i18n";
 import { Icon } from "./icon";
 
 interface SiteVisitsMovingSectionProps {
@@ -14,7 +14,7 @@ export function SiteVisitsMovingSection({
   onNavigateSiteVisits,
   onNavigate,
 }: SiteVisitsMovingSectionProps) {
-  const isDe = language === "de";
+  const cards = content[language].siteVisitsMoving.cards;
   const handleAlbumClick = (e: React.MouseEvent) => {
     e.preventDefault();
     if (onNavigateSiteVisits) {
@@ -112,20 +112,18 @@ export function SiteVisitsMovingSection({
                   <Icon name="house" />
                 </div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 group-hover:text-[#DC2626] transition-colors">
-                  {isDe ? "Bauherren" : "Homeowners"}
+                  {cards[0].tag}
                 </span>
               </div>
               <h3 className="text-sm sm:text-base font-extrabold text-zinc-950 group-hover:text-[#DC2626] transition-colors">
-                {isDe ? "Privatbau & Sanierung" : "Private Residential"}
+                {cards[0].title}
               </h3>
               <p className="text-xs text-zinc-600 font-light leading-relaxed">
-                {isDe
-                  ? "Stadtvillen, Wohnhäuser, Aufstockung, Sanierung & anspruchsvolle Innenarchitektur."
-                  : "Villas, modern family homes, extensions, and high-end residential interiors."}
+                {cards[0].desc}
               </p>
             </div>
             <div className="pt-3 mt-3 border-t border-zinc-100 flex items-center justify-between text-xs font-bold text-zinc-900 group-hover:text-[#DC2626]">
-              <span>{isDe ? "Wohnprojekte ansehen" : "Explore Residential"}</span>
+              <span>{cards[0].cta}</span>
               <span className="group-hover:translate-x-1 transition-transform">→</span>
             </div>
           </div>
@@ -141,20 +139,18 @@ export function SiteVisitsMovingSection({
                   <Icon name="building" />
                 </div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 group-hover:text-[#DC2626] transition-colors">
-                  {isDe ? "Gewerbebau" : "Commercial"}
+                  {cards[1].tag}
                 </span>
               </div>
               <h3 className="text-sm sm:text-base font-extrabold text-zinc-950 group-hover:text-[#DC2626] transition-colors">
-                {isDe ? "Gewerbe & Sonderbauten" : "Business & Commercial"}
+                {cards[1].title}
               </h3>
               <p className="text-xs text-zinc-600 font-light leading-relaxed">
-                {isDe
-                  ? "Bürogebäude, Gewerbehallen, Baurecht (§ 34 BauGB), Nutzungsänderungen & B-Pläne."
-                  : "Office spaces, commercial facilities, building law & master zoning plans (§ 34 BauGB)."}
+                {cards[1].desc}
               </p>
             </div>
             <div className="pt-3 mt-3 border-t border-zinc-100 flex items-center justify-between text-xs font-bold text-zinc-900 group-hover:text-[#DC2626]">
-              <span>{isDe ? "Gewerbeprojekte ansehen" : "Explore Commercial"}</span>
+              <span>{cards[1].cta}</span>
               <span className="group-hover:translate-x-1 transition-transform">→</span>
             </div>
           </div>
@@ -170,20 +166,18 @@ export function SiteVisitsMovingSection({
                   <Icon name="handshake" />
                 </div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 group-hover:text-[#DC2626] transition-colors">
-                  {isDe ? "B2B-Partner" : "Partners & B2B"}
+                  {cards[2].tag}
                 </span>
               </div>
               <h3 className="text-sm sm:text-base font-extrabold text-zinc-950 group-hover:text-[#DC2626] transition-colors">
-                {isDe ? "Bauträger & Fachplaner" : "Developers & Partners"}
+                {cards[2].title}
               </h3>
               <p className="text-xs text-zinc-600 font-light leading-relaxed">
-                {isDe
-                  ? "HOAI LP 1–9, Ausführungs- & Detailplanung (LP 5), Ausschreibung & Bauüberwachung."
-                  : "HOAI LP 1–9 execution planning, site supervision, tendering & legal certainty."}
+                {cards[2].desc}
               </p>
             </div>
             <div className="pt-3 mt-3 border-t border-zinc-100 flex items-center justify-between text-xs font-bold text-zinc-900 group-hover:text-[#DC2626]">
-              <span>{isDe ? "B2B-Partner Portal" : "B2B Partner Portal"}</span>
+              <span>{cards[2].cta}</span>
               <span className="group-hover:translate-x-1 transition-transform">→</span>
             </div>
           </div>

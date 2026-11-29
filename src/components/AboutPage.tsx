@@ -1,4 +1,5 @@
-import { Language, Translations } from "../lib/i18n";
+import { content, Language, Translations } from "../lib/i18n";
+import { getLocalizedPath } from "../lib/i18nRouting";
 
 interface AboutPageProps {
   t: Translations["about"];
@@ -21,48 +22,38 @@ export function AboutPage({
   onNavigateResearch,
   onBookConsultation,
 }: AboutPageProps) {
-  const isDe = language === "de";
+  const extra = content[language].aboutPageExtra;
 
   const teamMembers = [
     {
       name: "Dipl.-Ing. (FH) Majeed Shams M.Eng.",
-      role: isDe ? "Büroinhaber · Architekt & Stadtplaner" : "Managing Principal · Architect & Urban Planner",
+      role: extra.teamRoles.principal,
       image: "/images/team/Majeed-Shams.jpg",
-      credentials: isDe
-        ? "Mitglied AKH Nr. 21886 · HsKA Diplom m. Auszeichnung 2008 · HfT Stuttgart M.Eng. 2011 · Dozent Frankfurt UAS"
-        : "Chamber Member AKH #21886 · HsKA with Honors 2008 · HfT Stuttgart M.Eng. 2011 · Lecturer Frankfurt UAS",
+      credentials: extra.teamCredentials.majeed,
     },
     {
       name: "Hatice Erol Yeniyapan (Dipl.-Ing. FH, M.A.)",
-      role: isDe ? "Architektin" : "Architect",
+      role: extra.teamRoles.architect,
       image: "/images/team/Hatice-Erol-Yeniyapan.jpg",
-      credentials: isDe
-        ? "Hochschule Karlsruhe (HsKA) Diplom mit Auszeichnung 2009/10 · Master of Arts (M.A.)"
-        : "Karlsruhe University of Applied Sciences (HsKA) with Honors 2009/10 · Master of Arts (M.A.)",
+      credentials: extra.teamCredentials.hatice,
     },
     {
       name: "Samuel Allaw (B.Eng.)",
-      role: isDe ? "Bauleitung & Projektsteuerung" : "Site Supervision & Project Management",
+      role: extra.teamRoles.siteSupervision,
       image: "/images/team/Samuel-Allaw.png",
-      credentials: isDe
-        ? "Bachelor of Engineering · Bauingenieurwesen Hochschule Darmstadt"
-        : "Bachelor of Engineering · Civil Engineering Darmstadt University of Applied Sciences",
+      credentials: extra.teamCredentials.samuel,
     },
     {
       name: "Ronak Namdari (M.A.)",
-      role: isDe ? "Architektur & Konzeptentwurf" : "Architecture & Conceptual Design",
+      role: extra.teamRoles.conceptualDesign,
       image: "/images/team/Ronak-Namdari.png",
-      credentials: isDe
-        ? "Master of Arts in Architecture · Staatliche Hochschule für Bildende Künste (Städelschule) Frankfurt am Main"
-        : "Master of Arts in Architecture · Staedelschule Frankfurt am Main",
+      credentials: extra.teamCredentials.ronak,
     },
     {
       name: "Farhad Minaei (B.Arch.)",
-      role: isDe ? "3D-Visualisierung & Modellierung" : "3D Visualization & Computational Modeling",
+      role: extra.teamRoles.visualization,
       image: "/images/team/Farhad-Minaei.png",
-      credentials: isDe
-        ? "Bachelor of Architecture · Spezialist für digitale Gebäudemodelle, Renderings & BIM"
-        : "Bachelor of Architecture · Specialist for Digital Building Models, Renderings & BIM",
+      credentials: extra.teamCredentials.farhad,
     },
   ];
 
@@ -125,7 +116,7 @@ export function AboutPage({
                 17+
               </span>
               <span className="text-[11px] text-zinc-500 font-medium">
-                {isDe ? "Jahre Büroerfahrung" : "Years Experience"}
+                {extra.statYearsExperience}
               </span>
             </div>
 
@@ -134,7 +125,7 @@ export function AboutPage({
                 100+
               </span>
               <span className="text-[11px] text-zinc-500 font-medium">
-                {isDe ? "Realisierte Projekte" : "Built Projects"}
+                {extra.statBuiltProjects}
               </span>
             </div>
 
@@ -143,7 +134,7 @@ export function AboutPage({
                 13,5 M€
               </span>
               <span className="text-[11px] text-zinc-500 font-medium">
-                {isDe ? "Größtes Einzelprojekt" : "Largest Project"}
+                {extra.statLargestProject}
               </span>
             </div>
 
@@ -152,7 +143,7 @@ export function AboutPage({
                 AKH
               </span>
               <span className="text-[11px] text-zinc-500 font-medium">
-                {isDe ? "Mitglied Nr. 21886" : "Member #21886"}
+                {extra.statMemberNumber}
               </span>
             </div>
           </div>
@@ -230,11 +221,11 @@ export function AboutPage({
 
               <div className="pt-2 border-t border-zinc-100">
                 <a
-                  href={language === "en" ? "/en/research" : "/research"}
+                  href={getLocalizedPath("/research", language)}
                   onClick={(e) => {
                     e.preventDefault();
                     if (onNavigateResearch) onNavigateResearch();
-                    else window.location.href = language === "en" ? "/en/research" : "/research";
+                    else window.location.href = getLocalizedPath("/research", language);
                   }}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#DC2626] hover:text-[#B91C1C] transition-colors group cursor-pointer"
                 >
@@ -368,14 +359,10 @@ export function AboutPage({
         <section className="p-8 sm:p-10 rounded-2xl bg-zinc-950 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl border border-white/10">
           <div className="space-y-2 text-left">
             <h3 className="font-sans text-xl sm:text-2xl font-bold text-white">
-              {isDe
-                ? "Möchten Sie ein konkretes Bauvorhaben besprechen?"
-                : "Would you like to discuss your building project?"}
+              {extra.ctaHeading}
             </h3>
             <p className="text-xs sm:text-sm text-zinc-400 font-light max-w-xl">
-              {isDe
-                ? "Vereinbaren Sie eine verbindliche Fachberatung mit unserem Büroinhaber für fundierte Planungssicherheit."
-                : "Book a consultation with our principal for clear statutory direction and planning safety."}
+              {extra.ctaDesc}
             </p>
           </div>
 
@@ -384,7 +371,7 @@ export function AboutPage({
             onClick={onBookConsultation}
             className="bg-[#DC2626] hover:bg-[#B91C1C] text-white px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all transform hover:-translate-y-0.5 shadow-lg cursor-pointer shrink-0"
           >
-            {isDe ? "Erstgespräch anfragen →" : "Book Consultation →"}
+            {extra.ctaButton}
           </button>
         </section>
       </div>

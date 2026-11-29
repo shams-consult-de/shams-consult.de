@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { caseStudies, CaseStudy, googleProfileUrl } from "../data/caseStudies";
-import { Language } from "../lib/i18n";
+import { content, Language } from "../lib/i18n";
+import { getLocalizedPath } from "../lib/i18nRouting";
 import { SectionAnchorLink } from "./SectionAnchorLink";
 
 interface CaseStudiesSectionProps {
@@ -12,7 +13,7 @@ export function CaseStudiesSection({
   language,
   onSelectCaseStudy,
 }: CaseStudiesSectionProps) {
-  const isDe = language === "de";
+  const ct = content[language].caseStudiesSection;
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
@@ -73,7 +74,7 @@ export function CaseStudiesSection({
                   </span>
                   <span className="text-xs text-emerald-400 font-semibold flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                    {isDe ? "100% Verifizierte Kundenbewertungen" : "100% Verified Client Feedback"}
+                    {ct.verifiedBadge}
                   </span>
                 </div>
               </div>
@@ -92,7 +93,7 @@ export function CaseStudiesSection({
                     <span>★</span>
                   </div>
                   <p className="text-xs text-zinc-300 font-medium">
-                    {isDe ? "Makellose 5,0-Sterne-Gesamtbewertung" : "Flawless 5.0-Star Overall Rating"}
+                    {ct.ratingLabel}
                   </p>
                 </div>
               </div>
@@ -101,9 +102,7 @@ export function CaseStudiesSection({
             {/* Right: Narrative & Direct Google Link */}
             <div className="lg:col-span-6 space-y-5 lg:border-l lg:border-white/15 lg:pl-10">
               <p className="font-sans text-base sm:text-lg text-zinc-100 font-light leading-relaxed">
-                {isDe
-                  ? "„Shams Consult steht für absolute Zuverlässigkeit und höchste Durchsetzungsstärke bei Baugenehmigungen, Bebauungsplänen und Legalisierungen in ganz Deutschland.“"
-                  : "“Shams Consult stands for unyielding reliability and proven success in building approvals, master planning, and permit legalizations across Germany.”"}
+                {ct.statement}
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -113,11 +112,11 @@ export function CaseStudiesSection({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 bg-white text-zinc-950 hover:bg-zinc-100 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-all transform hover:-translate-y-0.5 shadow-lg cursor-pointer"
                 >
-                  <span>{isDe ? "Auf Google ansehen & verifizieren" : "Verify on Google"}</span>
+                  <span>{ct.verifyOnGoogle}</span>
                   <span className="text-[#EA4335] font-bold">↗</span>
                 </a>
                 <span className="text-xs text-zinc-400 font-light">
-                  {isDe ? "Direkt im offiziellen Google-Unternehmensprofil" : "Directly on Google Business Profile"}
+                  {ct.gbpSubtext}
                 </span>
               </div>
             </div>
@@ -130,22 +129,18 @@ export function CaseStudiesSection({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-100 pb-6">
           <div className="space-y-2 max-w-2xl">
             <span className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#DC2626] block">
-              {isDe ? "GOOGLE-BEWERTUNGEN IM DETAIL" : "GOOGLE REVIEWS IN DETAIL"}
+              {ct.reviewsEyebrow}
             </span>
 
             <h2 className="font-sans text-2xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight leading-tight flex items-center">
               <span>
-                {isDe
-                  ? "Echte Google-Rezensionen – die Geschichten dahinter"
-                  : "Real Google Reviews – The Stories Behind Them"}
+                {ct.reviewsHeading}
               </span>
               <SectionAnchorLink sectionId="case-studies" language={language} />
             </h2>
 
             <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed">
-              {isDe
-                ? "Die Rezensionen bewegen sich automatisch horizontal. Fahren Sie mit der Maus über eine Karte, um sie anzuhalten, oder nutzen Sie die Steuerung."
-                : "Reviews scroll automatically. Hover over any card to pause, or use the controls below to browse."}
+              {ct.reviewsHint}
             </p>
           </div>
         </div>
@@ -167,7 +162,7 @@ export function CaseStudiesSection({
             }}
           >
             {loopedCaseStudies.map((cs, idx) => {
-              const caseStudyUrl = language === "en" ? `/en/case-study/${cs.id}` : `/case-study/${cs.id}`;
+              const caseStudyUrl = getLocalizedPath(`/case-study/${cs.id}`, language);
               return (
                 <a
                   key={`${cs.id}-${idx}`}
@@ -192,7 +187,7 @@ export function CaseStudiesSection({
                             {cs.reviewerName}
                           </strong>
                           <span className="text-[10px] text-zinc-500 font-mono">
-                            {cs.reviewerBadge || (isDe ? "Verifizierte Google-Bewertung" : "Google Verified Review")}
+                            {cs.reviewerBadge || ct.verifiedReviewFallback}
                           </span>
                         </div>
                       </div>
@@ -229,10 +224,10 @@ export function CaseStudiesSection({
                   {/* Bottom Action Link */}
                   <div className="pt-3 border-t border-zinc-100 flex items-center justify-between">
                     <span className="text-[10px] sm:text-[11px] font-semibold text-zinc-500 line-clamp-1">
-                      {cs.location ? cs.location[language] : (isDe ? "Hessen / Deutschland" : "Hesse / Germany")}
+                      {cs.location ? cs.location[language] : ct.defaultLocation}
                     </span>
                     <span className="text-xs font-bold uppercase tracking-wider text-[#DC2626] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 shrink-0">
-                      <span>{isDe ? "Fallstudie lesen" : "Read Case Study"}</span>
+                      <span>{ct.readCaseStudy}</span>
                       <span>→</span>
                     </span>
                   </div>
@@ -247,7 +242,7 @@ export function CaseStudiesSection({
           <button
             type="button"
             onClick={() => handleManualScroll("left")}
-            title={isDe ? "Nach links bewegen" : "Move left"}
+            title={ct.prevTitle}
             className="h-8 w-8 rounded-full bg-white hover:bg-zinc-100 text-zinc-600 border border-zinc-200 text-xs font-bold transition-all shadow-xs flex items-center justify-center cursor-pointer active:scale-95"
             aria-label="Previous"
           >
@@ -257,7 +252,7 @@ export function CaseStudiesSection({
           <button
             type="button"
             onClick={() => setIsPlaying(!isPlaying)}
-            title={isPlaying ? (isDe ? "Auto-Scroll pausieren" : "Pause scroll") : (isDe ? "Auto-Scroll starten" : "Start scroll")}
+            title={isPlaying ? ct.pauseTitle : ct.playTitle}
             className="h-8 w-8 rounded-full bg-white hover:bg-zinc-100 text-zinc-600 border border-zinc-200 text-xs font-bold transition-all shadow-xs flex items-center justify-center cursor-pointer active:scale-95"
             aria-label={isPlaying ? "Pause" : "Play"}
           >
@@ -267,7 +262,7 @@ export function CaseStudiesSection({
           <button
             type="button"
             onClick={() => handleManualScroll("right")}
-            title={isDe ? "Nach links bewegen" : "Move right"}
+            title={ct.nextTitle}
             className="h-8 w-8 rounded-full bg-white hover:bg-zinc-100 text-zinc-600 border border-zinc-200 text-xs font-bold transition-all shadow-xs flex items-center justify-center cursor-pointer active:scale-95"
             aria-label="Next"
           >

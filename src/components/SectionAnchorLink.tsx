@@ -1,5 +1,7 @@
 import { useState, useCallback } from "react";
 import { Icon } from "./icon";
+import { content } from "../lib/i18n";
+import { getLocalizedPath } from "../lib/i18nRouting";
 
 interface SectionAnchorLinkProps {
   sectionId: string;
@@ -21,7 +23,8 @@ export function SectionAnchorLink({
       e.preventDefault();
       e.stopPropagation();
 
-      const basePath = language === "en" ? "/en" : "";
+      const localizedBase = getLocalizedPath("/", language);
+      const basePath = localizedBase === "/" ? "" : localizedBase;
       const directUrl = `${window.location.origin}${basePath}#${cleanId}`;
 
       // Update browser URL bar so the user immediately sees the direct link
@@ -68,11 +71,9 @@ export function SectionAnchorLink({
     [cleanId, language]
   );
 
-  const label =
-    language === "en"
-      ? "Copy direct link to this section"
-      : "Direktlink zu diesem Abschnitt kopieren";
-  const copiedLabel = language === "en" ? "Link copied!" : "Link kopiert!";
+  const anchorT = content[language].sectionAnchor;
+  const label = anchorT.copyLabel;
+  const copiedLabel = anchorT.copiedLabel;
 
   return (
     <span className={`relative inline-flex items-center align-middle ml-2 group/anchor ${className}`}>

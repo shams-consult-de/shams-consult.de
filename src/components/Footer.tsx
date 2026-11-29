@@ -1,7 +1,7 @@
 import { MouseEvent } from "react";
 import { Icon } from "./icon";
 import { CONTACT } from "../lib/contact";
-import { Language, Translations } from "../lib/i18n";
+import { content, Language, Translations } from "../lib/i18n";
 import { openCookieSettings } from "../lib/analytics";
 import { getLocalizedPath } from "../lib/i18nRouting";
 
@@ -28,7 +28,7 @@ export function Footer({ t, navT, servicesT, language = "de", onNavigate }: Foot
           window.history.pushState(null, "", hash);
         }
       } else {
-        const targetHome = language === "en" ? `/en${hash}` : `/${hash}`;
+        const targetHome = getLocalizedPath(`/${hash}`, language);
         if (onNavigate) {
           onNavigate(targetHome);
         } else {
@@ -57,15 +57,15 @@ export function Footer({ t, navT, servicesT, language = "de", onNavigate }: Foot
             </h4>
             <ul className="space-y-2 text-xs text-zinc-400">
               <li><a href={getLocalizedPath("/about", language)} onClick={(e) => handleNav(e, "/about")} className="hover:text-white transition-colors">{navT.about}</a></li>
-              <li><a href={language === "en" ? "/en#services" : "/#services"} onClick={(e) => handleNav(e, "/services", "services")} className="hover:text-white transition-colors">{navT.services}</a></li>
+              <li><a href={getLocalizedPath("/#services", language)} onClick={(e) => handleNav(e, "/services", "services")} className="hover:text-white transition-colors">{navT.services}</a></li>
               <li><a href={getLocalizedPath("/projects", language)} onClick={(e) => handleNav(e, "/projects")} className="hover:text-white transition-colors">{navT.projects}</a></li>
-              <li><a href={getLocalizedPath("/bautraeger-investoren", language)} onClick={(e) => handleNav(e, "/bautraeger-investoren")} className="hover:text-white text-[#DC2626] font-semibold transition-colors">{language === "en" ? "B2B Developers & Investors" : "B2B Bauträger & Investoren"}</a></li>
-              <li><a href={getLocalizedPath("/vergleich", language)} onClick={(e) => handleNav(e, "/vergleich")} className="hover:text-white text-[#DC2626] font-semibold transition-colors">Entscheidungshilfe & Vergleiche</a></li>
-              <li><a href={getLocalizedPath("/research", language)} onClick={(e) => handleNav(e, "/research")} className="hover:text-white transition-colors">Frankfurt UAS · Forschung & Thesen</a></li>
+              <li><a href={getLocalizedPath("/bautraeger-investoren", language)} onClick={(e) => handleNav(e, "/bautraeger-investoren")} className="hover:text-white text-[#DC2626] font-semibold transition-colors">{content[language].footerExtra.b2bLink}</a></li>
+              <li><a href={getLocalizedPath("/vergleich", language)} onClick={(e) => handleNav(e, "/vergleich")} className="hover:text-white text-[#DC2626] font-semibold transition-colors">{content[language].footerExtra.comparisonsLink}</a></li>
+              <li><a href={getLocalizedPath("/research", language)} onClick={(e) => handleNav(e, "/research")} className="hover:text-white transition-colors">{content[language].footerExtra.researchLink}</a></li>
               <li><a href={getLocalizedPath("/blog", language)} onClick={(e) => handleNav(e, "/blog")} className="hover:text-white transition-colors">{navT.blog}</a></li>
-              <li><a href={language === "en" ? "/en#contact" : "/#contact"} onClick={(e) => handleNav(e, "/contact", "contact")} className="hover:text-white transition-colors">{navT.contact}</a></li>
+              <li><a href={getLocalizedPath("/#contact", language)} onClick={(e) => handleNav(e, "/contact", "contact")} className="hover:text-white transition-colors">{navT.contact}</a></li>
               <li><a href={getLocalizedPath("/card", language)} onClick={(e) => handleNav(e, "/card")} className="hover:text-white transition-colors">{t.vCardLink}</a></li>
-              <li><a href={getLocalizedPath("/founder-portal", language)} rel="nofollow" onClick={(e) => handleNav(e, "/founder-portal")} className="hover:text-white text-zinc-500 font-mono text-[11px] transition-colors">🔒 {language === "en" ? "Founder Portal (Internal)" : "Gründer-Portal (Intern)"}</a></li>
+              <li><a href={getLocalizedPath("/founder-portal", language)} rel="nofollow" onClick={(e) => handleNav(e, "/founder-portal")} className="hover:text-white text-zinc-500 font-mono text-[11px] transition-colors">🔒 {content[language].footerExtra.founderPortalLink}</a></li>
             </ul>
           </div>
 
@@ -138,7 +138,7 @@ export function Footer({ t, navT, servicesT, language = "de", onNavigate }: Foot
                 >
                   <Icon name="file-text" className="text-[#DC2626] group-hover:scale-110 transition-transform" />
                   <span className="font-medium">
-                    {language === "en" ? "Portfolio Brochure (PDF)" : "Portfolio-Broschüre (PDF)"}
+                    {content[language].footerExtra.brochurePdf}
                   </span>
                   <span className="text-[10px] text-zinc-500 group-hover:text-zinc-300">↓</span>
                 </button>
@@ -254,7 +254,7 @@ export function Footer({ t, navT, servicesT, language = "de", onNavigate }: Foot
       <div className="w-full pt-12 sm:pt-16 pb-6 overflow-hidden select-none border-t border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-center">
           <a
-            href={language === "en" ? "/en" : "/"}
+            href={getLocalizedPath("/", language)}
             onClick={(e) => handleNav(e, "/")}
             className="group block transition-all duration-300 hover:scale-[1.015] focus:outline-none"
             aria-label="Shams Consult Startseite"

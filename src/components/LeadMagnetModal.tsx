@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Icon } from "./icon";
 import { sendLeadNotification } from "../services/emailService";
-import { Language } from "../lib/i18n";
+import { content, Language } from "../lib/i18n";
 
 interface LeadMagnetModalProps {
   language?: Language;
@@ -138,23 +138,16 @@ export function LeadMagnetModal({
     setEmailError("");
     setPhoneError("");
 
+    const lm = content[language].leadMagnetModal;
     let hasError = false;
 
     if (!email.trim() || !validateEmail(email)) {
-      setEmailError(
-        language === "en"
-          ? "Please provide a valid email address."
-          : "Bitte geben Sie eine gültige E-Mail-Adresse an."
-      );
+      setEmailError(lm.invalidEmail);
       hasError = true;
     }
 
     if (phone.trim() && !validatePhone(phone)) {
-      setPhoneError(
-        language === "en"
-          ? "Please provide a valid phone number (e.g. +49 176 12345678 or 069 74223777)."
-          : "Bitte geben Sie eine gültige Telefonnummer ein (z. B. 0176 12345678 oder +49 69 74223777)."
-      );
+      setPhoneError(lm.invalidPhone);
       hasError = true;
     }
 
@@ -173,8 +166,8 @@ export function LeadMagnetModal({
       await sendLeadNotification({
         email: email.trim(),
         phone: phone.trim() || undefined,
-        fullName: "Broschüren-Interessent",
-        projectType: "Broschüren-Download 2026",
+        fullName: lm.fullNameValue,
+        projectType: lm.projectTypeValue,
         honeypot: honeypot || undefined,
       });
     } catch {
@@ -186,7 +179,7 @@ export function LeadMagnetModal({
 
   if (!isOpen) return null;
 
-  const isDe = language === "de";
+  const lm = content[language].leadMagnetModal;
 
   return (
     <div
@@ -201,7 +194,7 @@ export function LeadMagnetModal({
         <button
           type="button"
           onClick={handleClose}
-          aria-label={isDe ? "Schließen" : "Close"}
+          aria-label={lm.closeAria}
           className="absolute top-4 right-4 p-2 rounded-full text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
         >
           <Icon name="x" className="w-5 h-5" />
@@ -214,20 +207,16 @@ export function LeadMagnetModal({
 
         <div>
           <span className="inline-block text-[10px] font-mono uppercase tracking-widest text-red-400 font-bold px-2.5 py-1 rounded-full bg-red-950/40 border border-red-500/25">
-            {isDe ? "Kostenlose Ausgabe 2026 · 12 Seiten" : "Free 2026 Edition · 12 Pages"}
+            {lm.editionBadge}
           </span>
           <h3
             id="brochure-modal-title"
             className="font-sans text-xl sm:text-2xl font-extrabold text-white mt-2 leading-tight"
           >
-            {isDe
-              ? "Offizielles Architektur- & Planungs-Portfolio"
-              : "Official Architecture & Planning Monograph PDF"}
+            {lm.title}
           </h3>
           <p className="text-xs sm:text-sm text-zinc-300 font-light mt-2 leading-relaxed max-w-md mx-auto">
-            {isDe
-              ? "Erhalten Sie unsere vollständige 12-seitige Broschüre mit gebauten Referenzen, HOAI-Leistungsphasen 1–9, VOB-Sicherheitsleitfaden und Einblicken in Baugenehmigungen."
-              : "Download our complete 12-page monograph featuring delivered projects, HOAI phases 1–9, VOB compliance, and regional building permit insights."}
+            {lm.description}
           </p>
         </div>
 
@@ -256,7 +245,7 @@ export function LeadMagnetModal({
                 htmlFor="lead-email-input"
                 className="block text-[11px] font-medium text-zinc-300 mb-1"
               >
-                {isDe ? "E-Mail-Adresse *" : "Email Address *"}
+                {lm.emailLabel}
               </label>
               <input
                 id="lead-email-input"
@@ -269,7 +258,7 @@ export function LeadMagnetModal({
                 }}
                 aria-invalid={Boolean(emailError)}
                 aria-describedby={emailError ? "lead-email-error" : undefined}
-                placeholder={isDe ? "ihre.adresse@unternehmen.de" : "your.name@company.com"}
+                placeholder={lm.emailPlaceholder}
                 className={`w-full px-3.5 py-3 rounded-xl bg-zinc-900/90 border ${
                   emailError ? "border-red-500" : "border-white/15 focus:border-red-500"
                 } text-white text-xs sm:text-sm placeholder-zinc-500 focus:outline-none transition-colors`}
@@ -285,10 +274,10 @@ export function LeadMagnetModal({
                   htmlFor="lead-phone-input"
                   className="block text-[11px] font-medium text-zinc-300"
                 >
-                  {isDe ? "Telefonnummer" : "Phone Number"}
+                  {lm.phoneLabel}
                 </label>
                 <span className="text-[10px] text-zinc-400 font-light">
-                  {isDe ? "(optional — für Rückfragen)" : "(optional)"}
+                  {lm.phoneOptional}
                 </span>
               </div>
               <input
@@ -301,7 +290,7 @@ export function LeadMagnetModal({
                 }}
                 aria-invalid={Boolean(phoneError)}
                 aria-describedby={phoneError ? "lead-phone-error" : undefined}
-                placeholder={isDe ? "z. B. 0176 12345678" : "+49 176 12345678"}
+                placeholder={lm.phonePlaceholder}
                 className={`w-full px-3.5 py-3 rounded-xl bg-zinc-900/90 border ${
                   phoneError ? "border-red-500" : "border-white/15 focus:border-red-500"
                 } text-white text-xs sm:text-sm placeholder-zinc-500 focus:outline-none transition-colors`}
@@ -322,22 +311,14 @@ export function LeadMagnetModal({
             >
               <Icon name="download" className="w-4 h-4" />
               <span>
-                {loading
-                  ? isDe
-                    ? "Wird vorbereitet..."
-                    : "Preparing..."
-                  : isDe
-                  ? "Broschüre kostenlos herunterladen ↗"
-                  : "Download Free Brochure PDF ↗"}
+                {loading ? lm.preparing : lm.submitButton}
               </span>
             </button>
 
             <div className="flex items-center gap-2 text-[10px] text-zinc-400 pt-1">
               <Icon name="shield-check" className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
               <span>
-                {isDe
-                  ? "100% kostenlos & DSGVO-konform. Kein Spam, keine Weitergabe."
-                  : "100% free & GDPR compliant. No spam, never shared."}
+                {lm.gdprNote}
               </span>
             </div>
           </form>
@@ -348,12 +329,10 @@ export function LeadMagnetModal({
             </div>
             <div>
               <p className="font-sans font-bold text-white text-base sm:text-lg">
-                {isDe ? "Download gestartet!" : "Download Started!"}
+                {lm.successTitle}
               </p>
               <p className="text-zinc-300 text-xs sm:text-sm mt-1 max-w-sm mx-auto">
-                {isDe
-                  ? "Ihre 12-seitige Shams Consult Portfolio-Broschüre wird heruntergeladen."
-                  : "Your 12-page Shams Consult architectural monograph is downloading."}
+                {lm.successDesc}
               </p>
             </div>
             <a
@@ -363,9 +342,7 @@ export function LeadMagnetModal({
             >
               <Icon name="download" className="w-4 h-4 text-red-400" />
               <span>
-                {isDe
-                  ? "Hier klicken, falls der Download nicht startete ↗"
-                  : "Click here if download didn't start automatically ↗"}
+                {lm.fallbackLink}
               </span>
             </a>
           </div>

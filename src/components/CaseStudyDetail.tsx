@@ -1,5 +1,5 @@
 import { CaseStudy } from "../data/caseStudies";
-import { Language } from "../lib/i18n";
+import { content, Language } from "../lib/i18n";
 
 interface CaseStudyDetailProps {
   caseStudy: CaseStudy;
@@ -14,7 +14,7 @@ export function CaseStudyDetail({
   onBack,
   onBookConsultation,
 }: CaseStudyDetailProps) {
-  const isDe = language === "de";
+  const ct = content[language].caseStudyDetail;
 
   return (
     <article className="min-h-screen bg-[#FFFFFF] text-zinc-900 pt-28 pb-20">
@@ -27,7 +27,7 @@ export function CaseStudyDetail({
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-600 hover:text-[#DC2626] transition-colors cursor-pointer"
           >
             <span>←</span>
-            <span>{isDe ? "Zurück zur Übersicht" : "Back to Overview"}</span>
+            <span>{ct.backToOverview}</span>
           </button>
 
           <a
@@ -37,7 +37,7 @@ export function CaseStudyDetail({
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-xs font-bold text-zinc-900 transition-colors"
           >
             <span className="text-[#DC2626]">★★★★★ 5.0</span>
-            <span>{isDe ? "Original auf Google ansehen" : "View Original on Google"}</span>
+            <span>{ct.viewOriginalGoogle}</span>
             <span className="text-zinc-400">↗</span>
           </a>
         </div>
@@ -46,12 +46,10 @@ export function CaseStudyDetail({
         <div className="bg-[#111111] text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl border border-zinc-800">
           <div className="space-y-1.5 text-center sm:text-left">
             <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#DC2626] block">
-              {isDe ? "VERTRAUEN & WEITEREMPFEHLUNG" : "TRUST & REFERRALS"}
+              {ct.trustBadge}
             </span>
             <p className="font-sans text-base sm:text-lg font-bold text-white tracking-tight leading-snug">
-              {isDe
-                ? "„Wir sind stolz darauf, dass der Großteil unserer Aufträge aus Weiterempfehlungen entsteht.“"
-                : "“We're proud that most of our work comes from referrals.”"}
+              {ct.referralQuote}
             </p>
           </div>
 
@@ -66,7 +64,7 @@ export function CaseStudyDetail({
                 Dipl.-Ing. Majeed Shams
               </span>
               <span className="text-[10px] text-zinc-400 block font-light">
-                {isDe ? "Architekt · Stadtplaner · Inhaber" : "Architect · Urban Planner · Founder"}
+                {ct.founderTitle}
               </span>
             </div>
           </div>
@@ -98,7 +96,7 @@ export function CaseStudyDetail({
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 p-5 rounded-xl bg-zinc-50 border border-zinc-200 text-xs">
             <div>
               <span className="text-zinc-400 uppercase tracking-wider block text-[10px] font-bold">
-                {isDe ? "Rezensent / Auftraggeber" : "Reviewer / Client"}
+                {ct.reviewerLabel}
               </span>
               <strong className="text-zinc-900 block font-semibold mt-0.5">
                 {caseStudy.reviewerName} {caseStudy.reviewerBadge && `(${caseStudy.reviewerBadge})`}
@@ -107,7 +105,7 @@ export function CaseStudyDetail({
 
             <div>
               <span className="text-zinc-400 uppercase tracking-wider block text-[10px] font-bold">
-                {isDe ? "Leistungsbereich" : "Service Area"}
+                {ct.serviceAreaLabel}
               </span>
               <span className="text-zinc-900 block font-medium mt-0.5">
                 {caseStudy.projectType[language]}
@@ -117,7 +115,7 @@ export function CaseStudyDetail({
             {caseStudy.legalBasis && (
               <div>
                 <span className="text-zinc-400 uppercase tracking-wider block text-[10px] font-bold">
-                  {isDe ? "Rechtsgrundlage" : "Legal Basis"}
+                  {ct.legalBasisLabel}
                 </span>
                 <span className="text-zinc-900 block font-medium mt-0.5">
                   {caseStudy.legalBasis}
@@ -158,11 +156,7 @@ export function CaseStudyDetail({
           {caseStudy.ownerResponse && (
             <div className="bg-[#1a1b1f] p-5 rounded-xl border border-zinc-800 space-y-2 mt-4">
               <div className="text-xs font-bold text-zinc-300">
-                <span>
-                  {isDe
-                    ? "Antwort des Gründers"
-                    : "Response from Founder"}
-                </span>
+                <span>{ct.founderResponseLabel}</span>
               </div>
               <p className="text-xs text-zinc-300 font-light leading-relaxed">
                 {caseStudy.ownerResponse}
@@ -176,10 +170,10 @@ export function CaseStudyDetail({
           {/* 1. Challenge */}
           <div className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-3">
             <span className="text-xs font-bold uppercase tracking-wider text-[#DC2626] block">
-              01. {isDe ? "Ausgangslage" : "The Challenge"}
+              01. {ct.challengeLabel}
             </span>
             <h3 className="font-sans text-base font-bold text-zinc-900">
-              {isDe ? "Die Problemstellung" : "The Problem"}
+              {ct.problemTitle}
             </h3>
             <p className="text-xs text-zinc-600 font-light leading-relaxed">
               {caseStudy.challenge[language]}
@@ -189,10 +183,10 @@ export function CaseStudyDetail({
           {/* 2. Solution */}
           <div className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-3">
             <span className="text-xs font-bold uppercase tracking-wider text-[#DC2626] block">
-              02. {isDe ? "Lösungsweg" : "The Solution"}
+              02. {ct.solutionLabel}
             </span>
             <h3 className="font-sans text-base font-bold text-zinc-900">
-              {isDe ? "Architektur & Baurecht" : "Approach Taken"}
+              {ct.approachTitle}
             </h3>
             <p className="text-xs text-zinc-600 font-light leading-relaxed">
               {caseStudy.solution[language]}
@@ -202,10 +196,10 @@ export function CaseStudyDetail({
           {/* 3. Outcome */}
           <div className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-3">
             <span className="text-xs font-bold uppercase tracking-wider text-[#DC2626] block">
-              03. {isDe ? "Ergebnis" : "The Outcome"}
+              03. {ct.outcomeLabel}
             </span>
             <h3 className="font-sans text-base font-bold text-zinc-900">
-              {isDe ? "Behördlicher Erfolg" : "Approved Result"}
+              {ct.approvedTitle}
             </h3>
             <p className="text-xs text-zinc-600 font-light leading-relaxed">
               {caseStudy.outcome[language]}
@@ -216,14 +210,10 @@ export function CaseStudyDetail({
         {/* Consultation Call to Action */}
         <div className="bg-[#111111] text-white rounded-2xl p-8 sm:p-12 text-center space-y-5 shadow-2xl">
           <h2 className="font-sans text-2xl sm:text-3xl font-extrabold text-white">
-            {isDe
-              ? "Haben Sie ein ähnliches Bau- oder Genehmigungsvorhaben?"
-              : "Do You Have a Similar Planning or Permitting Project?"}
+            {ct.ctaHeading}
           </h2>
           <p className="text-xs sm:text-sm text-zinc-300 font-light max-w-xl mx-auto leading-relaxed">
-            {isDe
-              ? "Lassen Sie Ihr Vorhaben unverbindlich baurechtlich und architektonisch von unserem Büroinhaber prüfen."
-              : "Have your project evaluated from a regulatory and architectural standpoint by our founder & principal architect."}
+            {ct.ctaDesc}
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-4">
             <button
@@ -231,14 +221,14 @@ export function CaseStudyDetail({
               onClick={onBookConsultation}
               className="bg-[#DC2626] hover:bg-[#B91C1C] text-white px-6 py-3 rounded-sm text-xs font-bold uppercase tracking-wider transition-all transform hover:-translate-y-0.5 cursor-pointer"
             >
-              {isDe ? "Erstgespräch vereinbaren →" : "Book Consultation →"}
+              {ct.ctaBook}
             </button>
             <button
               type="button"
               onClick={onBack}
               className="bg-transparent border border-zinc-600 hover:border-white text-white px-6 py-3 rounded-sm text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
             >
-              {isDe ? "Zur Übersicht" : "Back to Overview"}
+              {ct.backToOverviewBtn}
             </button>
           </div>
         </div>

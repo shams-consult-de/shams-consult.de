@@ -1,4 +1,5 @@
 import { Language, Translations } from "../lib/i18n";
+import { getLocalizedPath } from "../lib/i18nRouting";
 import { FrankfurtUasLogo } from "./FrankfurtUasLogo";
 
 interface ResearchSectionProps {
@@ -18,7 +19,7 @@ export function ResearchSection({
     if (onNavigateResearch) {
       onNavigateResearch();
     } else {
-      window.location.href = language === "en" ? "/en/research" : "/research";
+      window.location.href = getLocalizedPath("/research", language);
     }
   };
 

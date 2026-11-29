@@ -1,4 +1,4 @@
-import { Language, Translations } from "../lib/i18n";
+import { content, Language, Translations } from "../lib/i18n";
 import { Icon } from "./icon";
 import { CONTACT, getWhatsappHref } from "../lib/contact";
 
@@ -18,6 +18,7 @@ export function MobileStickyActionBar({
   onNavigate,
 }: MobileStickyActionBarProps) {
   const whatsappUrl = getWhatsappHref(contactT.whatsappMessage);
+  const mobileBarExtra = content[language].mobileBarExtra;
 
   return (
     <aside
@@ -28,7 +29,7 @@ export function MobileStickyActionBar({
         {/* Ergonomic 3-Path Audience Switcher in Bottom Thumb Zone */}
         <div className="flex items-center justify-between gap-1.5 px-0.5">
           <span className="text-[10px] font-extrabold uppercase tracking-widest text-zinc-400 shrink-0">
-            {language === "en" ? "Weg:" : "Weg:"}
+            {mobileBarExtra.pathPrefix}
           </span>
           <div className="flex items-center gap-1.5 w-full justify-end">
             <button
@@ -37,7 +38,7 @@ export function MobileStickyActionBar({
               className="py-1 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 active:scale-95 text-zinc-200 hover:text-white text-[11px] font-bold tracking-wide transition-all border border-white/5 cursor-pointer flex items-center gap-1"
             >
               <Icon name="house" className="text-[10px] text-red-400" />
-              <span>{language === "en" ? "Residential" : "Privat"}</span>
+              <span>{mobileBarExtra.residential}</span>
             </button>
             <button
               type="button"
@@ -45,7 +46,7 @@ export function MobileStickyActionBar({
               className="py-1 px-2.5 rounded-lg bg-white/10 hover:bg-white/20 active:scale-95 text-zinc-200 hover:text-white text-[11px] font-bold tracking-wide transition-all border border-white/5 cursor-pointer flex items-center gap-1"
             >
               <Icon name="building" className="text-[10px] text-zinc-300" />
-              <span>{language === "en" ? "Commercial" : "Gewerbe"}</span>
+              <span>{mobileBarExtra.commercial}</span>
             </button>
             <button
               type="button"
@@ -53,7 +54,7 @@ export function MobileStickyActionBar({
               className="py-1 px-2.5 rounded-lg bg-[#DC2626]/20 hover:bg-[#DC2626]/30 active:scale-95 text-red-200 hover:text-white text-[11px] font-bold tracking-wide transition-all border border-[#DC2626]/30 cursor-pointer flex items-center gap-1"
             >
               <Icon name="handshake" className="text-[10px] text-red-300" />
-              <span>Partner</span>
+              <span>{mobileBarExtra.partners}</span>
             </button>
           </div>
         </div>

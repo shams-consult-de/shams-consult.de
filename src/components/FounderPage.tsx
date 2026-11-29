@@ -1,4 +1,4 @@
-import { Language, Translations } from "../lib/i18n";
+import { content, Language, Translations } from "../lib/i18n";
 
 interface FounderPageProps {
   t: Translations["founderPage"];
@@ -13,7 +13,7 @@ export function FounderPage({
   onBack,
   onBookConsultation,
 }: FounderPageProps) {
-  const isDe = language === "de";
+  const narrative = content[language].founderNarrative;
 
   return (
     <article className="min-h-screen bg-[#FFFFFF] text-zinc-900 pt-28 pb-20 relative overflow-hidden">
@@ -130,85 +130,35 @@ export function FounderPage({
 
           {/* Right Column: The Authentic Story */}
           <div className="lg:col-span-7 space-y-6 text-sm sm:text-base text-zinc-700 font-light leading-relaxed">
-            {isDe ? (
-              <>
-                <h2 className="font-sans text-xl sm:text-2xl font-bold text-zinc-950">
-                  Der Mut zum Neuanfang: Ankunft mit null Euro
-                </h2>
+            <h2 className="font-sans text-xl sm:text-2xl font-bold text-zinc-950">
+              {narrative.h2Start}
+            </h2>
 
-                <p>
-                  Vertraut haben mir dieses Land und seine herzlichen Menschen, als ich im Jahr 2005{" "}
-                  <strong className="font-semibold text-zinc-950">mit null Euro</strong> und meinen wenigen mitgenommenen Erinnerungsstücken aus Afghanistan am Düsseldorfer Flughafen ankam.
-                </p>
+            <p>
+              {narrative.p1Before}{" "}
+              <strong className="font-semibold text-zinc-950">{narrative.p1Strong}</strong>{" "}
+              {narrative.p1After}
+            </p>
 
-                <p>
-                  Mein Reisekoffer samt all meinen Fotos, Büchern und persönlichen Habseligkeiten ging auf der Reise verloren. Doch was mir niemand nehmen konnte, war mein Traum: <em>Architekt zu werden und durch ehrliche Arbeit Orte zu schaffen, die Menschen verbinden und schützen.</em>
-                </p>
+            <p>
+              {narrative.p2Before} <em>{narrative.p2Em}</em>
+            </p>
 
-                <h3 className="font-sans text-lg font-bold text-zinc-950 pt-3">
-                  Jahre des Lernens und der Disziplin
-                </h3>
+            <h3 className="font-sans text-lg font-bold text-zinc-950 pt-3">
+              {narrative.h3Study}
+            </h3>
 
-                <p>
-                  Knapp zwanzig Jahre sind seitdem vergangen. Vier Jahre widmete ich mit ganzer Kraft dem Architekturstudium in Karlsruhe, gefolgt von zwei intensiven Jahren des berufsbegleitenden Masterstudiums der Stadtplanung in Stuttgart.
-                </p>
+            <p>{narrative.p3}</p>
 
-                <p>
-                  Mit über 17 Jahren praktischer Erfahrung als Architekt und Stadtplaner stehe ich heute da — dankbar, diesem Land und seinen Menschen mit jedem Entwurf, jedem Bebauungsplan und jedem Bauantrag etwas von Herzen zurückzugeben.
-                </p>
+            <p>{narrative.p4}</p>
 
-                <h3 className="font-sans text-lg font-bold text-zinc-950 pt-3">
-                  Warum Architektur für mich Vertrauen bedeutet
-                </h3>
+            <h3 className="font-sans text-lg font-bold text-zinc-950 pt-3">
+              {narrative.h3Trust}
+            </h3>
 
-                <p>
-                  Zahlreiche Bauherren, Kommunen und institutionelle Partner haben ihr Vertrauen in mich und mein Büro gesetzt. Wir durften Projekte mit Budgets von 1.000 Euro bis hin zu über 13,5 Millionen Euro erfolgreich und rechtssicher realisieren.
-                </p>
+            <p>{narrative.p5}</p>
 
-                <p>
-                  Für mich ist Architektur kein Beruf — es ist eine Berufung und ein Versprechen. Die Beziehungen, die wir zu unseren Bauherren aufbauen, sind genauso wertvoll wie die Gebäude, die wir für sie entwerfen.
-                </p>
-              </>
-            ) : (
-              <>
-                <h2 className="font-sans text-xl sm:text-2xl font-bold text-zinc-950">
-                  The Courage to Begin Anew: Arriving with Zero Euros
-                </h2>
-
-                <p>
-                  This country and its people placed their trust in me when I arrived at Düsseldorf Airport in 2005{" "}
-                  <strong className="font-semibold text-zinc-950">with zero euros</strong> and a few cherished memories from Afghanistan.
-                </p>
-
-                <p>
-                  My travel suitcase—containing all my photos, books, and belongings—was lost on the journey. But what no one could take away was my dream: <em>to become an architect and dedicate my life to designing spaces that protect, inspire, and unite communities.</em>
-                </p>
-
-                <h3 className="font-sans text-lg font-bold text-zinc-950 pt-3">
-                  Years of Relentless Study and Discipline
-                </h3>
-
-                <p>
-                  Nearly twenty years have passed since that day. I dedicated four years to my architecture degree in Karlsruhe, followed by two rigorous years completing my Master of Science in Urban Planning in Stuttgart while working full-time.
-                </p>
-
-                <p>
-                  With over 17 years of professional practice as a licensed architect and urban planner, I stand today deeply grateful to give back to this society and its people through every design, master plan, and building approval.
-                </p>
-
-                <h3 className="font-sans text-lg font-bold text-zinc-950 pt-3">
-                  Why Architecture is Founded on Trust
-                </h3>
-
-                <p>
-                  Dozens of homeowners, investors, and public municipalities have placed their confidence in me and my team. We have successfully managed developments ranging from €1,000 up to €13.5 million with unyielding precision.
-                </p>
-
-                <p>
-                  To me, architecture is not merely a job—it is a lifelong calling. The relationships we build with our clients are just as important as the buildings we design for them.
-                </p>
-              </>
-            )}
+            <p>{narrative.p6}</p>
           </div>
         </div>
 

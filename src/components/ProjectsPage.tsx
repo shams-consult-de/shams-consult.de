@@ -20,8 +20,6 @@ export function ProjectsPage({
   onBookConsultation,
   initialCategory,
 }: ProjectsPageProps) {
-  const isDe = language === "de";
-
   const getCategoryFromUrl = () => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
@@ -135,10 +133,10 @@ export function ProjectsPage({
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProjects.map((p) => {
-            const title = isDe ? p.title.de : p.title.en;
-            const subtitle = isDe ? p.subtitle.de : p.subtitle.en;
-            const location = isDe ? p.location.de : p.location.en;
-            const categoryLabel = isDe ? p.categoryLabel.de : p.categoryLabel.en;
+            const title = p.title[language];
+            const subtitle = p.subtitle[language];
+            const location = p.location[language];
+            const categoryLabel = p.categoryLabel[language];
 
             return (
               <div

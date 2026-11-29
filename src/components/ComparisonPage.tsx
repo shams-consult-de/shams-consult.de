@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { Language } from "../lib/i18n";
+import { useState, useEffect } from "react";
+import { content, Language } from "../lib/i18n";
+import { getLocalizedPath } from "../lib/i18nRouting";
 import { comparisonTopics, ComparisonTopic } from "../data/comparisons";
 import { CONTACT } from "../lib/contact";
 import { Icon } from "./icon";
@@ -19,7 +20,7 @@ export function ComparisonPage({
   onBookConsultation,
   onNavigateTopic,
 }: ComparisonPageProps) {
-  const isDe = language === "de";
+  const ct = content[language].comparisonPage;
 
   // Find initial topic or default to first
   const defaultTopic =
@@ -27,9 +28,19 @@ export function ComparisonPage({
     comparisonTopics[0];
 
   const [activeTopic, setActiveTopic] = useState<ComparisonTopic>(defaultTopic);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  useEffect(() => {
+    const next =
+      comparisonTopics.find((t) => t.id === initialTopicId || t.slug === initialTopicId) ||
+      comparisonTopics[0];
+    setActiveTopic(next);
+    setOpenFaqIndex(0);
+  }, [initialTopicId]);
 
   const handleSelectTopic = (topic: ComparisonTopic) => {
     setActiveTopic(topic);
+    setOpenFaqIndex(0);
     if (onNavigateTopic) {
       onNavigateTopic(topic.slug);
     } else {
@@ -49,13 +60,13 @@ export function ComparisonPage({
                 onClick={onNavigateHome}
                 className="hover:text-zinc-950 transition-colors cursor-pointer"
               >
-                {isDe ? "Home" : "Home"}
+                {ct.breadcrumbHome}
               </button>
             </li>
             <li aria-hidden="true" className="text-zinc-400">/</li>
             <li>
               <span className="text-zinc-500">
-                {isDe ? "Entscheidungshilfe & Vergleiche" : "Decision Guide & Comparisons"}
+                {ct.breadcrumbCategory}
               </span>
             </li>
             <li aria-hidden="true" className="text-zinc-400">/</li>
@@ -94,6 +105,19 @@ export function ComparisonPage({
               {activeTopic.subtitle[language] ?? activeTopic.subtitle.de}
             </p>
 
+            {/* Answer-First Quick-Answer Card */}
+            <aside
+              aria-label={ct.quickAnswerAria}
+              className="p-4 sm:p-5 rounded-xl bg-white border border-zinc-200 border-l-4 border-l-[#DC2626] shadow-2xs space-y-1 max-w-3xl"
+            >
+              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#DC2626] block">
+                {ct.quickAnswerHeading}
+              </span>
+              <p className="text-xs sm:text-sm text-zinc-800 leading-relaxed font-normal">
+                {activeTopic.quickAnswer[language] ?? activeTopic.quickAnswer.de}
+              </p>
+            </aside>
+
             {/* Action CTA & Consultation Trigger */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
@@ -101,14 +125,14 @@ export function ComparisonPage({
                 onClick={onBookConsultation}
                 className="bg-[#DC2626] hover:bg-[#B91C1C] text-white px-6 py-3.5 rounded-sm text-xs font-bold uppercase tracking-wider transition-all transform hover:-translate-y-0.5 shadow-md text-center cursor-pointer min-h-[44px]"
               >
-                {isDe ? "Erstgespräch vereinbaren" : "Schedule Initial Consultation"}
+                {ct.scheduleConsultation}
               </button>
               <button
                 type="button"
                 onClick={onNavigateHome}
                 className="bg-white border border-zinc-300 hover:border-zinc-950 text-zinc-900 px-6 py-3.5 rounded-sm text-xs font-bold uppercase tracking-wider transition-all text-center cursor-pointer min-h-[44px]"
               >
-                {isDe ? "Zurück zur Übersicht" : "Back to Home"}
+                {ct.backToHome}
               </button>
             </div>
           </div>
@@ -120,11 +144,11 @@ export function ComparisonPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
             <span className="text-xs font-bold uppercase tracking-wider text-zinc-400 shrink-0 mr-2 hidden sm:inline">
-              {isDe ? "Themen:" : "Topics:"}
+              {ct.topicsLabel}
             </span>
             {comparisonTopics.map((topic) => {
               const isActive = topic.id === activeTopic.id;
-              const topicUrl = language === "en" ? `/en/vergleich/${topic.slug}` : `/vergleich/${topic.slug}`;
+              const topicUrl = getLocalizedPath(`/vergleich/${topic.slug}`, language);
               return (
                 <a
                   key={topic.id}
@@ -158,7 +182,7 @@ export function ComparisonPage({
             </div>
             <div className="space-y-1 text-left flex-1">
               <h2 className="text-sm font-bold uppercase tracking-wider text-[#DC2626]">
-                {isDe ? "Das Wichtigste auf einen Blick" : "Key Takeaway at a Glance"}
+                {ct.keyTakeawayHeading}
               </h2>
               <p className="text-sm sm:text-base text-zinc-800 leading-relaxed font-normal">
                 {activeTopic.summary[language] ?? activeTopic.summary.de}
@@ -173,12 +197,10 @@ export function ComparisonPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="text-left space-y-1">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">
-              {isDe ? "Detailvergleich im direkten Gegenüber" : "Direct Criteria Comparison"}
+              {ct.comparisonHeading}
             </h2>
             <p className="text-xs sm:text-sm text-zinc-600 font-light">
-              {isDe
-                ? "Objektiver Leistungs- und Modellvergleich nach Kriterien des deutschen Baurechts und der HOAI."
-                : "Objective performance and structural delivery comparison based on German building standards and HOAI regulations."}
+              {ct.comparisonSubtitle}
             </p>
           </div>
 
@@ -187,7 +209,7 @@ export function ComparisonPage({
             {/* Header Row (Desktop) */}
             <div className="hidden lg:grid grid-cols-12 bg-zinc-100/80 border-b border-zinc-200 text-xs font-bold uppercase tracking-wider text-zinc-700 py-3.5 px-6">
               <div className="col-span-4">
-                {isDe ? "Kriterium & Fragestellung" : "Criterion & Context"}
+                {ct.criterionHeader}
               </div>
               <div className="col-span-4 text-[#DC2626] flex items-center font-extrabold">
                 <span>{activeTopic.shamsLabel[language] ?? activeTopic.shamsLabel.de}</span>
@@ -261,10 +283,10 @@ export function ComparisonPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="text-left space-y-1">
             <span className="text-xs font-bold uppercase tracking-wider text-[#DC2626]">
-              {isDe ? "Fazit & Mehrwert" : "Core Takeaways"}
+              {ct.coreTakeawaysBadge}
             </span>
             <h2 className="text-xl sm:text-2xl font-bold text-zinc-950">
-              {isDe ? "Ihre Vorteile bei Shams Consult" : "Your Advantages with Shams Consult"}
+              {ct.advantagesHeading}
             </h2>
           </div>
 
@@ -289,23 +311,84 @@ export function ComparisonPage({
         </div>
       </section>
 
+      {/* 6.5 Answer-First FAQ Section */}
+      {activeTopic.faqs && activeTopic.faqs.length > 0 && (
+        <section className="py-12 bg-white border-b border-zinc-200">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="text-left space-y-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#DC2626]">
+                {ct.faqEyebrow}
+              </span>
+              <h2 className="text-xl sm:text-2xl font-bold text-zinc-950">
+                {ct.faqHeading}
+              </h2>
+            </div>
+            <div className="space-y-3">
+              {activeTopic.faqs.map((faq, idx) => {
+                const isOpen = openFaqIndex === idx;
+                const panelId = `comparison-faq-panel-${activeTopic.id}-${idx}`;
+                const buttonId = `comparison-faq-trigger-${activeTopic.id}-${idx}`;
+                return (
+                  <div
+                    key={`${activeTopic.id}-${faq.question.de}`}
+                    className="rounded-xl border border-zinc-200 bg-zinc-50/70 overflow-hidden"
+                  >
+                    <button
+                      id={buttonId}
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer min-h-[52px]"
+                    >
+                      <span className="text-sm sm:text-base font-bold text-zinc-950 leading-snug">
+                        {faq.question[language] ?? faq.question.de}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-transform duration-200 ${
+                          isOpen ? "bg-[#DC2626] text-white rotate-180" : "bg-zinc-200 text-zinc-700"
+                        }`}
+                      >
+                        ▼
+                      </span>
+                    </button>
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      aria-hidden={!isOpen}
+                      className={`grid transition-[grid-template-rows] duration-200 ease-out ${
+                        isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-4 sm:px-5 pb-5 pt-3 text-xs sm:text-sm text-zinc-700 leading-relaxed border-t border-zinc-100 bg-white">
+                          {faq.answer[language] ?? faq.answer.de}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 7. Bottom Conversion Banner */}
       <section className="py-16 bg-[#0e0f11] text-white relative overflow-hidden">
         <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <span className="inline-block px-3 py-1 rounded-full bg-red-950/60 text-red-400 text-xs font-bold uppercase tracking-wider border border-red-500/30">
-            {isDe ? "Persönliche Beratung" : "Personal Consultation"}
+            {ct.personalConsultationBadge}
           </span>
 
           <h2 className="font-sans text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            {isDe
-              ? "Lassen Sie uns Ihr Bauvorhaben unverbindlich vergleichen"
-              : "Let's Benchmark Your Development in an Initial Consultation"}
+            {ct.ctaHeading}
           </h2>
 
           <p className="text-xs sm:text-sm text-zinc-300 font-light max-w-2xl mx-auto leading-relaxed">
-            {isDe
-              ? "Ob Neubau, Aufstockung, Umnutzung oder städtebaulicher Bebauungsplan: Wir analysieren Ihr Grundstück und zeigen Ihnen, wie Sie mit unserem Modell Planungssicherheit gewinnen."
-              : "Whether new construction, vertical addition, adaptive reuse, or master planning: We audit your property and demonstrate how our approach ensures financial and permit certainty."}
+            {ct.ctaDescription}
           </p>
 
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
@@ -314,7 +397,7 @@ export function ComparisonPage({
               onClick={onBookConsultation}
               className="bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold py-3.5 px-8 rounded-sm text-xs uppercase tracking-wider shadow-lg shadow-red-600/30 transition-all transform hover:-translate-y-0.5 cursor-pointer min-h-[44px]"
             >
-              {isDe ? "Erstgespräch vereinbaren" : "Schedule Initial Consultation"}
+              {ct.scheduleConsultation}
             </button>
             <a
               href={CONTACT.phoneFrankfurtHref}

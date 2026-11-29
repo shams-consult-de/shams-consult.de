@@ -1,5 +1,6 @@
 import { Project } from "../data/projects";
-import { Language, Translations } from "../lib/i18n";
+import { content, Language, Translations } from "../lib/i18n";
+import { getLocalizedPath } from "../lib/i18nRouting";
 import { Icon } from "./icon";
 
 interface ProjectDetailProps {
@@ -170,7 +171,7 @@ export function ProjectDetail({
             {project.partnerLogo && (
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-white border border-zinc-200 shadow-2xs shrink-0">
                 <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider font-semibold">
-                  {language === "de" ? "Kooperation" : "Partnership"}
+                  {content[language].projectDetailExtra.partnershipLabel}
                 </span>
                 <span className="text-zinc-300">|</span>
                 <img
@@ -266,10 +267,10 @@ export function ProjectDetail({
           <section className="space-y-6 pt-2">
             <div className="space-y-1">
               <span className="text-xs font-bold uppercase tracking-wider text-[#DC2626] block">
-                {language === "de" ? "BAUAUSFÜHRUNG & FOTODOKUMENTATION" : "CONSTRUCTION & PHOTO DOCUMENTATION"}
+                {content[language].projectDetailExtra.constructionBadge}
               </span>
               <h3 className="font-sans text-xl font-bold text-zinc-950">
-                {language === "de" ? "Vor-Ort-Einblicke & Technische Montage" : "On-Site Field Records & Technical Assembly"}
+                {content[language].projectDetailExtra.constructionHeading}
               </h3>
             </div>
 
@@ -310,29 +311,25 @@ export function ProjectDetail({
           <section className="p-6 rounded-2xl bg-zinc-50 border border-zinc-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#DC2626]">
-                {language === "de" ? "FACHBEITRAG & PRESSEBERICHT" : "RELATED ARTICLE & PRESS COVERAGE"}
+                {content[language].projectDetailExtra.pressBadge}
               </span>
               <h4 className="font-sans text-base font-bold text-zinc-950">
                 {project.externalReferenceTitle
                   ? project.externalReferenceTitle[language]
-                  : language === "de"
-                  ? "Tipps für die wirtschaftliche Umsetzung nachhaltiger Projekte"
-                  : "Tips for the Cost-Effective Execution of Sustainable Projects"}
+                  : content[language].projectDetailExtra.fallbackRefTitle}
               </h4>
               <p className="text-xs text-zinc-600 font-light">
-                {language === "de"
-                  ? "Erfahren Sie mehr über zukunftsfähige Projektsteuerung, QNG-Zertifizierung und Fördermittel in unserem Fachmagazin."
-                  : "Learn more about sustainable project management, QNG certification, and public funding programs."}
+                {content[language].projectDetailExtra.fallbackRefDesc}
               </p>
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
               {project.blogSlug && (
                 <a
-                  href={`/blog/${project.blogSlug}`}
+                  href={getLocalizedPath(`/blog/${project.blogSlug}`, language)}
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-xs"
                 >
-                  <span>{language === "de" ? "Fachartikel lesen" : "Read Article"}</span>
+                  <span>{content[language].projectDetailExtra.readArticle}</span>
                   <span>→</span>
                 </a>
               )}
@@ -343,7 +340,7 @@ export function ProjectDetail({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-100 text-zinc-900 border border-zinc-200 text-xs font-bold transition-all shadow-xs"
                 >
-                  <span>{language === "de" ? "Pressebericht" : "Press Article"}</span>
+                  <span>{content[language].projectDetailExtra.pressArticle}</span>
                   <span>↗</span>
                 </a>
               )}

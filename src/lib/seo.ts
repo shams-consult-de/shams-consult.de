@@ -1,7 +1,10 @@
 import { Project } from "../data/projects";
 import { BlogPost } from "../data/blog";
 import { CaseStudy } from "../data/caseStudies";
-import { Language } from "./i18n";
+import { ComparisonTopic } from "../data/comparisons";
+import { OpenThesisTopic } from "./openTheses";
+import { content, Language, Translations } from "./i18n";
+import { getLocalizedPath } from "./i18nRouting";
 
 export const SITE_URL = "https://shams-consult.de";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/stadtvilla_mfa_roedermark.jpg`;
@@ -68,6 +71,14 @@ function setRobots(noIndex?: boolean) {
 }
 
 function setJsonLd(id: string, data: Record<string, unknown> | null) {
+  if (id === "route-detail-schema") {
+    const anonymousJsonLdScripts = document.querySelectorAll('script[type="application/ld+json"]:not([id])');
+    anonymousJsonLdScripts.forEach((node) => {
+      if (node.textContent && node.textContent.includes('"FAQPage"')) {
+        node.remove();
+      }
+    });
+  }
   const existing = document.getElementById(id);
   if (!data) {
     if (existing) existing.remove();
@@ -80,7 +91,7 @@ function setJsonLd(id: string, data: Record<string, unknown> | null) {
     script.type = "application/ld+json";
     document.head.appendChild(script);
   }
-  script.text = JSON.stringify(data);
+  script.text = JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
 export function updatePageSeo(meta: SeoMetadata) {
@@ -115,7 +126,11 @@ export function updatePageSeo(meta: SeoMetadata) {
   setMetaTag("property", "og:url", meta.canonicalUrl);
   setMetaTag("property", "og:image", image);
   setMetaTag("property", "og:type", meta.ogType || "website");
-  setMetaTag("property", "og:locale", meta.canonicalUrl.includes("/en") ? "en_US" : "de_DE");
+  setMetaTag(
+    "property",
+    "og:locale",
+    /https?:\/\/[^/]+\/en(?:\/|$)/.test(meta.canonicalUrl) ? "en_US" : "de_DE"
+  );
 
   // 7. Twitter Card
   setMetaTag("name", "twitter:title", meta.title);
@@ -148,11 +163,12 @@ export function updatePageSeo(meta: SeoMetadata) {
 }
 
 export function getProjectSeo(project: Project, language: Language = "de"): SeoMetadata {
-  const lang = language === "en" ? "en" : "de";
+  const t = content[language];
   const slug = project.slug || project.id;
-  const title = `${project.title[lang]} — ${lang === "en" ? "Reference" : "Referenz"} | Shams Consult`;
-  const description = `${project.categoryLabel[lang]}: ${project.subtitle[lang]} — ${lang === "en" ? "Location" : "Standort"}: ${project.location[lang]} (${project.year}).`;
-  const canonicalUrl = `${SITE_URL}${lang === "en" ? "/en" : ""}/project/${slug}`;
+  const routePath = `/project/${slug}`;
+  const title = `${project.title[language]} — ${t.seoMeta.referenceLabel} | Shams Consult`;
+  const description = `${project.categoryLabel[language]}: ${project.subtitle[language]} — ${t.seoMeta.locationLabel}: ${project.location[language]} (${project.year}).`;
+  const canonicalUrl = `${SITE_URL}${getLocalizedPath(routePath, language)}`;
   const image = project.image.startsWith("http") ? project.image : `${SITE_URL}${project.image.startsWith("/") ? "" : "/"}${project.image}`;
 
   return {
@@ -162,9 +178,9 @@ export function getProjectSeo(project: Project, language: Language = "de"): SeoM
     ogImage: image,
     ogType: "article",
     breadcrumbs: [
-      { name: lang === "en" ? "Home" : "Start", item: lang === "en" ? "/en" : "/" },
-      { name: lang === "en" ? "Projects" : "Projekte", item: lang === "en" ? "/en/projects" : "/projects" },
-      { name: project.title[lang], item: `${lang === "en" ? "/en" : ""}/project/${slug}` },
+      { name: t.nav.home, item: getLocalizedPath("/", language) },
+      { name: t.nav.projects, item: getLocalizedPath("/projects", language) },
+      { name: project.title[language], item: getLocalizedPath(routePath, language) },
     ],
     alternateLanguages: [
       { lang: "de", href: `${SITE_URL}/project/${slug}` },
@@ -174,8 +190,8 @@ export function getProjectSeo(project: Project, language: Language = "de"): SeoM
     customJsonLd: {
       "@context": "https://schema.org",
       "@type": "VisualArtwork",
-      name: project.title[lang],
-      description: project.subtitle[lang],
+      name: project.title[language],
+      description: project.subtitle[language],
       image,
       creator: {
         "@type": "Organization",
@@ -184,7 +200,7 @@ export function getProjectSeo(project: Project, language: Language = "de"): SeoM
       },
       locationCreated: {
         "@type": "Place",
-        name: project.location[lang],
+        name: project.location[language],
       },
       dateCreated: project.year,
     },
@@ -192,10 +208,11 @@ export function getProjectSeo(project: Project, language: Language = "de"): SeoM
 }
 
 export function getBlogPostSeo(post: BlogPost, language: Language = "de"): SeoMetadata {
-  const lang = language === "en" ? "en" : "de";
-  const title = `${post.title[lang]} | Shams Consult ${lang === "en" ? "Journal" : "Magazin"}`;
-  const description = post.excerpt[lang];
-  const canonicalUrl = `${SITE_URL}${lang === "en" ? "/en" : ""}/blog/${post.slug}`;
+  const t = content[language];
+  const routePath = `/blog/${post.slug}`;
+  const title = `${post.title[language]} | Shams Consult ${t.seoMeta.journalLabel}`;
+  const description = post.excerpt[language];
+  const canonicalUrl = `${SITE_URL}${getLocalizedPath(routePath, language)}`;
   const image = post.image.startsWith("http") ? post.image : `${SITE_URL}${post.image.startsWith("/") ? "" : "/"}${post.image}`;
 
   return {
@@ -205,9 +222,9 @@ export function getBlogPostSeo(post: BlogPost, language: Language = "de"): SeoMe
     ogImage: image,
     ogType: "article",
     breadcrumbs: [
-      { name: lang === "en" ? "Home" : "Start", item: lang === "en" ? "/en" : "/" },
-      { name: lang === "en" ? "Journal" : "Magazin", item: lang === "en" ? "/en/blog" : "/blog" },
-      { name: post.title[lang], item: `${lang === "en" ? "/en" : ""}/blog/${post.slug}` },
+      { name: t.nav.home, item: getLocalizedPath("/", language) },
+      { name: t.seoMeta.journalLabel, item: getLocalizedPath("/blog", language) },
+      { name: post.title[language], item: getLocalizedPath(routePath, language) },
     ],
     alternateLanguages: [
       { lang: "de", href: `${SITE_URL}/blog/${post.slug}` },
@@ -217,43 +234,71 @@ export function getBlogPostSeo(post: BlogPost, language: Language = "de"): SeoMe
     article: {
       publishedTime: post.isoDate,
       author: "Dipl.-Ing. Majeed Shams",
-      section: post.category[lang],
+      section: post.category[language],
     },
-    customJsonLd: {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      headline: post.title[lang],
-      description: post.excerpt[lang],
-      image,
-      datePublished: post.isoDate,
-      dateModified: post.isoDate,
-      mainEntityOfPage: {
-        "@type": "WebPage",
-        "@id": canonicalUrl,
-      },
-      author: {
-        "@type": "Person",
-        name: "Dipl.-Ing. Majeed Shams",
-        jobTitle: lang === "en" ? "Architect & Urban Planner · Managing Director" : "Architekt & Stadtplaner · Büroinhaber & Geschäftsführer",
-        url: `${SITE_URL}${lang === "en" ? "/en" : ""}/founder`,
-      },
-      publisher: {
-        "@type": "Organization",
-        name: "Shams Consult",
-        logo: {
-          "@type": "ImageObject",
-          url: `${SITE_URL}/logo.png`,
+    customJsonLd: (() => {
+      const blogPostingSchema = {
+        "@type": "BlogPosting",
+        headline: post.title[language],
+        description: post.quickAnswer ? post.quickAnswer[language] : post.excerpt[language],
+        inLanguage: language,
+        image,
+        datePublished: post.isoDate,
+        dateModified: post.isoDate,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": canonicalUrl,
         },
-      },
-    },
+        author: {
+          "@type": "Person",
+          name: "Dipl.-Ing. Majeed Shams",
+          jobTitle: t.seoMeta.authorJobTitle,
+          url: `${SITE_URL}${getLocalizedPath("/founder", language)}`,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "Shams Consult",
+          logo: {
+            "@type": "ImageObject",
+            url: `${SITE_URL}/logo.png`,
+          },
+        },
+      };
+
+      if (post.faqs && post.faqs.length > 0) {
+        return {
+          "@context": "https://schema.org",
+          "@graph": [
+            blogPostingSchema,
+            {
+              "@type": "FAQPage",
+              mainEntity: post.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question[language],
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer[language],
+                },
+              })),
+            },
+          ],
+        };
+      }
+
+      return {
+        "@context": "https://schema.org",
+        ...blogPostingSchema,
+      };
+    })(),
   };
 }
 
 export function getCaseStudySeo(caseStudy: CaseStudy, language: Language = "de"): SeoMetadata {
-  const lang = language === "en" ? "en" : "de";
-  const title = lang === "en" ? `Case Study: ${caseStudy.projectTitle.en} | Shams Consult` : `Fallstudie: ${caseStudy.projectTitle.de} | Shams Consult`;
-  const description = `${caseStudy.subtitle[lang]} — ${caseStudy.rating}/5 stars from ${caseStudy.reviewerName}.`;
-  const canonicalUrl = `${SITE_URL}${lang === "en" ? "/en" : ""}/case-study/${caseStudy.id}`;
+  const t = content[language];
+  const routePath = `/case-study/${caseStudy.id}`;
+  const title = `${t.seoMeta.caseStudyPrefix}: ${caseStudy.projectTitle[language]} | Shams Consult`;
+  const description = `${caseStudy.subtitle[language]} — ${caseStudy.rating}${t.seoMeta.ratingSuffix} ${caseStudy.reviewerName}.`;
+  const canonicalUrl = `${SITE_URL}${getLocalizedPath(routePath, language)}`;
 
   return {
     title,
@@ -262,9 +307,9 @@ export function getCaseStudySeo(caseStudy: CaseStudy, language: Language = "de")
     ogImage: DEFAULT_OG_IMAGE,
     ogType: "article",
     breadcrumbs: [
-      { name: lang === "en" ? "Home" : "Start", item: lang === "en" ? "/en" : "/" },
-      { name: lang === "en" ? "References" : "Referenzen", item: lang === "en" ? "/en/clients" : "/clients" },
-      { name: caseStudy.projectTitle[lang], item: `${lang === "en" ? "/en" : ""}/case-study/${caseStudy.id}` },
+      { name: t.nav.home, item: getLocalizedPath("/", language) },
+      { name: t.routes.clients.breadcrumb, item: getLocalizedPath("/clients", language) },
+      { name: caseStudy.projectTitle[language], item: getLocalizedPath(routePath, language) },
     ],
     alternateLanguages: [
       { lang: "de", href: `${SITE_URL}/case-study/${caseStudy.id}` },
@@ -274,7 +319,7 @@ export function getCaseStudySeo(caseStudy: CaseStudy, language: Language = "de")
     customJsonLd: {
       "@context": "https://schema.org",
       "@type": "Review",
-      name: caseStudy.projectTitle[lang],
+      name: caseStudy.projectTitle[language],
       reviewBody: caseStudy.reviewText,
       reviewRating: {
         "@type": "Rating",
@@ -291,6 +336,134 @@ export function getCaseStudySeo(caseStudy: CaseStudy, language: Language = "de")
         name: "Shams Consult",
         url: SITE_URL,
       },
+    },
+  };
+}
+
+export function getComparisonSeo(
+  topic: ComparisonTopic,
+  language: Language = "de",
+  isHubRoot = false
+): SeoMetadata {
+  const t = content[language];
+  const routePath = isHubRoot ? "/vergleich" : `/vergleich/${topic.slug}`;
+  const localizedRoute = getLocalizedPath(routePath, language);
+  const localizedHub = getLocalizedPath("/vergleich", language);
+  const title = isHubRoot
+    ? t.seoMeta.comparisonsHubTitle
+    : topic.metaTitle[language] ?? topic.metaTitle.de;
+  const description = isHubRoot
+    ? t.seoMeta.comparisonsHubDesc
+    : topic.metaDescription[language] ?? topic.metaDescription.de;
+
+  const breadcrumbs = isHubRoot
+    ? [
+        { name: t.nav.home, item: getLocalizedPath("/", language) },
+        { name: t.seoMeta.comparisonsBreadcrumb, item: localizedHub },
+      ]
+    : [
+        { name: t.nav.home, item: getLocalizedPath("/", language) },
+        { name: t.seoMeta.comparisonsBreadcrumb, item: localizedHub },
+        { name: topic.badge[language] ?? topic.badge.de, item: localizedRoute },
+      ];
+
+  return {
+    title,
+    description,
+    canonicalUrl: `${SITE_URL}${localizedRoute}`,
+    breadcrumbs,
+    alternateLanguages: [
+      { lang: "de", href: `${SITE_URL}${routePath}` },
+      { lang: "en", href: `${SITE_URL}/en${routePath}` },
+      { lang: "x-default", href: `${SITE_URL}${routePath}` },
+    ],
+    ...(topic.faqs && topic.faqs.length > 0
+      ? {
+          customJsonLd: {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: topic.faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question[language] ?? faq.question.de,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: faq.answer[language] ?? faq.answer.de,
+              },
+            })),
+          },
+        }
+      : {}),
+  };
+}
+
+export function getResearchTopicSeo(
+  topic: OpenThesisTopic,
+  language: Language = "de",
+  t: Translations["researchTopicPage"]
+): SeoMetadata {
+  const dict = content[language];
+  const dePath = `/forschung/${topic.slug}`;
+  const enPath = `/en/research/${topic.slug}`;
+  const currentPath = getLocalizedPath(`/research/${topic.slug}`, language);
+  const title = `${topic.title} | ${dict.seoMeta.researchTopicTitleSuffix}`;
+
+  return {
+    title,
+    description: topic.teaser,
+    canonicalUrl: `${SITE_URL}${currentPath}`,
+    breadcrumbs: [
+      { name: dict.nav.home, item: getLocalizedPath("/", language) },
+      { name: dict.routes.research.breadcrumb, item: getLocalizedPath("/research", language) },
+      { name: topic.title, item: currentPath },
+    ],
+    alternateLanguages: [
+      { lang: "de", href: `${SITE_URL}${dePath}` },
+      { lang: "en", href: `${SITE_URL}${enPath}` },
+      { lang: "x-default", href: `${SITE_URL}${dePath}` },
+    ],
+    customJsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ResearchProject",
+          name: topic.title,
+          headline: topic.subtitle,
+          description: topic.teaser,
+          url: `${SITE_URL}${currentPath}`,
+          funder: {
+            "@type": "EducationalOrganization",
+            name: "Frankfurt University of Applied Sciences",
+            alternateName: "Frankfurt UAS",
+            department: "Fachbereich 1: Architektur, Bauingenieurwesen, Geomatik",
+          },
+          provider: {
+            "@type": "ProfessionalService",
+            name: "Shams Consult — Architektur & Stadtplanung",
+            url: SITE_URL,
+            founder: {
+              "@type": "Person",
+              name: "Dipl.-Ing. (FH) Majeed Shams M.Eng.",
+              jobTitle: "Architekt, Stadtplaner & Dozent",
+            },
+          },
+          educationalCredentialAwarded: topic.degrees,
+          about: topic.disciplines.map((d) => ({
+            "@type": "Thing",
+            name: d,
+          })),
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: t.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        },
+      ],
     },
   };
 }

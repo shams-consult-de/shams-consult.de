@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { RegionalLandingPageData } from "../data/regionalLandingPages";
 import { Language, Translations } from "../lib/i18n";
+import { getLocalizedPath } from "../lib/i18nRouting";
 
 interface RegionalLandingPageProps {
   data: RegionalLandingPageData;
@@ -303,7 +304,7 @@ export function RegionalLandingPage({
                 const isSelected = activeDistrict?.id === district.id;
                 const dName = district.name[language] ?? district.name.de;
                 const districtUrl = district.path
-                  ? (language === "en" ? `/en${district.path}` : district.path)
+                  ? getLocalizedPath(district.path, language)
                   : "#";
                 return (
                   <a
@@ -713,6 +714,8 @@ export function RegionalLandingPage({
                 const isOpen = openFaqIndex === idx;
                 const questionText = faq.question[language] ?? faq.question.de;
                 const answerText = faq.answer[language] ?? faq.answer.de;
+                const panelId = `regional-faq-panel-${idx}`;
+                const buttonId = `regional-faq-trigger-${idx}`;
 
                 return (
                   <div
@@ -724,9 +727,11 @@ export function RegionalLandingPage({
                     }`}
                   >
                     <button
+                      id={buttonId}
                       type="button"
                       onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                       aria-expanded={isOpen}
+                      aria-controls={panelId}
                       className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer min-h-[52px]"
                     >
                       <span className="text-sm sm:text-base font-bold text-zinc-950 tracking-tight leading-snug">
@@ -744,11 +749,21 @@ export function RegionalLandingPage({
                       </span>
                     </button>
 
-                    {isOpen && (
-                      <div className="px-5 pb-6 sm:px-6 sm:pb-7 text-xs sm:text-sm text-zinc-700 font-light leading-relaxed border-t border-zinc-100 pt-4">
-                        <p>{answerText}</p>
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      aria-hidden={!isOpen}
+                      className={`grid transition-[grid-template-rows] duration-200 ease-out ${
+                        isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-5 pb-6 sm:px-6 sm:pb-7 text-xs sm:text-sm text-zinc-700 font-light leading-relaxed border-t border-zinc-100 pt-4">
+                          <p>{answerText}</p>
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Language, Translations } from "../lib/i18n";
+import { content, Language, Translations } from "../lib/i18n";
 import { thesesAndResearch, ThesisItem } from "../lib/theses";
 import { FrankfurtUasLogo } from "./FrankfurtUasLogo";
 import { Icon } from "./icon";
@@ -22,7 +22,7 @@ export function ResearchPage({
   onBookConsultation,
   onNavigateTopic,
 }: ResearchPageProps) {
-  const isDe = language === "de";
+  const researchExtra = content[language].researchExtra;
   const openTopics = openThesesData[language] || openThesesData.de;
   const [selectedType, setSelectedType] = useState<FilterType>("all");
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
@@ -340,13 +340,7 @@ export function ResearchPage({
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                     <div>
                       <strong className="font-semibold text-zinc-900">
-                        {isPublication
-                          ? isDe
-                            ? "Autor:"
-                            : "Author:"
-                          : isDe
-                          ? "Absolvent / Verfasser:"
-                          : "Author / Graduate:"}
+                        {isPublication ? researchExtra.authorLabel : researchExtra.graduateLabel}
                       </strong>{" "}
                       {item.author}
                     </div>
