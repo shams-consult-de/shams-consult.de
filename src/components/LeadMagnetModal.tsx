@@ -38,6 +38,23 @@ export function LeadMagnetModal({
     }
   }, [isControlled, controlledOnClose]);
 
+  // Direct link from social posts: any page with ?broschuere (or #broschuere) opens the modal at once.
+  // Example: https://shams-consult.de/bautraeger-investoren?broschuere&utm_source=linkedin
+  useEffect(() => {
+    if (isControlled) return;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const wantsBrochure =
+        params.has("broschuere") || params.has("brochure") || /^#(broschuere|brochure)$/i.test(window.location.hash);
+      if (wantsBrochure) {
+        setInternalIsOpen(true);
+        localStorage.setItem("shams_brochure_modal_shown", "true");
+      }
+    } catch {
+      // Safe fallback if URL or localStorage is unavailable
+    }
+  }, [isControlled]);
+
   // Timed reveal after 12 seconds for first-time visitors (if uncontrolled)
   useEffect(() => {
     if (isControlled) return;
