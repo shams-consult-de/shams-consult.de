@@ -25,7 +25,7 @@ export function ClientsMovingSection({
   const loopedPartners = [...partnersData, ...partnersData, ...partnersData];
 
   return (
-    <section className="py-10 sm:py-12 bg-[#F8F9FA] text-zinc-900 border-b border-zinc-200 overflow-hidden">
+    <section className="py-16 sm:py-20 bg-[#F8F9FA] text-zinc-900 border-b border-zinc-200 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-6">
         <div className="flex items-center justify-between">
           <div>

@@ -25,7 +25,7 @@ export function MetricsBar({ t }: MetricsBarProps) {
   ];
 
   return (
-    <section className="bg-[#0f1012] text-white py-8 sm:py-10 lg:py-12 border-b border-white/10">
+    <section className="bg-[#0f1012] text-white py-12 sm:py-14 lg:py-16 border-b border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 lg:gap-0 sm:divide-x sm:divide-white/10">
           {metrics.map((m, idx) => (

@@ -11,7 +11,7 @@ interface VideoSectionProps {
 
 export function VideoSection({ t, onBookConsultation }: VideoSectionProps) {
   return (
-    <section id="video-guide" className="py-14 sm:py-20 bg-[#0B0C10] text-white border-b border-white/10 relative overflow-hidden">
+    <section id="video-guide" className="py-20 sm:py-24 lg:py-28 bg-[#0B0C10] text-white border-b border-white/10 relative overflow-hidden">
       {/* Subtle ambient architectural grid & glow */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(220,38,38,0.12),rgba(255,255,255,0))] pointer-events-none" />
 

@@ -7,7 +7,7 @@ interface AkhRegistrationSectionProps {
 
 export function AkhRegistrationSection({ t }: AkhRegistrationSectionProps) {
   return (
-    <section className="py-7 lg:py-9 bg-[#FFFFFF] text-zinc-900 border-b border-zinc-200 relative overflow-hidden">
+    <section className="py-12 lg:py-16 bg-[#FFFFFF] text-zinc-900 border-b border-zinc-200 relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="p-5 sm:p-7 rounded-2xl bg-zinc-50 border border-zinc-200/90 hover:border-zinc-300 transition-all duration-300 shadow-xs hover:shadow-md flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-7 group">
           

@@ -24,7 +24,7 @@ export function TeamSection({ t, onNavigateAbout }: TeamSectionProps) {
   ];
 
   return (
-    <section className="py-7 lg:py-9 bg-[#F8F9FA] text-zinc-900 border-b border-zinc-200 relative overflow-hidden">
+    <section className="py-14 lg:py-20 bg-[#F8F9FA] text-zinc-900 border-b border-zinc-200 relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="p-5 sm:p-7 rounded-2xl bg-white border border-zinc-200/90 hover:border-zinc-300 transition-all duration-300 shadow-xs hover:shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 group">
           

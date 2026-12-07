@@ -24,7 +24,7 @@ export function ResearchSection({
   };
 
   return (
-    <section id="research" className="py-12 lg:py-16 bg-[#090A0C] text-white border-b border-white/10 relative overflow-hidden">
+    <section id="research" className="py-20 lg:py-24 bg-[#090A0C] text-white border-b border-white/10 relative overflow-hidden">
       {/* Subtle Ambient Glows */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-[#008dc7]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-[#DC2626]/10 rounded-full blur-3xl pointer-events-none" />

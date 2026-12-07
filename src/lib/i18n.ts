@@ -973,14 +973,14 @@ export const content: Record<Language, Translations> = {
       aboutOffice: "Über das Büro",
     },
     hero: {
-      eyebrow: "Architekturbüro für Architektur, Stadtplanung & Projektentwicklung",
+      eyebrow: "Architektur · Stadtplanung · Projektentwicklung",
       titlePart1: "Die Beziehungen, die wir aufbauen, sind genauso wichtig",
       titleHighlight: "wie die Gebäude, die wir entwerfen.",
       subtitle:
-        "Architektur, Stadtplanung und Projektentwicklung für öffentliche Auftraggeber, Investoren und private Bauherren in Frankfurt am Main, Rödermark & Rhein-Main.",
+        "Für öffentliche Auftraggeber, Investoren & private Bauherren im Rhein-Main-Gebiet.",
       definitionLabel: "Kurzprofil · AKH Hessen Nr. 21886",
       definitionText:
-        "Shams Consult ist ein staatlich eingetragenes Architekturbüro und Stadtplanungsbüro (AKH Hessen Nr. 21886) in Frankfurt am Main und Rödermark. Dipl.-Ing. Majeed Shams betreut private Bauherren, Investoren und Kommunen im Rhein-Main-Gebiet über alle HOAI-Leistungsphasen 1–9 — inklusive Bauantrag nach HBO, DIN 276 Kostenkontrolle und QNG-Nachhaltigkeitszertifizierung (KfW 297/298).",
+        "Staatlich eingetragenes Architekturbüro in Frankfurt & Rödermark — HOAI 1–9, Bauantrag (HBO), DIN 276 Kostenkontrolle & QNG.",
       definitionFacts: [
         { label: "Kammer", value: "AKH #21886" },
         { label: "Leistung", value: "HOAI 1–9" },
@@ -1021,14 +1021,14 @@ export const content: Record<Language, Translations> = {
       badge: "AKH HESSEN · KDÖR",
       title: "Eingetragener Architekt & Stadtplaner (AKH Hessen · KdöR)",
       description:
-        "Staatlich geschützte Berufsbezeichnung mit uneingeschränkter Bauvorlageberechtigung in allen Bundesländern · Gesetzlich vollumfänglich berufshaftpflichtversichert (§ 16 HASG).",
+        "Uneingeschränkte Bauvorlageberechtigung bundesweit · Gesetzlich berufshaftpflichtversichert (§ 16 HASG).",
       statutoryNotice: "Eingetragenes Mitglied der Architekten- und Stadtplanerkammer Hessen (AKH Nr. 21886).",
     },
     clients: {
       badge: "Ausgewählte Kunden & Partner",
       heading: "Vertrauen aus Wirtschaft, Kommunen & Wissenschaft.",
       subtitle:
-        "Ausgewählte institutionelle Auftraggeber, Projektentwickler und Partner, mit denen wir gemeinsam anspruchsvolle Bau- und Planungsprojekte realisieren.",
+        "Institutionelle Auftraggeber, Projektentwickler und Kommunen im gemeinsamen Projekteinsatz.",
       viewAll: "Alle Kunden ansehen",
       backToHome: "Zurück zur Startseite",
       pageTag: "Kunden & Partner",
@@ -1053,7 +1053,7 @@ export const content: Record<Language, Translations> = {
       siteVisitsBadge: "VOR-ORT-PRÄSENZ & PARTNERSCHAFT",
       siteVisitsTitle: "Persönliche Bauherrenberatung & Bestandsaufnahmen vor Ort",
       siteVisitsSubtitle:
-        "Architektur entsteht nicht nur am Schreibtisch. Dipl.-Ing. Majeed Shams begleitet Bauherren persönlich vor Ort – von der millimetergenauen Bestandsaufnahme bis zur fundierten baurechtlichen Erstberatung.",
+        "Persönliche Vor-Ort-Beratung und millimetergenaue Bestandsaufnahme durch Dipl.-Ing. Majeed Shams.",
       siteVisit1Title: "Persönliche Beratung & Vertrauensaufbau",
       siteVisit1Desc:
         "Direkter Dialog auf Augenhöhe: Verständnis für individuelle Bauwünsche, Kostenrahmen und baurechtliche Spielräume.",
@@ -1082,7 +1082,7 @@ export const content: Record<Language, Translations> = {
         },
         {
           title: "Baurecht & Nutzungsänderung",
-          desc: "Rechtssichere Bauanträge, Nutzungsänderungen (Gewerbe zu Wohnen) und bauordnungsrechtliche Due Diligence nach HBO.",
+          desc: "Rechtssichere Bauanträge, Nutzungsänderungen und Due Diligence nach HBO.",
         },
       ],
     },
@@ -1090,7 +1090,7 @@ export const content: Record<Language, Translations> = {
       badge: "HOAI-Leistungsphasen 1–9",
       titlePart1: "Strukturierte Planung nach",
       titlePart2: "HOAI-Leistungsphasen.",
-      subtitle: "Vom ersten Konzept bis zur schlüsselfertigen Übergabe — planungssicher nach amtlicher Honorarordnung für Architekten.",
+      subtitle: "Vom ersten Konzept bis zur schlüsselfertigen Übergabe nach amtlicher HOAI.",
       steps: [
         { num: "01", name: "Grundlagenermittlung", desc: "Bedarfsanalyse, Standortprüfung & HOAI-Zieldefinition", norm: "HOAI § 34" },
         { num: "02", name: "Vorplanung", desc: "Erste Entwurfsskizzen, Machbarkeit & Kostenschätzung (DIN 276)", norm: "DIN 276" },
@@ -1107,7 +1107,7 @@ export const content: Record<Language, Translations> = {
       badge: "Video-Leitfaden · Baurecht & Genehmigung",
       title: "Ist Ihr Bauvorhaben überhaupt genehmigungsfähig?",
       subtitle: "Praxiswissen direkt vom Architekten & Stadtplaner",
-      description: "Erfahren Sie von Dipl.-Ing. Majeed Shams, wie Sie bereits vor Grundstückskauf oder Bauantrag baurechtliche Risiken ausschließen und die Genehmigungsfähigkeit nach § 34 BauGB oder Bebauungsplan sichern.",
+      description: "Wie Sie vor Grundstückskauf oder Bauantrag baurechtliche Risiken nach § 34 BauGB oder Bebauungsplan frühzeitig klären.",
       takeaways: [
         "Baurechtliche Vorprüfung (§ 34 BauGB / Bebauungsplan)",
         "Vorbescheid & Risikominimierung vor dem Grundstückskauf",
@@ -1208,7 +1208,7 @@ export const content: Record<Language, Translations> = {
     research: {
       badge: "WISSENSCHAFT & FORSCHUNG",
       title: "Forschung, Lehre & Wissenschaft",
-      subtitle: "Akademischer Lehrauftrag an der Frankfurt University of Applied Sciences (Frankfurt UAS) am Fachbereich 1.",
+      subtitle: "Lehrauftrag an der Frankfurt University of Applied Sciences (Fachbereich 1).",
       academicRole: "Dozent & Wissenschaftlicher Betreuer",
       institution: "Frankfurt University of Applied Sciences",
       viewTheses: "Forschungsarbeiten & Abschlussarbeiten einsehen →",
@@ -2303,14 +2303,14 @@ export const content: Record<Language, Translations> = {
       aboutOffice: "About the Practice",
     },
     hero: {
-      eyebrow: "Architectural Practice for Architecture, Urban Planning & Project Development",
+      eyebrow: "Architecture · Urban Planning · Project Development",
       titlePart1: "The relationships we build are just as important",
       titleHighlight: "as the buildings we design.",
       subtitle:
-        "Architecture, urban planning, and project development for public authorities, investors, and private clients in Frankfurt am Main, Rödermark, and Rhine-Main.",
+        "For public authorities, investors & private clients across the Rhine-Main region.",
       definitionLabel: "Practice Profile · AKH Hesse No. 21886",
       definitionText:
-        "Shams Consult is a state-registered architecture and urban planning practice (AKH Hesse No. 21886) based in Frankfurt am Main and Rödermark. Dipl.-Ing. Majeed Shams guides private owners, investors, and municipalities across the Rhine-Main region through all HOAI Phases 1–9—including HBO building permits, DIN 276 cost control, and QNG sustainability certification (KfW 297/298).",
+        "State-registered architectural practice in Frankfurt & Rödermark — HOAI Phases 1–9, HBO permits, DIN 276 cost control & QNG.",
       definitionFacts: [
         { label: "Chamber", value: "AKH #21886" },
         { label: "Scope", value: "HOAI 1–9" },
@@ -2351,14 +2351,14 @@ export const content: Record<Language, Translations> = {
       badge: "AKH HESSEN · PUBLIC LAW BODY",
       title: "Registered German Architect & Urban Planner (AKH Hessen)",
       description:
-        "Protected statutory title under German law with full building permit authority across all federal states · Fully insured under statutory professional indemnity (§ 16 HASG).",
+        "Full building permit authority nationwide · Statutory professional indemnity insurance (§ 16 HASG).",
       statutoryNotice: "Officially registered member of the Hessian Chamber of Architects and Urban Planners (AKH #21886).",
     },
     clients: {
       badge: "Selected Clients & Partners",
       heading: "Trusted by Industry Leaders, Municipalities & Academia.",
       subtitle:
-        "Selected institutional clients, developers, and partners with whom we deliver high-standard architectural and urban planning projects.",
+        "Institutional clients, developers, and municipalities we partner with on complex projects.",
       viewAll: "View All Clients",
       backToHome: "Back to Home",
       pageTag: "Clients & Partners",
@@ -2383,7 +2383,7 @@ export const content: Record<Language, Translations> = {
       siteVisitsBadge: "ON-SITE COMMITMENT & PARTNERSHIP",
       siteVisitsTitle: "Hands-On Client Consultation & Technical Building Surveys",
       siteVisitsSubtitle:
-        "Architecture is not crafted solely behind desks. Dipl.-Ing. Majeed Shams personally attends to clients on site—from millimeter-precise building surveys to strategic zoning consultations.",
+        "Hands-on site consultations and precise building surveys led personally by Dipl.-Ing. Majeed Shams.",
       siteVisit1Title: "Personal Client Dialogue & Trust",
       siteVisit1Desc:
         "Direct eye-level collaboration: in-depth understanding of your building ambitions, budget parameters, and statutory options.",
@@ -2412,7 +2412,7 @@ export const content: Record<Language, Translations> = {
         },
         {
           title: "Permits, Zoning & Change of Use",
-          desc: "Code-compliant building applications, statutory change of use (commercial to residential), and architectural due diligence.",
+          desc: "Code-compliant building permits, change of use, and architectural due diligence.",
         },
       ],
     },
@@ -2420,7 +2420,7 @@ export const content: Record<Language, Translations> = {
       badge: "HOAI Service Phases 1–9",
       titlePart1: "Structured delivery through the",
       titlePart2: "9 HOAI phases.",
-      subtitle: "From initial concept to turnkey handover — legally secure according to the official German fee schedule for architects.",
+      subtitle: "From initial concept to turnkey handover under Germany's official HOAI standard.",
       steps: [
         { num: "01", name: "Inception & Briefing", desc: "Requirements analysis, site assessment & project definition", norm: "HOAI § 34" },
         { num: "02", name: "Preliminary Design", desc: "Concept sketches, statutory feasibility & initial cost estimate", norm: "DIN 276" },
@@ -2437,7 +2437,7 @@ export const content: Record<Language, Translations> = {
       badge: "Video Guide · Planning Law & Approvals",
       title: "Is your construction project eligible for planning approval?",
       subtitle: "Practical insights directly from the architect & urban planner",
-      description: "Learn from Dipl.-Ing. Majeed Shams how to evaluate building permit eligibility under German planning law (§ 34 BauGB, local zoning plans) and eliminate costly approval risks early.",
+      description: "How to evaluate permit eligibility under § 34 BauGB or local zoning plans before buying land or filing.",
       takeaways: [
         "Preliminary zoning & building law assessment (§ 34 BauGB / B-Plan)",
         "Preliminary permit enquiry (Vorbescheid) before land purchase",
@@ -2538,7 +2538,7 @@ export const content: Record<Language, Translations> = {
     research: {
       badge: "ACADEMIA & RESEARCH",
       title: "Research, Teaching & Academia",
-      subtitle: "Official academic lectureship at Frankfurt University of Applied Sciences (Frankfurt UAS) in Architecture & Urban Planning.",
+      subtitle: "Official lectureship at Frankfurt University of Applied Sciences (Faculty 1).",
       academicRole: "Academic Lecturer & Thesis Supervisor",
       institution: "Frankfurt University of Applied Sciences",
       viewTheses: "View Research Papers & Supervised Theses →",

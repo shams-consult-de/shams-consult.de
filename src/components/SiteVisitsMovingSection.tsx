@@ -28,7 +28,7 @@ export function SiteVisitsMovingSection({
   const loopedItems = [...t.items, ...t.items, ...t.items];
 
   return (
-    <section className="py-12 sm:py-16 bg-[#F8F9FA] text-zinc-900 border-b border-zinc-200 overflow-hidden relative">
+    <section className="py-16 sm:py-24 bg-[#F8F9FA] text-zinc-900 border-b border-zinc-200 overflow-hidden relative">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>

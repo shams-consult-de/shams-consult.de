@@ -6,7 +6,7 @@ interface VobSectionProps {
 
 export function VobSection({ t }: VobSectionProps) {
   return (
-    <section className="py-10 bg-[#0F1014] text-white border-b border-white/10 relative overflow-hidden">
+    <section className="py-14 lg:py-18 bg-[#0F1014] text-white border-b border-white/10 relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="p-6 sm:p-8 rounded-2xl bg-[#14161C] border border-white/10 hover:border-white/20 transition-all duration-300 shadow-xl space-y-6">
           {/* Header Strip with German Flag */}
