@@ -615,6 +615,8 @@ export interface Translations {
       siteSupervision: string;
       conceptualDesign: string;
       visualization: string;
+      projectArchitect: string;
+      itSystems: string;
     };
     teamCredentials: {
       majeed: string;
@@ -622,6 +624,8 @@ export interface Translations {
       samuel: string;
       ronak: string;
       farhad: string;
+      dewi: string;
+      kabeer: string;
     };
     statYearsExperience: string;
     statBuiltProjects: string;
@@ -1789,6 +1793,8 @@ export const content: Record<Language, Translations> = {
         siteSupervision: "Bauleitung & Projektsteuerung",
         conceptualDesign: "Architektur & Konzeptentwurf",
         visualization: "3D-Visualisierung & Modellierung",
+        projectArchitect: "Projektarchitektin",
+        itSystems: "IT & Digitale Systeme",
       },
       teamCredentials: {
         majeed: "Mitglied AKH Nr. 21886 · HsKA Diplom m. Auszeichnung 2008 · HfT Stuttgart M.Eng. 2011 · Dozent Frankfurt UAS",
@@ -1796,6 +1802,8 @@ export const content: Record<Language, Translations> = {
         samuel: "Bachelor of Engineering · Bauingenieurwesen Hochschule Darmstadt",
         ronak: "Master of Arts in Architecture · Staatliche Hochschule für Bildende Künste (Städelschule) Frankfurt am Main",
         farhad: "Bachelor of Architecture · Spezialist für digitale Gebäudemodelle, Renderings & BIM",
+        dewi: "Master of Engineering Architektur · Hochschule Darmstadt",
+        kabeer: "Bachelor in IT · Mumbai University",
       },
       statYearsExperience: "Jahre Büroerfahrung",
       statBuiltProjects: "Realisierte Projekte",
@@ -3119,6 +3127,8 @@ export const content: Record<Language, Translations> = {
         siteSupervision: "Site Supervision & Project Management",
         conceptualDesign: "Architecture & Conceptual Design",
         visualization: "3D Visualization & Computational Modeling",
+        projectArchitect: "Project Architect",
+        itSystems: "IT & Digital Systems",
       },
       teamCredentials: {
         majeed: "Chamber Member AKH #21886 · HsKA with Honors 2008 · HfT Stuttgart M.Eng. 2011 · Lecturer Frankfurt UAS",
@@ -3126,6 +3136,8 @@ export const content: Record<Language, Translations> = {
         samuel: "Bachelor of Engineering · Civil Engineering Darmstadt University of Applied Sciences",
         ronak: "Master of Arts in Architecture · Staedelschule Frankfurt am Main",
         farhad: "Bachelor of Architecture · Specialist for Digital Building Models, Renderings & BIM",
+        dewi: "Master of Engineering Architecture · Darmstadt University of Applied Sciences",
+        kabeer: "Bachelor in IT · Mumbai University",
       },
       statYearsExperience: "Years Experience",
       statBuiltProjects: "Built Projects",

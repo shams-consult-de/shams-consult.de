@@ -136,6 +136,48 @@ export const teamMembers: TeamMember[] = [
       ],
     },
   },
+  {
+    name: "Fr. A. Dewi (M.Eng.) Architektur",
+    role: {
+      de: "Projektarchitektin",
+      en: "Project Architect",
+    },
+    image: "/images/team/A-Dewi.jpg",
+    highlightBadge: {
+      de: "Projektarchitektur",
+      en: "Project Architecture",
+    },
+    lines: {
+      de: [
+        "Master of Engineering Architektur — Hochschule Darmstadt",
+        "Projektarchitektin",
+      ],
+      en: [
+        "Master of Engineering Architecture — Darmstadt University of Applied Sciences",
+        "Project Architect",
+      ],
+    },
+  },
+  {
+    name: "Kabeer Shah",
+    role: {
+      de: "IT & Digitale Systeme",
+      en: "IT & Digital Systems",
+    },
+    image: "/images/team/Kabeer-Shah.jpg",
+    highlightBadge: {
+      de: "IT & Digital",
+      en: "IT & Digital",
+    },
+    lines: {
+      de: [
+        "Bachelor in IT — Mumbai University",
+      ],
+      en: [
+        "Bachelor in IT — Mumbai University",
+      ],
+    },
+  },
 ];
 
 export const networkStats = {

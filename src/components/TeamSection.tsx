@@ -16,11 +16,13 @@ export function TeamSection({ t, onNavigateAbout }: TeamSectionProps) {
   };
 
   const teamAvatars = [
-    { name: "Dipl.-Ing. Majeed Shams", img: "/images/team/Majeed-Shams.jpg" },
+    { name: "Dipl.-Ing. Majeed Shams", img: "/images/team/Majeed-Shams.jpg", grayscale: true },
     { name: "Hatice Erol Yeniyapan", img: "/images/team/Hatice-Erol-Yeniyapan.jpg" },
     { name: "Samuel Allaw", img: "/images/team/Samuel-Allaw.png" },
     { name: "Ronak Namdari", img: "/images/team/Ronak-Namdari.png" },
     { name: "Farhad Minaei", img: "/images/team/Farhad-Minaei.png" },
+    { name: "Fr. A. Dewi (M.Eng.) Architektur", img: "/images/team/A-Dewi.jpg" },
+    { name: "Kabeer Shah", img: "/images/team/Kabeer-Shah.jpg", grayscale: true },
   ];
 
   return (
@@ -41,7 +43,7 @@ export function TeamSection({ t, onNavigateAbout }: TeamSectionProps) {
                   <img
                     src={member.img}
                     alt={member.name}
-                    className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-white ring-1 ring-zinc-200 shadow-xs transform hover:scale-110 hover:z-20 transition-transform duration-200"
+                    className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-white ring-1 ring-zinc-200 shadow-xs transform hover:scale-110 hover:z-20 transition-transform duration-200 ${member.grayscale ? "grayscale" : ""}`}
                     loading="lazy"
                   />
                 </div>

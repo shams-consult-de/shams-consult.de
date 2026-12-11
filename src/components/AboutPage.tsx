@@ -30,6 +30,7 @@ export function AboutPage({
       role: extra.teamRoles.principal,
       image: "/images/team/Majeed-Shams.jpg",
       credentials: extra.teamCredentials.majeed,
+      grayscale: true,
     },
     {
       name: "Hatice Erol Yeniyapan (Dipl.-Ing. FH, M.A.)",
@@ -54,6 +55,19 @@ export function AboutPage({
       role: extra.teamRoles.visualization,
       image: "/images/team/Farhad-Minaei.png",
       credentials: extra.teamCredentials.farhad,
+    },
+    {
+      name: "Fr. A. Dewi (M.Eng.) Architektur",
+      role: extra.teamRoles.projectArchitect,
+      image: "/images/team/A-Dewi.jpg",
+      credentials: extra.teamCredentials.dewi,
+    },
+    {
+      name: "Kabeer Shah",
+      role: extra.teamRoles.itSystems,
+      image: "/images/team/Kabeer-Shah.jpg",
+      credentials: extra.teamCredentials.kabeer,
+      grayscale: true,
     },
   ];
 
@@ -261,7 +275,7 @@ export function AboutPage({
                   <img
                     src={member.image}
                     alt={member.name}
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    className={`w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ${member.grayscale ? "grayscale" : ""}`}
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
