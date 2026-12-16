@@ -161,13 +161,13 @@ export const teamMembers: TeamMember[] = [
   {
     name: "Kabeer Shah",
     role: {
-      de: "IT & Digitale Systeme",
-      en: "IT & Digital Systems",
+      de: "Marketing & Technologie",
+      en: "Marketing & Technology",
     },
     image: "/images/team/Kabeer-Shah.jpg",
     highlightBadge: {
-      de: "IT & Digital",
-      en: "IT & Digital",
+      de: "Marketing & Tech",
+      en: "Marketing & Tech",
     },
     lines: {
       de: [

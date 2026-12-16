@@ -1794,7 +1794,7 @@ export const content: Record<Language, Translations> = {
         conceptualDesign: "Architektur & Konzeptentwurf",
         visualization: "3D-Visualisierung & Modellierung",
         projectArchitect: "Projektarchitektin",
-        itSystems: "IT & Digitale Systeme",
+        itSystems: "Marketing & Technologie",
       },
       teamCredentials: {
         majeed: "Mitglied AKH Nr. 21886 · HsKA Diplom m. Auszeichnung 2008 · HfT Stuttgart M.Eng. 2011 · Dozent Frankfurt UAS",
@@ -3128,7 +3128,7 @@ export const content: Record<Language, Translations> = {
         conceptualDesign: "Architecture & Conceptual Design",
         visualization: "3D Visualization & Computational Modeling",
         projectArchitect: "Project Architect",
-        itSystems: "IT & Digital Systems",
+        itSystems: "Marketing & Technology",
       },
       teamCredentials: {
         majeed: "Chamber Member AKH #21886 · HsKA with Honors 2008 · HfT Stuttgart M.Eng. 2011 · Lecturer Frankfurt UAS",
