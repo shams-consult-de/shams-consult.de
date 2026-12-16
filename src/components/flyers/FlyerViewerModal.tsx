@@ -45,7 +45,7 @@ export function FlyerViewerModal({
     window.addEventListener("keydown", handleKeyDown);
 
     // If autoPrint requested, trigger print after rendering settles
-    let timer: NodeJS.Timeout | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     if (autoPrint) {
       timer = setTimeout(() => {
         window.print();

@@ -390,6 +390,30 @@ export function ResearchPage({
                       </a>
                     )}
                   </div>
+
+                {/* PDF Vorschau: Deckblatt / Kurzfassung / Inhaltsverzeichnis */}
+                {item.previewImageUrl && item.pdfDownloadUrl && (
+                  <div className="pt-2 space-y-2.5">
+                    <a
+                      href={item.pdfDownloadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={t.downloadPdf}
+                      className="group block rounded-xl border border-zinc-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#DC2626]/40 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#DC2626]/30"
+                    >
+                      <img
+                        src={item.previewImageUrl}
+                        alt={`Deckblatt: ${item.title}`}
+                        loading="lazy"
+                        className="w-full h-auto rounded-[11px]"
+                      />
+                    </a>
+                    <div className="flex items-center gap-2 text-xs text-zinc-600">
+                      <Icon name="file-pdf" className="text-sm text-[#DC2626]" />
+                      <span>{t.previewCaption}</span>
+                    </div>
+                  </div>
+                )}
               </article>
             );
           })}

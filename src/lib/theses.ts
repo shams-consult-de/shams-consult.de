@@ -12,6 +12,7 @@ export interface ThesisItem {
   topics: string[];
   pdfDownloadUrl?: string;
   pdfFileName?: string;
+  previewImageUrl?: string;
 }
 
 export const thesesAndResearch: ThesisItem[] = [
@@ -61,6 +62,9 @@ export const thesesAndResearch: ThesisItem[] = [
     keyTakeaway:
       "Vorausschauende Ausschreibung und dynamische Pufferplanung sichern Investoren vor unkontrollierten Nachträgen.",
     topics: ["Baukostenmanagement", "Mehrfamilienhaus", "Materialpreis-Controlling", "Dreieich"],
+    pdfDownloadUrl: "/documents/theses/Shams-Consult_Abschlussarbeit_baukostenmanagement_Titel-Kurzfassung-Inhalt.pdf",
+    pdfFileName: "Shams-Consult_Abschlussarbeit_baukostenmanagement_Titel-Kurzfassung-Inhalt.pdf",
+    previewImageUrl: "/documents/theses/Shams-Consult_Abschlussarbeit_baukostenmanagement_Vorschau.jpg",
   },
   {
     id: "kernsanierung-gegenueberstellung",
@@ -76,6 +80,9 @@ export const thesesAndResearch: ThesisItem[] = [
     keyTakeaway:
       "Klare Kennzahlen für private und gewerbliche Bestandshalter bei energetischer Sanierung.",
     topics: ["Kernsanieurng", "Baukostenvergleich", "Effizienzhaus", "Bestandsumbau"],
+    pdfDownloadUrl: "/documents/theses/Shams-Consult_Abschlussarbeit_kernsanierung-gegenueberstellung_Titel-Kurzfassung-Inhalt.pdf",
+    pdfFileName: "Shams-Consult_Abschlussarbeit_kernsanierung-gegenueberstellung_Titel-Kurzfassung-Inhalt.pdf",
+    previewImageUrl: "/documents/theses/Shams-Consult_Abschlussarbeit_kernsanierung-gegenueberstellung_Vorschau.jpg",
   },
   {
     id: "bausubstanz-sanierung-vs-abriss",
@@ -91,6 +98,9 @@ export const thesesAndResearch: ThesisItem[] = [
     keyTakeaway:
       "Verhindert Fehlinvestitionen durch neutrale Bausubstanz- und Restwertanalyse.",
     topics: ["Sanierung vs. Abriss", "Bausubstanzanalyse", "Zweifamilienhaus", "Rödermark"],
+    pdfDownloadUrl: "/documents/theses/Shams-Consult_Abschlussarbeit_bausubstanz-sanierung-vs-abriss_Titel-Inhalt.pdf",
+    pdfFileName: "Shams-Consult_Abschlussarbeit_bausubstanz-sanierung-vs-abriss_Titel-Inhalt.pdf",
+    previewImageUrl: "/documents/theses/Shams-Consult_Abschlussarbeit_bausubstanz-sanierung-vs-abriss_Vorschau.jpg",
   },
   {
     id: "master-elsdorf",
@@ -121,5 +131,8 @@ export const thesesAndResearch: ThesisItem[] = [
     keyTakeaway:
       "Ganzheitliche kommunale Beratung für Städte und Gemeinden im Rhein-Main-Gebiet.",
     topics: ["Stadtentwicklung", "Innenentwicklung", "Denkmalschutz", "Dieburg"],
+    pdfDownloadUrl: "/documents/theses/Shams-Consult_Abschlussarbeit_master-stadtentwicklung-dieburg_Titel-Kurzfassung-Inhalt.pdf",
+    pdfFileName: "Shams-Consult_Abschlussarbeit_master-stadtentwicklung-dieburg_Titel-Kurzfassung-Inhalt.pdf",
+    previewImageUrl: "/documents/theses/Shams-Consult_Abschlussarbeit_master-stadtentwicklung-dieburg_Vorschau.jpg",
   },
 ];

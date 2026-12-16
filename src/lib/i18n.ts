@@ -212,6 +212,7 @@ export interface Translations {
     topicsLabel: string;
     academicFocus: string;
     downloadPdf: string;
+    previewCaption: string;
     ctaTitle: string;
     ctaSubtitle: string;
     ctaButton: string;
@@ -1232,6 +1233,7 @@ export const content: Record<Language, Translations> = {
       topicsLabel: "Themen:",
       academicFocus: "Akademischer Schwerpunkt:",
       downloadPdf: "PDF ansehen / herunterladen",
+      previewCaption: "Deckblatt, Kurzfassung & Inhaltsverzeichnis (PDF)",
       ctaTitle: "Interesse an einer wissenschaftlichen Kooperation?",
       ctaSubtitle: "Wir vergeben praxisnahe Forschungsthemen und begleiten anspruchsvolle Abschlussarbeiten in Kooperation mit der Frankfurt UAS.",
       ctaButton: "Kontakt für Forschungskooperationen →",
@@ -2566,6 +2568,7 @@ export const content: Record<Language, Translations> = {
       topicsLabel: "Topics:",
       academicFocus: "Academic Focus:",
       downloadPdf: "View / Download PDF",
+      previewCaption: "Cover page, abstract & table of contents (PDF)",
       ctaTitle: "Interested in Academic Research Cooperation?",
       ctaSubtitle: "We supervise practical research topics and thesis projects in partnership with Frankfurt UAS.",
       ctaButton: "Contact for Research Cooperation →",
