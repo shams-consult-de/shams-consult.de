@@ -399,7 +399,7 @@ export function ResearchPage({
                       target="_blank"
                       rel="noopener noreferrer"
                       title={t.downloadPdf}
-                      className="group block rounded-xl border border-zinc-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#DC2626]/40 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#DC2626]/30"
+                      className="group block w-full sm:max-w-sm rounded-xl border border-zinc-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#DC2626]/40 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#DC2626]/30"
                     >
                       <img
                         src={item.previewImageUrl}
