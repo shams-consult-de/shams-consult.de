@@ -62,9 +62,6 @@ export const thesesAndResearch: ThesisItem[] = [
     keyTakeaway:
       "Vorausschauende Ausschreibung und dynamische Pufferplanung sichern Investoren vor unkontrollierten Nachträgen.",
     topics: ["Baukostenmanagement", "Mehrfamilienhaus", "Materialpreis-Controlling", "Dreieich"],
-    pdfDownloadUrl: "/documents/theses/Shams-Consult_Abschlussarbeit_baukostenmanagement_Titel-Kurzfassung-Inhalt.pdf",
-    pdfFileName: "Shams-Consult_Abschlussarbeit_baukostenmanagement_Titel-Kurzfassung-Inhalt.pdf",
-    previewImageUrl: "/documents/theses/Shams-Consult_Abschlussarbeit_baukostenmanagement_Vorschau.jpg",
   },
   {
     id: "kernsanierung-gegenueberstellung",
@@ -98,9 +95,6 @@ export const thesesAndResearch: ThesisItem[] = [
     keyTakeaway:
       "Verhindert Fehlinvestitionen durch neutrale Bausubstanz- und Restwertanalyse.",
     topics: ["Sanierung vs. Abriss", "Bausubstanzanalyse", "Zweifamilienhaus", "Rödermark"],
-    pdfDownloadUrl: "/documents/theses/Shams-Consult_Abschlussarbeit_bausubstanz-sanierung-vs-abriss_Titel-Inhalt.pdf",
-    pdfFileName: "Shams-Consult_Abschlussarbeit_bausubstanz-sanierung-vs-abriss_Titel-Inhalt.pdf",
-    previewImageUrl: "/documents/theses/Shams-Consult_Abschlussarbeit_bausubstanz-sanierung-vs-abriss_Vorschau.jpg",
   },
   {
     id: "master-elsdorf",
