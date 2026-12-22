@@ -482,6 +482,40 @@ function generateSsrBody(meta) {
         </div>
       </article>
     `;
+  } else if (meta.pageType === "careers" && meta.careersData) {
+    const { t: careersT, jobs: careerJobs, email: careersEmail } = meta.careersData;
+    const jobCards = careerJobs
+      .map(
+        (job) => `
+          <li class="bg-white border border-gray-200 rounded-2xl p-6">
+            <h3 class="text-xl font-extrabold text-gray-900 mb-3">${escapeHtml(job.title[lang])}</h3>
+            <ul class="flex flex-wrap gap-2 text-xs text-gray-700 mb-4">
+              <li class="px-3 py-1 rounded-lg bg-gray-100 border border-gray-200">${escapeHtml(careersT.locationLabel)}: ${escapeHtml(job.location[lang])}</li>
+              <li class="px-3 py-1 rounded-lg bg-gray-100 border border-gray-200">${escapeHtml(job.employmentType[lang])}</li>
+              <li class="px-3 py-1 rounded-lg bg-gray-100 border border-gray-200">${escapeHtml(job.startDate[lang])}</li>
+            </ul>
+            <p class="text-sm text-gray-600 leading-relaxed mb-5">${escapeHtml(job.summary[lang])}</p>
+            <a href="${escapeHtml(job.href)}" class="inline-flex items-center px-6 py-3 rounded-xl bg-gray-900 text-white font-medium hover:bg-black transition-colors">${escapeHtml(careersT.viewJobButton)}</a>
+            ${careersT.germanOnlyNote ? `<p class="text-xs text-gray-500 mt-3">${escapeHtml(careersT.germanOnlyNote)}</p>` : ""}
+          </li>`
+      )
+      .join("");
+    mainContent = `
+      <article class="max-w-5xl mx-auto py-8">
+        <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-4">
+          ${escapeHtml(careersT.title)}
+        </h1>
+        <p class="text-lg md:text-xl text-gray-700 leading-relaxed max-w-3xl mb-10">
+          ${escapeHtml(careersT.intro)}
+        </p>
+        <h2 class="text-2xl font-extrabold text-gray-900 mb-6">${escapeHtml(careersT.jobsHeading)}</h2>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">${jobCards}
+        </ul>
+        <p class="text-base text-gray-700">
+          ${escapeHtml(careersT.applyText)} <a href="mailto:${escapeHtml(careersEmail)}" class="font-semibold text-red-700 underline">${escapeHtml(careersEmail)}</a>
+        </p>
+      </article>
+    `;
   } else if (meta.pageType === "card") {
     mainContent = `
       <article class="max-w-xl mx-auto py-12 px-4 text-center">
@@ -746,6 +780,8 @@ async function generateStaticRoutes() {
   const { comparisonTopics } = await import(pathToFileURL(path.join(rootDir, "src", "data", "comparisons.ts")).href);
   const { content } = await import(pathToFileURL(path.join(rootDir, "src", "lib", "i18n.ts")).href);
   const { openThesesData } = await import(pathToFileURL(path.join(rootDir, "src", "lib", "openTheses.ts")).href);
+  const { jobs } = await import(pathToFileURL(path.join(rootDir, "src", "data", "jobs.ts")).href);
+  const { CONTACT } = await import(pathToFileURL(path.join(rootDir, "src", "lib", "contact.ts")).href);
 
   // Route definition map
   const routeConfigs = new Map();
@@ -841,6 +877,20 @@ async function generateStaticRoutes() {
       enName: "About Us",
       priority: "0.8",
       changefreq: "monthly",
+    },
+    {
+      deRoute: "/karriere",
+      enRoute: "/en/karriere",
+      deTitle: content.de.routes.careers.title,
+      deDesc: content.de.routes.careers.desc,
+      enTitle: content.en.routes.careers.title,
+      enDesc: content.en.routes.careers.desc,
+      deName: content.de.routes.careers.breadcrumb,
+      enName: content.en.routes.careers.breadcrumb,
+      priority: "0.6",
+      changefreq: "weekly",
+      lastmod: "2026-12-22",
+      pageType: "careers",
     },
     {
       deRoute: "/founder",
@@ -984,6 +1034,10 @@ async function generateStaticRoutes() {
       pageType: r.pageType || undefined,
     });
   }
+
+  // 1.01 Careers page: prerender the job cards from src/data/jobs.ts
+  routeConfigs.get("/karriere").careersData = { t: content.de.careers, jobs, email: CONTACT.email };
+  routeConfigs.get("/en/karriere").careersData = { t: content.en.careers, jobs, email: CONTACT.email };
 
   // 1.02 Research Topic Routes (DE + EN) with ResearchProject + FAQPage @graph
   for (const deTopic of openThesesData.de) {
@@ -1789,6 +1843,11 @@ async function generateStaticRoutes() {
         continue;
       }
       const parts = route.split("/").filter(Boolean);
+      // Never overwrite hand-written static pages that live in public/ (e.g. the job advertisement)
+      if (fs.existsSync(path.join(publicDir, ...parts, "index.html"))) {
+        console.warn(`  ! Skipped ${route}: static page in public/ takes precedence`);
+        continue;
+      }
       const targetDir = path.join(distDir, ...parts);
       fs.mkdirSync(targetDir, { recursive: true });
 
@@ -1842,6 +1901,19 @@ async function generateStaticRoutes() {
           imageTitle: meta.imageTitle,
         });
       }
+    }
+  }
+
+  // Hand-written static HTML pages in public/ (not prerendered by this script)
+  const staticPublicPages = [
+    { route: "/stellenangebot-architekt-frankfurt", priority: "0.6", changefreq: "weekly", lastmod: "2026-12-22" },
+  ];
+  for (const page of staticPublicPages) {
+    const loc = `${SITE_URL}${page.route}`;
+    const exists = fs.existsSync(path.join(distDir, ...page.route.split("/").filter(Boolean), "index.html"));
+    if (exists && !seenUrls.has(loc)) {
+      seenUrls.add(loc);
+      sitemapUrls.push({ loc, priority: page.priority, changefreq: page.changefreq, lastmod: page.lastmod });
     }
   }
 

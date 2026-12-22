@@ -63,6 +63,7 @@ export function Header({
     { label: t.research, path: "/research" },
     { label: t.blog, path: "/blog" },
     { label: t.founder, path: "/founder" },
+    { label: t.careers, path: "/karriere" },
   ];
 
   const navLinks = [
@@ -77,6 +78,7 @@ export function Header({
     { label: t.research, path: "/research", sectionId: undefined },
     { label: t.blog, path: "/blog", sectionId: undefined },
     { label: t.founder, path: "/founder", sectionId: undefined },
+    { label: t.careers, path: "/karriere", sectionId: undefined },
     { label: t.services, path: "/services", sectionId: "services" },
     { label: t.projects, path: "/projects", sectionId: undefined },
     { label: t.caseStudies, path: "/clients", sectionId: "case-studies" },

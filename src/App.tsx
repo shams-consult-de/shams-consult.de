@@ -11,6 +11,7 @@ import { FounderPage } from "./components/FounderPage";
 import { FounderPortalPage } from "./components/FounderPortalPage";
 import { VCardPage } from "./components/VCardPage";
 import { AboutPage } from "./components/AboutPage";
+import { CareersPage } from "./components/CareersPage";
 import { CaseStudyDetail } from "./components/CaseStudyDetail";
 import { BlogSection } from "./components/BlogSection";
 import { BlogPage } from "./components/BlogPage";
@@ -72,6 +73,7 @@ export function App() {
   const [isFounderPortalPage, setIsFounderPortalPage] = useState<boolean>(false);
   const [isVCardPage, setIsVCardPage] = useState<boolean>(false);
   const [isAboutPage, setIsAboutPage] = useState<boolean>(false);
+  const [isCareersPage, setIsCareersPage] = useState<boolean>(false);
   const [isClientsPage, setIsClientsPage] = useState<boolean>(false);
   const [isSiteVisitsPage, setIsSiteVisitsPage] = useState<boolean>(false);
   const [isBlogPage, setIsBlogPage] = useState<boolean>(false);
@@ -103,6 +105,7 @@ export function App() {
     setIsFounderPortalPage(false);
     setIsVCardPage(false);
     setIsAboutPage(false);
+    setIsCareersPage(false);
     setIsClientsPage(false);
     setIsSiteVisitsPage(false);
     setIsBlogPage(false);
@@ -299,6 +302,13 @@ export function App() {
       setActiveCaseStudy(null);
       setActiveBlogPost(null);
       setActiveLegalPage(null);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    // 3b. Careers / Job Advertisements (/karriere)
+    if (path === "/karriere") {
+      setIsCareersPage(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -807,6 +817,21 @@ export function App() {
           { lang: "x-default", href: "https://shams-consult.de/blog" },
         ],
       });
+    } else if (isCareersPage) {
+      updatePageSeo({
+        title: t.routes.careers.title,
+        description: t.routes.careers.desc,
+        canonicalUrl: `https://shams-consult.de${getLocalizedPath("/karriere", language)}`,
+        breadcrumbs: [
+          { name: t.routes.homeBreadcrumb, item: getLocalizedPath("/", language) },
+          { name: t.routes.careers.breadcrumb, item: getLocalizedPath("/karriere", language) },
+        ],
+        alternateLanguages: [
+          { lang: "de", href: "https://shams-consult.de/karriere" },
+          { lang: "en", href: "https://shams-consult.de/en/karriere" },
+          { lang: "x-default", href: "https://shams-consult.de/karriere" },
+        ],
+      });
     } else if (isAboutPage) {
       updatePageSeo({
         title: t.routes.about.title,
@@ -1047,6 +1072,7 @@ export function App() {
     isProjectsPage,
     isBlogPage,
     isAboutPage,
+    isCareersPage,
     isFounderPage,
     isFounderPortalPage,
     isVCardPage,
@@ -1208,6 +1234,13 @@ export function App() {
             t={t.siteVisitsPage}
             onBack={handleBackToHome}
             onBookConsultation={handleBookConsultation}
+          />
+        ) : isCareersPage ? (
+          /* Dedicated Careers Page (Job Advertisements) */
+          <CareersPage
+            t={t.careers}
+            language={language}
+            onBack={handleBackToHome}
           />
         ) : isAboutPage ? (
           /* Dedicated Company About Page (Business & Practice) */

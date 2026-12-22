@@ -16,6 +16,7 @@ export interface Translations {
     research: string;
     founder: string;
     aboutOffice: string;
+    careers: string;
   };
   hero: {
     eyebrow: string;
@@ -925,6 +926,17 @@ export interface Translations {
   siteVisitsMoving: {
     cards: Array<{ tag: string; title: string; desc: string; cta: string }>;
   };
+  careers: {
+    backToHome: string;
+    badge: string;
+    title: string;
+    intro: string;
+    jobsHeading: string;
+    locationLabel: string;
+    viewJobButton: string;
+    germanOnlyNote: string;
+    applyText: string;
+  };
   routes: {
     homeBreadcrumb: string;
     homeTitle: string;
@@ -932,6 +944,7 @@ export interface Translations {
     projects: { title: string; desc: string; breadcrumb: string };
     blog: { title: string; desc: string; breadcrumb: string };
     about: { title: string; desc: string; breadcrumb: string };
+    careers: { title: string; desc: string; breadcrumb: string };
     founderPortal: { title: string; desc: string; breadcrumb: string };
     founder: { title: string; desc: string; breadcrumb: string };
     card: { title: string; desc: string; breadcrumb: string };
@@ -976,6 +989,7 @@ export const content: Record<Language, Translations> = {
       research: "Forschung & Lehre",
       founder: "Gründer",
       aboutOffice: "Über das Büro",
+      careers: "Karriere",
     },
     hero: {
       eyebrow: "Architektur · Stadtplanung · Projektentwicklung",
@@ -2203,6 +2217,17 @@ export const content: Record<Language, Translations> = {
         },
       ],
     },
+    careers: {
+      backToHome: "Zurück zur Startseite",
+      badge: "Karriere",
+      title: "Karriere bei Shams Consult",
+      intro: "Wir sind ein Architektur- und Stadtplanungsbüro mit Sitz in Frankfurt am Main und einem Planungsbüro in Rödermark. Hier finden Sie unsere aktuellen Stellenangebote.",
+      jobsHeading: "Aktuelle Stellenangebote",
+      locationLabel: "Ort",
+      viewJobButton: "Stellenanzeige ansehen",
+      germanOnlyNote: "",
+      applyText: "Bewerbungen nehmen wir ausschließlich per E-Mail entgegen:",
+    },
     routes: {
       homeBreadcrumb: "Start",
       homeTitle: "Shams Consult — Architekturbüro für Architektur, Stadtplanung & Projektentwicklung | Frankfurt & Rödermark",
@@ -2221,6 +2246,11 @@ export const content: Record<Language, Translations> = {
         title: "Über uns — Architekturbüro Shams Consult | Frankfurt & Rhein-Main",
         desc: "Erfahren Sie mehr über Shams Consult: Staatlich anerkanntes Planungsbüro für Architektur & Stadtplanung (AKH Hessen Nr. 21886) in Frankfurt am Main.",
         breadcrumb: "Über uns",
+      },
+      careers: {
+        title: "Karriere & Stellenangebote | Shams Consult Frankfurt",
+        desc: "Aktuelle Stellenangebote bei Shams Consult, Architektur- und Stadtplanungsbüro in Frankfurt am Main und Rödermark. Bewerbung ausschließlich per E-Mail.",
+        breadcrumb: "Karriere",
       },
       founderPortal: {
         title: "Gründer-Portal — Offizielle Flyer & B2B-Unterlagen | Shams Consult",
@@ -2311,6 +2341,7 @@ export const content: Record<Language, Translations> = {
       research: "Research & Teaching",
       founder: "Founder",
       aboutOffice: "About the Practice",
+      careers: "Careers",
     },
     hero: {
       eyebrow: "Architecture · Urban Planning · Project Development",
@@ -3538,6 +3569,17 @@ export const content: Record<Language, Translations> = {
         },
       ],
     },
+    careers: {
+      backToHome: "Back to Homepage",
+      badge: "Careers",
+      title: "Careers at Shams Consult",
+      intro: "We are an architecture and urban planning practice based in Frankfurt am Main, with a planning office in Rödermark. Here you will find our current job openings.",
+      jobsHeading: "Current job openings",
+      locationLabel: "Location",
+      viewJobButton: "View job advertisement",
+      germanOnlyNote: "The job advertisement is available in German.",
+      applyText: "We accept applications by email only:",
+    },
     routes: {
       homeBreadcrumb: "Home",
       homeTitle: "Shams Consult — Architecture, Urban Planning & Project Development | Frankfurt & Rödermark",
@@ -3556,6 +3598,11 @@ export const content: Record<Language, Translations> = {
         title: "About the Practice — Shams Consult Architecture",
         desc: "Learn about Shams Consult: Licensed architectural practice & urban planning consultancy (AKH Hessen No. 21886) in Frankfurt am Main.",
         breadcrumb: "About Us",
+      },
+      careers: {
+        title: "Careers & Job Openings | Shams Consult Frankfurt",
+        desc: "Current job openings at Shams Consult, architecture and urban planning practice in Frankfurt am Main and Rödermark. Applications by email only.",
+        breadcrumb: "Careers",
       },
       founderPortal: {
         title: "Founder Portal — Official Marketing & B2B Assets | Shams Consult",

@@ -57,6 +57,7 @@ export function Footer({ t, navT, servicesT, language = "de", onNavigate }: Foot
             </h4>
             <ul className="space-y-2 text-xs text-zinc-400">
               <li><a href={getLocalizedPath("/about", language)} onClick={(e) => handleNav(e, "/about")} className="hover:text-white transition-colors">{navT.about}</a></li>
+              <li><a href={getLocalizedPath("/karriere", language)} onClick={(e) => handleNav(e, "/karriere")} className="hover:text-white transition-colors">{navT.careers}</a></li>
               <li><a href={getLocalizedPath("/#services", language)} onClick={(e) => handleNav(e, "/services", "services")} className="hover:text-white transition-colors">{navT.services}</a></li>
               <li><a href={getLocalizedPath("/projects", language)} onClick={(e) => handleNav(e, "/projects")} className="hover:text-white transition-colors">{navT.projects}</a></li>
               <li><a href={getLocalizedPath("/bautraeger-investoren", language)} onClick={(e) => handleNav(e, "/bautraeger-investoren")} className="hover:text-white text-[#DC2626] font-semibold transition-colors">{content[language].footerExtra.b2bLink}</a></li>

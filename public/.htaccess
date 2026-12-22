@@ -171,8 +171,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^(?:projekte|portfolio|bauten|arbeiten)(?:\.html)?/?$ https://shams-consult.de/projects [R=301,L,NC]
 
   # About aliases
-  RewriteRule ^en/(?:buero|b[^\/]*ro|geschichte|philosophie|karriere|kundenfeedback|ueber-uns|[^\/]*ber-uns|wir-ueber-uns|team|profil|agentur)(?:\.html)?/?$ https://shams-consult.de/en/about [R=301,L,NC]
-  RewriteRule ^(?:buero|b[^\/]*ro|geschichte|philosophie|karriere|kundenfeedback|ueber-uns|[^\/]*ber-uns|wir-ueber-uns|team|profil|agentur)(?:\.html)?/?$ https://shams-consult.de/about [R=301,L,NC]
+  RewriteRule ^en/(?:buero|b[^\/]*ro|geschichte|philosophie|kundenfeedback|ueber-uns|[^\/]*ber-uns|wir-ueber-uns|team|profil|agentur)(?:\.html)?/?$ https://shams-consult.de/en/about [R=301,L,NC]
+  RewriteRule ^(?:buero|b[^\/]*ro|geschichte|philosophie|kundenfeedback|ueber-uns|[^\/]*ber-uns|wir-ueber-uns|team|profil|agentur)(?:\.html)?/?$ https://shams-consult.de/about [R=301,L,NC]
 
   # B2B & Developers aliases
   RewriteRule ^en/(?:bautraeger|bautr[^\/]*ger|investoren|investors|developers|developers-investors|b2b|fcn-kundentag|kundentag|b2b-partner)(?:\.html)?/?$ https://shams-consult.de/en/bautraeger-investoren [R=301,L,NC]
