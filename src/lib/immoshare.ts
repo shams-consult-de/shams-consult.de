@@ -21,8 +21,8 @@ export const IMMOSHARE = {
         id: "dieburger-strasse",
         /** Einzige Stelle für den Projektnamen, auch für Anfrage und Mail. */
         name: "Dieburger Straße",
-        projectUrl: "https://immoshare-frankfurt.com/dieburger-strasse",
-        embedUrl: "https://immoshare-frankfurt.com/dieburger-strasse?einbetten=1",
+        projectUrl: "https://immoshare-frankfurt.com/dieburger-strasse-70",
+        embedUrl: "https://immoshare-frankfurt.com/dieburger-strasse-70?einbetten=1",
         image: "/immoshare/dieburger-strasse.webp",
         location: "S-Bahn-Station Ober-Roden, Rödermark",
         imageClass: "object-[60%_50%]",
@@ -75,8 +75,8 @@ export const IMMOSHARE = {
         id: "taunus-2",
         /** Einzige Stelle für den Projektnamen, auch für Anfrage und Mail. */
         name: "Taunus 2",
-        projectUrl: "https://immoshare-frankfurt.com/taunus-2",
-        embedUrl: "https://immoshare-frankfurt.com/taunus-2?einbetten=1",
+        projectUrl: "https://immoshare-frankfurt.com/taunusstrasse-2",
+        embedUrl: "https://immoshare-frankfurt.com/taunusstrasse-2?einbetten=1",
         image: "/immoshare/taunus-2.webp",
         location: "S-Bahn-Station Ober-Roden, Rödermark",
         imageClass: "object-[62%_60%]",
