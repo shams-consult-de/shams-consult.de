@@ -2137,7 +2137,7 @@ export const content: Record<Language, Translations> = {
       section: {
         eyebrow: "Bauen trotz höherer Zinsen",
         heading: "Möchten Sie bauen, umbauen oder neu bauen?",
-        text: "Viele Bauträger stoppen gerade ihre Projekte. Wir planen weiter, zurzeit zwei eigene Wohnprojekte in Rödermark. Gute Planung, nachhaltiges Bauen mit dem Qualitätssiegel Nachhaltiges Gebäude (QNG) und passende Förderkredite können helfen, dass sich ein Projekt trotz höherer Zinsen rechnet. Wir begleiten Sie von der ersten Idee über Planungsrecht und Baugenehmigung bis zur Fertigstellung und zum 3D-Exposé für die Vermarktung.",
+        text: "Viele Bauträger stoppen gerade ihre Projekte. Wir planen zurzeit zwei Wohnprojekte in Rödermark. Gute Planung, nachhaltiges Bauen mit dem Qualitätssiegel Nachhaltiges Gebäude (QNG) und passende Förderkredite können helfen, dass sich ein Projekt trotz höherer Zinsen rechnet. Wir begleiten Sie von der ersten Idee über Planungsrecht und Baugenehmigung bis zur Fertigstellung und zum 3D-Exposé für die Vermarktung.",
         button: "Ja, ich habe Interesse",
         note: "Planungsstand der gezeigten Projekte, Änderungen vorbehalten. Förderung hängt vom Einzelfall ab.",
       },
@@ -3543,7 +3543,7 @@ export const content: Record<Language, Translations> = {
       section: {
         eyebrow: "Building despite higher interest rates",
         heading: "Would you like to build, convert or rebuild?",
-        text: "Many developers are putting their projects on hold right now. We keep planning, currently two residential projects of our own in Rödermark. Good design, sustainable construction with the Quality Seal for Sustainable Buildings (QNG) and suitable subsidised loans can help a project pay off despite higher interest rates. We support you from the first idea through planning law and the building permit to completion and the 3D exposé for marketing.",
+        text: "Many developers are putting their projects on hold right now. We are currently planning two residential projects in Rödermark. Good design, sustainable construction with the Quality Seal for Sustainable Buildings (QNG) and suitable subsidised loans can help a project pay off despite higher interest rates. We support you from the first idea through planning law and the building permit to completion and the 3D exposé for marketing.",
         button: "Yes, I am interested",
         note: "Design stage of the projects shown, subject to change. Funding depends on the individual case.",
       },
