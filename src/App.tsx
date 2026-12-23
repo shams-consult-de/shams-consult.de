@@ -63,7 +63,7 @@ import {
 import { parsePathLocale, getLocalizedPath } from "./lib/i18nRouting";
 
 const LEGACY_PROJECT_ANCHORS: Record<string, string> = {
-  "#project-dieburger-strasse-70": "project-die-70",
+  "#project-dieburger-strasse-70": "project-dieburger-strasse",
   "#project-taunusstrasse-2": "project-taunus-2",
 };
 

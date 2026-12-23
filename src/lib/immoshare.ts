@@ -18,12 +18,12 @@ export const IMMOSHARE = {
   projects: [
     defineProject(
       {
-        id: "die-70",
+        id: "dieburger-strasse",
         /** Einzige Stelle für den Projektnamen, auch für Anfrage und Mail. */
-        name: "Die 70",
-        projectUrl: "https://immoshare-frankfurt.com/die-70",
-        embedUrl: "https://immoshare-frankfurt.com/die-70?einbetten=1",
-        image: "/immoshare/die-70.webp",
+        name: "Dieburger Straße",
+        projectUrl: "https://immoshare-frankfurt.com/dieburger-strasse",
+        embedUrl: "https://immoshare-frankfurt.com/dieburger-strasse?einbetten=1",
+        image: "/immoshare/dieburger-strasse.webp",
         location: "S-Bahn-Station Ober-Roden, Rödermark",
         imageClass: "object-[60%_50%]",
       },
@@ -41,7 +41,7 @@ export const IMMOSHARE = {
           start: "3D-Modell starten",
           privacy: "Beim Start wird das Modell von immoshare-frankfurt.com geladen.",
           frameTitle: `Interaktives 3D-Modell „${name}“, Rödermark`,
-          imageAlt: `Visualisierung von „${name}“, einem Neubauprojekt in Rödermark mit Gestell aus Cortenstahl, Kletterpflanzen und Solarmodulen`,
+          imageAlt: `Visualisierung des Neubauprojekts „${name}“ in Rödermark mit Gestell aus Cortenstahl, Kletterpflanzen und Solarmodulen`,
           open: "Zur Projektseite ImmoShare",
           mail: "Ähnliches Projekt anfragen",
           mailSubject: `Anfrage: ähnliches Projekt wie „${name}“`,
