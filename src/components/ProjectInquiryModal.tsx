@@ -210,7 +210,7 @@ export function ProjectInquiryModal({ language = "de" }: { language?: Language }
       role="dialog"
       aria-modal="true"
       aria-labelledby="inquiry-modal-title"
-      className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-md"
+      className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-md"
     >
       <div className="relative w-full max-w-lg rounded-t-3xl sm:rounded-3xl bg-zinc-950/95 border-t sm:border border-white/15 p-6 sm:p-8 shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto">
         <button
