@@ -23,7 +23,7 @@ export const IMMOSHARE = {
         name: "Dieburger Straße",
         projectUrl: "https://immoshare-frankfurt.com/dieburger-strasse",
         embedUrl: "https://immoshare-frankfurt.com/dieburger-strasse?einbetten=1",
-        image: "/immoshare/dieburger-strasse.webp",
+        image: "/immoshare/dieburger-strasse.webp?v=2",
         location: "S-Bahn-Station Ober-Roden, Rödermark",
         imageClass: "object-[60%_50%]",
       },
