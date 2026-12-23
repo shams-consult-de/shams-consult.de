@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
+import { CurrentProjectSection } from "./components/CurrentProjectSection";
 import { MetricsBar } from "./components/MetricsBar";
 import { ServicesSection } from "./components/ServicesSection";
 import { CaseStudiesSection } from "./components/CaseStudiesSection";
@@ -1370,6 +1371,11 @@ export function App() {
                 onNavigateProjects={() => navigateTo("/projects")}
                 onNavigateFounder={() => navigateTo("/founder")}
               />
+            </div>
+
+            {/* 1a. Current ImmoShare Project with Click-to-Load 3D Model */}
+            <div id="current-project" className="scroll-mt-24">
+              <CurrentProjectSection language={language} />
             </div>
 
             {/* 1b. Architecture & Planning Law Video Guide */}

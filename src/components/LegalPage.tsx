@@ -190,6 +190,13 @@ export function LegalPage({ type, language = "de", onNavigateHome }: LegalPagePr
 
               <section className="space-y-2 border-t border-white/5 pt-6">
                 <h2 className="font-bold text-white text-base sm:text-lg">
+                  {lt.privacyEmbedHeading}
+                </h2>
+                <p>{lt.privacyEmbedText}</p>
+              </section>
+
+              <section className="space-y-2 border-t border-white/5 pt-6">
+                <h2 className="font-bold text-white text-base sm:text-lg">
                   {lt.privacy7Heading}
                 </h2>
                 <p>{lt.privacy7Text}</p>

@@ -6,6 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const distDir = path.join(rootDir, "dist");
 const publicDir = path.join(rootDir, "public");
+const { IMMOSHARE } = await import(pathToFileURL(path.join(rootDir, "src", "lib", "immoshare.ts")).href);
 
 const SITE_URL = "https://shams-consult.de";
 const DEFAULT_IMAGE = `${SITE_URL}/images/stadtvilla_mfa_roedermark.jpg`;
@@ -214,6 +215,16 @@ function generateSsrBody(meta) {
   } else if (meta.pageType === "home" && meta.heroData && meta.faqData) {
     const hero = meta.heroData;
     const faqSection = meta.faqData;
+    const currentProject = IMMOSHARE.text[lang];
+    const currentProjectFactsHtml = currentProject.facts
+      .map(
+        (fact) => `
+          <div class="rounded-xl border border-zinc-200 bg-white p-4">
+            <strong class="block text-lg font-extrabold text-zinc-950">${escapeHtml(fact.value)}</strong>
+            <span class="text-xs text-zinc-600">${escapeHtml(fact.label)}</span>
+          </div>`
+      )
+      .join("");
     const factsHtml = (hero.definitionFacts || [])
       .map(
         (fact) =>
@@ -253,6 +264,21 @@ function generateSsrBody(meta) {
             <a href="${contactHref}" class="bg-[#DC2626] text-white px-5 py-3 rounded-sm text-xs font-bold uppercase tracking-wider">${escapeHtml(hero.bookConsultation)}</a>
             <a href="${projectsHref}" class="border border-zinc-900 text-zinc-900 px-5 py-3 rounded-sm text-xs font-bold uppercase tracking-wider">${escapeHtml(hero.viewProjects)}</a>
           </div>
+        </div>
+      </section>
+      <section id="current-project" class="scroll-mt-24 py-12 bg-zinc-50 text-zinc-900 border-b border-zinc-200">
+        <div class="mx-auto max-w-5xl space-y-6 text-left">
+          <span class="inline-block rounded-full bg-red-50 border border-red-200 px-3 py-1 text-xs font-mono font-medium text-red-700">${escapeHtml(currentProject.badge)}</span>
+          <div class="space-y-3">
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">${escapeHtml(currentProject.title)}</h2>
+            <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">${escapeHtml(currentProject.description)}</p>
+          </div>
+          <div class="grid grid-cols-3 gap-3">${currentProjectFactsHtml}</div>
+          <a href="${escapeHtml(IMMOSHARE.projectUrl)}" target="_blank" rel="noopener" class="block group">
+            <img src="/immoshare/taunusstrasse-2.webp" alt="${escapeHtml(currentProject.imageAlt)}" width="1600" height="800" loading="lazy" class="h-auto w-full rounded-2xl border border-zinc-200 object-cover shadow-xl" />
+            <span class="mt-4 inline-block rounded-xl bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white">${escapeHtml(currentProject.open)} ↗</span>
+          </a>
+          <p class="text-xs text-zinc-600">${escapeHtml(currentProject.note)}</p>
         </div>
       </section>
       <section id="faq" class="py-12 bg-zinc-50 border-b border-zinc-200">

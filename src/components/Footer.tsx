@@ -4,6 +4,7 @@ import { CONTACT } from "../lib/contact";
 import { content, Language, Translations } from "../lib/i18n";
 import { openCookieSettings } from "../lib/analytics";
 import { getLocalizedPath } from "../lib/i18nRouting";
+import { IMMOSHARE } from "../lib/immoshare";
 
 interface FooterProps {
   t: Translations["footer"];
@@ -60,6 +61,7 @@ export function Footer({ t, navT, servicesT, language = "de", onNavigate }: Foot
               <li><a href={getLocalizedPath("/karriere", language)} onClick={(e) => handleNav(e, "/karriere")} className="hover:text-white transition-colors">{navT.careers}</a></li>
               <li><a href={getLocalizedPath("/#services", language)} onClick={(e) => handleNav(e, "/services", "services")} className="hover:text-white transition-colors">{navT.services}</a></li>
               <li><a href={getLocalizedPath("/projects", language)} onClick={(e) => handleNav(e, "/projects")} className="hover:text-white transition-colors">{navT.projects}</a></li>
+              <li><a href={IMMOSHARE.homeUrl} target="_blank" rel="noopener" className="hover:text-white transition-colors">{IMMOSHARE.text[language].footerLink}</a></li>
               <li><a href={getLocalizedPath("/bautraeger-investoren", language)} onClick={(e) => handleNav(e, "/bautraeger-investoren")} className="hover:text-white text-[#DC2626] font-semibold transition-colors">{content[language].footerExtra.b2bLink}</a></li>
               <li><a href={getLocalizedPath("/vergleich", language)} onClick={(e) => handleNav(e, "/vergleich")} className="hover:text-white text-[#DC2626] font-semibold transition-colors">{content[language].footerExtra.comparisonsLink}</a></li>
               <li><a href={getLocalizedPath("/research", language)} onClick={(e) => handleNav(e, "/research")} className="hover:text-white transition-colors">{content[language].footerExtra.researchLink}</a></li>

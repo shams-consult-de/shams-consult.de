@@ -874,6 +874,8 @@ export interface Translations {
     privacy6P1: string;
     privacy6P2: string;
     privacy6P3: string;
+    privacyEmbedHeading: string;
+    privacyEmbedText: string;
     privacy7Heading: string;
     privacy7Text: string;
     accessibilityHeading: string;
@@ -2146,7 +2148,9 @@ export const content: Record<Language, Translations> = {
       privacy6P1: "Diese Website nutzt bei erteilter Einwilligung Funktionen des Webanalysedienstes Google Analytics 4 (Mess-ID: G-X68PRZMTEE). Anbieter ist die Google Ireland Limited („Google“), Gordon House, Barrow Street, Dublin 4, Irland.",
       privacy6P2: "Google Analytics verwendet Cookies, die eine pseudonymisierte Analyse der Benutzung der Website ermöglichen. Die IP-Anonymisierung ist in Google Analytics 4 standardmäßig aktiviert, sodass Ihre IP-Adresse von Google innerhalb der EU gekürzt wird. Die Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Die Datenübertragungen in die USA stützen sich auf die Standardvertragsklauseln der EU-Kommission sowie das EU-US Data Privacy Framework.",
       privacy6P3: "Sie können Ihre Einwilligung jederzeit über unsere Cookie-Einstellungen oder über das offizielle Google Browser-Add-on zur Deaktivierung von Google Analytics (https://tools.google.com/dlpage/gaoptout) widerrufen.",
-      privacy7Heading: "7. Ihre gesetzlichen Betroffenenrechte",
+      privacyEmbedHeading: "7. Eingebettete Inhalte: ImmoShare-3D-Modell",
+      privacyEmbedText: "Auf der Startseite kann ein interaktives 3D-Modell unseres Projekts Taunusstraße 2 von immoshare-frankfurt.com gestartet werden. Es wird erst nach Ihrem Klick geladen, dabei wird Ihre IP-Adresse an den Server dieser Seite übertragen. Verantwortlich ist ebenfalls das Architekturbüro Shams Consult.",
+      privacy7Heading: "8. Ihre gesetzlichen Betroffenenrechte",
       privacy7Text: "Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung sowie ein Recht auf Berichtigung, Sperrung oder Löschung dieser Daten (Art. 15-21 DSGVO).",
       accessibilityHeading: "Erklärung zur Barrierefreiheit",
       accessibilityP1: "Shams Consult ist bestrebt, seinen Webauftritt im Einklang mit den Bestimmungen des Behindertengleichstellungsgesetzes (BGG) sowie der Barrierefreie-Informationstechnik-Verordnung (BITV 2.0) zur Umsetzung der Richtlinie (EU) 2016/2102 barrierefrei zugänglich zu machen.",
@@ -3498,7 +3502,9 @@ export const content: Record<Language, Translations> = {
       privacy6P1: "Subject to your prior consent, this website utilizes Google Analytics 4 (Measurement ID: G-X68PRZMTEE), provided by Google Ireland Limited ('Google'), Gordon House, Barrow Street, Dublin 4, Ireland.",
       privacy6P2: "Google Analytics uses cookies enabling pseudonymized analysis of website traffic. IP anonymization is permanently activated by default in GA4, ensuring your IP address is truncated within the EU. The legal basis is your explicit consent (Art. 6 para. 1 lit. a GDPR and § 25 para. 1 TDDDG). Data transfers to the USA rely on EU Standard Contractual Clauses and the EU-US Data Privacy Framework.",
       privacy6P3: "You can revoke your consent at any time via our Cookie Settings or by installing the Google Analytics opt-out browser add-on (https://tools.google.com/dlpage/gaoptout).",
-      privacy7Heading: "7. Your Statutory Rights",
+      privacyEmbedHeading: "7. Embedded Content: ImmoShare 3D Model",
+      privacyEmbedText: "An interactive 3D model of our Taunusstraße 2 project from immoshare-frankfurt.com can be launched on the homepage. It is only loaded after you click on it; your IP address is transmitted to this website's server in the process. The responsible party is likewise the Shams Consult architecture firm.",
+      privacy7Heading: "8. Your Statutory Rights",
       privacy7Text: "You have the right at any time to obtain free information about your stored personal data, its origin and recipients, and the purpose of data processing, as well as the right to rectification, restriction, or erasure of this data (Articles 15–21 GDPR).",
       accessibilityHeading: "Accessibility Statement",
       accessibilityP1: "Shams Consult is dedicated to ensuring digital accessibility for people with disabilities, in compliance with the German Act on Equal Opportunities for Persons with Disabilities (BGG), BITV 2.0, and EU Directive 2016/2102.",

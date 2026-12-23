@@ -208,6 +208,13 @@ export function LegalModal({ type, language = "de", onClose }: LegalModalProps) 
 
               <div>
                 <h4 className="font-bold text-zinc-900 text-base mb-1">
+                  {lt.privacyEmbedHeading}
+                </h4>
+                <p>{lt.privacyEmbedText}</p>
+              </div>
+
+              <div>
+                <h4 className="font-bold text-zinc-900 text-base mb-1">
                   {lt.privacy7Heading}
                 </h4>
                 <p>{lt.privacy7Text}</p>
