@@ -34,6 +34,7 @@ import { FaqSection } from "./components/FaqSection";
 import { MobileStickyActionBar } from "./components/MobileStickyActionBar";
 import { DesktopStickyActionBar } from "./components/DesktopStickyActionBar";
 import { ContactSection } from "./components/ContactSection";
+import { ShareBar } from "./components/ShareBar";
 import { Footer } from "./components/Footer";
 import { LegalModal, LegalModalType } from "./components/LegalModal";
 import { LeadMagnetModal } from "./components/LeadMagnetModal";
@@ -1487,6 +1488,8 @@ export function App() {
         )}
       </main>
 
+      {!isVCardPage && !isFounderPortalPage && !isNotFound && !activeLegalPage && <ShareBar language={language} />}
+
       {/* 8. Comprehensive Dark Footer */}
       <Footer
         t={t.footer}
@@ -1517,6 +1520,7 @@ export function App() {
           t={t.mobileActionBar}
           contactT={t.contact}
           onBookConsultation={handleBookConsultation}
+          showShare={!isVCardPage && !isFounderPortalPage && !isNotFound && !activeLegalPage}
         />
       )}
 

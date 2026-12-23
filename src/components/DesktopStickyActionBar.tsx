@@ -6,12 +6,14 @@ interface DesktopStickyActionBarProps {
   t: Translations["mobileActionBar"];
   contactT: Translations["contact"];
   onBookConsultation: () => void;
+  showShare: boolean;
 }
 
 export function DesktopStickyActionBar({
   t,
   contactT,
   onBookConsultation,
+  showShare,
 }: DesktopStickyActionBarProps) {
   const whatsappUrl = getWhatsappHref(contactT.whatsappMessage);
 
@@ -48,6 +50,18 @@ export function DesktopStickyActionBar({
       >
         <Icon name="envelope" className="text-base" />
       </a>
+
+      {showShare && (
+        <button
+          type="button"
+          onClick={() => document.getElementById("share")?.scrollIntoView({ behavior: "smooth" })}
+          className="p-2.5 rounded-full hover:bg-white/15 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+          title="Teilen / Share"
+          aria-label="Teilen / Share"
+        >
+          <Icon name="share-nodes" className="text-base" />
+        </button>
+      )}
 
       <span className="h-4 w-px bg-white/20 my-auto" />
 
