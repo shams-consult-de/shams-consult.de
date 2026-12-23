@@ -62,6 +62,11 @@ import {
 } from "./lib/seo";
 import { parsePathLocale, getLocalizedPath } from "./lib/i18nRouting";
 
+const LEGACY_PROJECT_ANCHORS: Record<string, string> = {
+  "#project-dieburger-strasse-70": "project-die-70",
+  "#project-taunusstrasse-2": "project-taunus-2",
+};
+
 export function App() {
   const [language, setLanguage] = useState<Language>("de");
   const t = content[language];
@@ -683,7 +688,7 @@ export function App() {
       setActiveCaseStudy(null);
       setActiveLegalPage(null);
       if (window.location.hash) {
-        const hashId = window.location.hash.replace(/^#/, "");
+        const hashId = LEGACY_PROJECT_ANCHORS[window.location.hash] ?? window.location.hash.replace(/^#/, "");
         setTimeout(() => {
           const el = document.getElementById(hashId);
           if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -717,7 +722,7 @@ export function App() {
     window.addEventListener("popstate", syncRoute);
     const handleHashChange = () => {
       if (window.location.hash) {
-        const hashId = window.location.hash.replace(/^#/, "");
+        const hashId = LEGACY_PROJECT_ANCHORS[window.location.hash] ?? window.location.hash.replace(/^#/, "");
         const el = document.getElementById(hashId);
         if (el) {
           el.scrollIntoView({ behavior: "smooth" });

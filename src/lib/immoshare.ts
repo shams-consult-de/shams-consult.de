@@ -18,12 +18,13 @@ export const IMMOSHARE = {
   projects: [
     defineProject(
       {
-        id: "dieburger-strasse-70",
+        id: "die-70",
         /** Einzige Stelle für den Projektnamen, auch für Anfrage und Mail. */
         name: "Die 70",
-        projectUrl: "https://immoshare-frankfurt.com/dieburger-strasse-70",
-        embedUrl: "https://immoshare-frankfurt.com/dieburger-strasse-70?einbetten=1",
-        image: "/immoshare/dieburger-strasse-70.webp",
+        projectUrl: "https://immoshare-frankfurt.com/die-70",
+        embedUrl: "https://immoshare-frankfurt.com/die-70?einbetten=1",
+        image: "/immoshare/die-70.webp",
+        location: "S-Bahn-Station Ober-Roden, Rödermark",
         imageClass: "object-[60%_50%]",
       },
       (name) => ({
@@ -31,7 +32,7 @@ export const IMMOSHARE = {
           badge: "Aktuelles Projekt: Neubau",
           title: `${name}, Rödermark: beide Häuser in 3D`,
           description:
-            "Neubau von zwei Häusern mit neun Wohnungen in Bahnhofsnähe. Cortenstahl, Kletterpflanzen und Solarmodule prägen die Fassade, das Nachhaltigkeitssiegel QNG-PLUS ist geplant. Drehen Sie die Häuser, öffnen Sie die Geschosse und gehen Sie in jede Wohnung. Projektentwicklung, Planung und Bauleitung: Shams Consult. Investor: ImmoShare Frankfurt.",
+            "Neubau von zwei Häusern mit neun Wohnungen nahe der S-Bahn-Station Ober-Roden in Rödermark. Cortenstahl, Kletterpflanzen und Solarmodule prägen die Fassade, das Nachhaltigkeitssiegel QNG-PLUS ist geplant. Drehen Sie die Häuser, öffnen Sie die Geschosse und gehen Sie in jede Wohnung. Projektentwicklung, Planung und Bauleitung: Shams Consult. Investor: ImmoShare Frankfurt.",
           facts: [
             { value: "9", label: "Wohnungen" },
             { value: "632 m²", label: "Wohnfläche" },
@@ -51,7 +52,7 @@ export const IMMOSHARE = {
           badge: "Current project: new build",
           title: `${name}, Rödermark: both buildings in 3D`,
           description:
-            "Two new buildings with nine apartments close to the station. Weathering steel, climbing plants and solar panels shape the façade, and the QNG-PLUS sustainability label is planned. Rotate the buildings, open their floors and step into every apartment. Project development, design and site management: Shams Consult. Investor: ImmoShare Frankfurt.",
+            "Two new buildings with nine apartments near Ober-Roden S-Bahn station in Rödermark. Weathering steel, climbing plants and solar panels shape the façade, and the QNG-PLUS sustainability label is planned. Rotate the buildings, open their floors and step into every apartment. Project development, design and site management: Shams Consult. Investor: ImmoShare Frankfurt.",
           facts: [
             { value: "9", label: "Apartments" },
             { value: "632 m²", label: "Living space" },
@@ -71,12 +72,13 @@ export const IMMOSHARE = {
     ),
     defineProject(
       {
-        id: "taunusstrasse-2",
+        id: "taunus-2",
         /** Einzige Stelle für den Projektnamen, auch für Anfrage und Mail. */
         name: "Taunus 2",
-        projectUrl: "https://immoshare-frankfurt.com/taunusstrasse-2",
-        embedUrl: "https://immoshare-frankfurt.com/taunusstrasse-2?einbetten=1",
-        image: "/immoshare/taunusstrasse-2.webp",
+        projectUrl: "https://immoshare-frankfurt.com/taunus-2",
+        embedUrl: "https://immoshare-frankfurt.com/taunus-2?einbetten=1",
+        image: "/immoshare/taunus-2.webp",
+        location: "S-Bahn-Station Ober-Roden, Rödermark",
         imageClass: "object-[62%_60%]",
       },
       (name) => ({
@@ -84,7 +86,7 @@ export const IMMOSHARE = {
           badge: "Aktuelles Projekt: Sanierung und Umbau",
           title: `${name}, Rödermark: das ganze Haus in 3D`,
           description:
-            "Sanierung und Umbau eines Wohn- und Geschäftshauses mit neuem Dachgeschoss und Nebengebäude. Drehen Sie das Haus, öffnen Sie die Geschosse und gehen Sie in jede Wohnung. Projektentwicklung, Planung und Bauleitung: Shams Consult. Investor: ImmoShare Frankfurt.",
+            "Sanierung und Umbau eines Wohn- und Geschäftshauses mit neuem Dachgeschoss und Nebengebäude nahe der S-Bahn-Station Ober-Roden in Rödermark. Drehen Sie das Haus, öffnen Sie die Geschosse und gehen Sie in jede Wohnung. Projektentwicklung, Planung und Bauleitung: Shams Consult. Investor: ImmoShare Frankfurt.",
           facts: [
             { value: "7", label: "Wohnungen" },
             { value: "435 m²", label: "Wohnfläche" },
@@ -104,7 +106,7 @@ export const IMMOSHARE = {
           badge: "Current project: refurbishment",
           title: `${name}, Rödermark: the whole building in 3D`,
           description:
-            "Refurbishment and conversion of a mixed-use building with a new attic floor and annex. Rotate the building, open its floors and step into every apartment. Project development, design and site management: Shams Consult. Investor: ImmoShare Frankfurt.",
+            "Refurbishment and conversion of a mixed-use building with a new attic floor and annex near Ober-Roden S-Bahn station in Rödermark. Rotate the building, open its floors and step into every apartment. Project development, design and site management: Shams Consult. Investor: ImmoShare Frankfurt.",
           facts: [
             { value: "7", label: "Apartments" },
             { value: "435 m²", label: "Living space" },
