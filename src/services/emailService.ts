@@ -77,7 +77,7 @@ export interface ProjectInquiryPayload {
   support?: string[];
   name?: string;
   message?: string;
-  /** Projekt, von dem aus angefragt wurde, z. B. "Dieburger Straße 70". */
+  /** Zentral gepflegter Name des Projekts, von dem aus angefragt wurde. */
   origin?: string;
   honeypot?: string;
 }

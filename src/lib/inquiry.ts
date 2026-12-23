@@ -17,7 +17,7 @@ export const INQUIRY_SUPPORT = ["idee", "recht", "planung", "expose", "alles"] a
 export type InquirySupport = (typeof INQUIRY_SUPPORT)[number];
 
 export interface InquiryModalDetail {
-  /** Projekt, von dem aus angefragt wird, z. B. "Dieburger Straße 70". */
+  /** Zentral gepflegter Name des Projekts, von dem aus angefragt wurde. */
   origin?: string;
 }
 

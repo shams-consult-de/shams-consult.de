@@ -1,3 +1,7 @@
+import { IMMOSHARE } from "./immoshare";
+
+const currentProjectNames = IMMOSHARE.projects.map((project) => project.name);
+
 export type Language = "de" | "en";
 
 export interface Translations {
@@ -2236,7 +2240,7 @@ export const content: Record<Language, Translations> = {
       privacy6P2: "Google Analytics verwendet Cookies, die eine pseudonymisierte Analyse der Benutzung der Website ermöglichen. Die IP-Anonymisierung ist in Google Analytics 4 standardmäßig aktiviert, sodass Ihre IP-Adresse von Google innerhalb der EU gekürzt wird. Die Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Die Datenübertragungen in die USA stützen sich auf die Standardvertragsklauseln der EU-Kommission sowie das EU-US Data Privacy Framework.",
       privacy6P3: "Sie können Ihre Einwilligung jederzeit über unsere Cookie-Einstellungen oder über das offizielle Google Browser-Add-on zur Deaktivierung von Google Analytics (https://tools.google.com/dlpage/gaoptout) widerrufen.",
       privacyEmbedHeading: "7. Eingebettete Inhalte und Links zu sozialen Netzwerken",
-      privacyEmbedText: "Auf der Startseite können interaktive 3D-Modelle unserer Projekte Dieburger Straße 70 und Taunusstraße 2 von immoshare-frankfurt.com gestartet werden. Sie werden erst nach Ihrem Klick geladen, dabei wird Ihre IP-Adresse an den Server dieser Seite übertragen. Verantwortlich ist ebenfalls das Architekturbüro Shams Consult. Die Knöpfe zum Folgen und Teilen (Instagram, Facebook, LinkedIn, WhatsApp) sind einfache Links: Erst wenn Sie darauf klicken, öffnet sich der jeweilige Anbieter und es gelten dessen Datenschutzhinweise.",
+      privacyEmbedText: `Auf der Startseite können interaktive 3D-Modelle unserer Projekte ${currentProjectNames.join(" und ")} von immoshare-frankfurt.com gestartet werden. Sie werden erst nach Ihrem Klick geladen, dabei wird Ihre IP-Adresse an den Server dieser Seite übertragen. Verantwortlich ist ebenfalls das Architekturbüro Shams Consult. Die Knöpfe zum Folgen und Teilen (Instagram, Facebook, LinkedIn, WhatsApp) sind einfache Links: Erst wenn Sie darauf klicken, öffnet sich der jeweilige Anbieter und es gelten dessen Datenschutzhinweise.`,
       privacy7Heading: "8. Ihre gesetzlichen Betroffenenrechte",
       privacy7Text: "Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung sowie ein Recht auf Berichtigung, Sperrung oder Löschung dieser Daten (Art. 15-21 DSGVO).",
       accessibilityHeading: "Erklärung zur Barrierefreiheit",
@@ -3642,7 +3646,7 @@ export const content: Record<Language, Translations> = {
       privacy6P2: "Google Analytics uses cookies enabling pseudonymized analysis of website traffic. IP anonymization is permanently activated by default in GA4, ensuring your IP address is truncated within the EU. The legal basis is your explicit consent (Art. 6 para. 1 lit. a GDPR and § 25 para. 1 TDDDG). Data transfers to the USA rely on EU Standard Contractual Clauses and the EU-US Data Privacy Framework.",
       privacy6P3: "You can revoke your consent at any time via our Cookie Settings or by installing the Google Analytics opt-out browser add-on (https://tools.google.com/dlpage/gaoptout).",
       privacyEmbedHeading: "7. Embedded Content and Social Media Links",
-      privacyEmbedText: "Interactive 3D models of our projects Dieburger Straße 70 and Taunusstraße 2 from immoshare-frankfurt.com can be launched on the homepage. They are only loaded after you click; your IP address is transmitted to that website's server in the process. The responsible party is likewise the Shams Consult architecture firm. The follow and share buttons (Instagram, Facebook, LinkedIn, WhatsApp) are plain links: the respective provider only opens when you click, and its privacy policy then applies.",
+      privacyEmbedText: `Interactive 3D models of our projects ${currentProjectNames.join(" and ")} from immoshare-frankfurt.com can be launched on the homepage. They are only loaded after you click; your IP address is transmitted to that website's server in the process. The responsible party is likewise the Shams Consult architecture firm. The follow and share buttons (Instagram, Facebook, LinkedIn, WhatsApp) are plain links: the respective provider only opens when you click, and its privacy policy then applies.`,
       privacy7Heading: "8. Your Statutory Rights",
       privacy7Text: "You have the right at any time to obtain free information about your stored personal data, its origin and recipients, and the purpose of data processing, as well as the right to rectification, restriction, or erasure of this data (Articles 15–21 GDPR).",
       accessibilityHeading: "Accessibility Statement",
