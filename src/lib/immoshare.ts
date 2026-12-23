@@ -9,6 +9,8 @@ export const IMMOSHARE = {
   projects: [
     {
       id: "dieburger-strasse-70",
+      /** Name für die Zeile "Ausgangspunkt" in der Anfrage-Mail. */
+      name: "Dieburger Straße 70",
       projectUrl: "https://immoshare-frankfurt.com/dieburger-strasse-70",
       embedUrl: "https://immoshare-frankfurt.com/dieburger-strasse-70?einbetten=1",
       image: "/immoshare/dieburger-strasse-70.webp",
@@ -58,6 +60,8 @@ export const IMMOSHARE = {
     },
     {
       id: "taunusstrasse-2",
+      /** Name für die Zeile "Ausgangspunkt" in der Anfrage-Mail. */
+      name: "Taunusstraße 2",
       projectUrl: "https://immoshare-frankfurt.com/taunusstrasse-2",
       embedUrl: "https://immoshare-frankfurt.com/taunusstrasse-2?einbetten=1",
       image: "/immoshare/taunusstrasse-2.webp",

@@ -820,6 +820,40 @@ export interface Translations {
     successDesc: string;
     fallbackLink: string;
   };
+  projectInquiry: {
+    section: { eyebrow: string; heading: string; text: string; button: string; note: string };
+    bar: { ariaLabel: string; question: string; button: string; closeAria: string };
+    modal: {
+      closeAria: string;
+      title: string;
+      requiredNote: string;
+      intentLabel: string;
+      intentOptions: { neubau: string; umbau: string; offen: string };
+      supportLabel: string;
+      supportHint: string;
+      supportOptions: { idee: string; recht: string; planung: string; expose: string; alles: string };
+      optional: string;
+      nameLabel: string;
+      phoneLabel: string;
+      phonePlaceholder: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      messageLabel: string;
+      messageCounter: string;
+      phoneRequired: string;
+      emailRequired: string;
+      privacyBefore: string;
+      privacyLink: string;
+      privacyAfter: string;
+      newTab: string;
+      submit: string;
+      sending: string;
+      success: string;
+      closeButton: string;
+      errorBefore: string;
+      errorAfter: string;
+    };
+  };
   legalShared: {
     modalBadge: string;
     closeAria: string;
@@ -864,6 +898,7 @@ export interface Translations {
     privacy2Heading: string;
     privacy3Heading: string;
     privacy3Text: string;
+    privacy3InquiryText: string;
     privacy4Heading: string;
     privacy4Text: string;
     privacy5Heading: string;
@@ -2094,6 +2129,57 @@ export const content: Record<Language, Translations> = {
       successDesc: "Ihre 12-seitige Shams Consult Portfolio-Broschüre wird heruntergeladen.",
       fallbackLink: "Hier klicken, falls der Download nicht startete ↗",
     },
+    projectInquiry: {
+      section: {
+        eyebrow: "Bauen trotz höherer Zinsen",
+        heading: "Möchten Sie bauen, umbauen oder neu bauen?",
+        text: "Viele Bauträger stoppen gerade ihre Projekte. Wir planen weiter, zurzeit zwei eigene Wohnprojekte in Rödermark. Gute Planung, nachhaltiges Bauen mit dem Qualitätssiegel Nachhaltiges Gebäude (QNG) und passende Förderkredite können helfen, dass sich ein Projekt trotz höherer Zinsen rechnet. Wir begleiten Sie von der ersten Idee über Planungsrecht und Baugenehmigung bis zur Fertigstellung und zum 3D-Exposé für die Vermarktung.",
+        button: "Ja, ich habe Interesse",
+        note: "Planungsstand der gezeigten Projekte, Änderungen vorbehalten. Förderung hängt vom Einzelfall ab.",
+      },
+      bar: {
+        ariaLabel: "Projekt anfragen",
+        question: "Möchten Sie bauen oder umbauen?",
+        button: "Ja, Projekt anfragen",
+        closeAria: "Hinweis schließen",
+      },
+      modal: {
+        closeAria: "Formular schließen",
+        title: "Erzählen Sie uns kurz von Ihrem Projekt",
+        requiredNote: "Felder mit * sind Pflichtfelder. Alles andere können Sie frei lassen.",
+        intentLabel: "Was haben Sie vor?",
+        intentOptions: { neubau: "Neu bauen", umbau: "Umbauen oder sanieren", offen: "Noch offen" },
+        supportLabel: "Wobei brauchen Sie Unterstützung?",
+        supportHint: "Mehrere Antworten möglich",
+        supportOptions: {
+          idee: "Erste Idee und Machbarkeit",
+          recht: "Planungsrecht und Baugenehmigung",
+          planung: "Planung und Bauleitung",
+          expose: "3D-Exposé und Vermarktung",
+          alles: "Alles aus einer Hand",
+        },
+        optional: "(freiwillig)",
+        nameLabel: "Name",
+        phoneLabel: "Telefonnummer *",
+        phonePlaceholder: "z. B. 0176 12345678",
+        emailLabel: "E-Mail-Adresse *",
+        emailPlaceholder: "ihre.adresse@unternehmen.de",
+        messageLabel: "Nachricht",
+        messageCounter: "Zeichen",
+        phoneRequired: "Bitte geben Sie Ihre Telefonnummer an, damit wir Sie erreichen können.",
+        emailRequired: "Bitte geben Sie Ihre E-Mail-Adresse an.",
+        privacyBefore: "Wir nutzen Ihre Angaben nur, um Ihre Anfrage zu beantworten. Mehr dazu in der ",
+        privacyLink: "Datenschutzerklärung",
+        privacyAfter: ".",
+        newTab: "(öffnet in neuem Tab)",
+        submit: "Anfrage senden",
+        sending: "Wird gesendet ...",
+        success: "Vielen Dank, Ihre Anfrage ist bei uns angekommen. Wir melden uns bei Ihnen.",
+        closeButton: "Schließen",
+        errorBefore: "Das Senden hat leider nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie an ",
+        errorAfter: ".",
+      },
+    },
     legalShared: {
       modalBadge: "Rechtliche Hinweise & Transparenz",
       closeAria: "Schließen",
@@ -2138,6 +2224,7 @@ export const content: Record<Language, Translations> = {
       privacy2Heading: "2. Verantwortliche Stelle",
       privacy3Heading: "3. Datenerfassung & Kontaktanfragen",
       privacy3Text: "Wenn Sie uns per E-Mail, WhatsApp oder über unsere Microsoft 365 Terminbuchung kontaktieren, werden Ihre Angaben (Name, E-Mail-Adresse, Telefonnummer, Vorhabendetails) zur Bearbeitung der Anfrage und für etwaige Folgefragen verarbeitet. Wir geben diese Daten niemals ohne Ihre ausdrückliche Einwilligung weiter.",
+      privacy3InquiryText: "Anfrageformular: Wenn Sie uns über das Formular schreiben, verarbeiten wir Telefonnummer und E-Mail-Adresse sowie Ihre freiwilligen Angaben (Name, Vorhaben, Nachricht), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, bei allgemeinen Anfragen Art. 6 Abs. 1 lit. f DSGVO. Die Angaben werden über den Maildienst unseres technischen Dienstleisters Nordible Technologies an uns übermittelt. Wir löschen sie, sobald sie für Ihre Anfrage nicht mehr gebraucht werden und keine gesetzlichen Aufbewahrungspflichten bestehen.",
       privacy4Heading: "4. Hosting & Server-Log-Dateien",
       privacy4Text: "Diese Website wird als performante Webpräsenz bei IONOS SE (Elgendorfer Str. 57, 56410 Montabaur) gehostet. Beim Aufruf der Seiten werden durch den Webserver technisch notwendige Server-Log-Files (Browsertyp, Betriebssystem, Referrer URL, Hostname, Uhrzeit, IP-Adresse) erhoben, um die Betriebssicherheit zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).",
       privacy5Heading: "5. Cookies & Einwilligungsmanagement",
@@ -3448,6 +3535,57 @@ export const content: Record<Language, Translations> = {
       successDesc: "Your 12-page Shams Consult architectural monograph is downloading.",
       fallbackLink: "Click here if download didn't start automatically ↗",
     },
+    projectInquiry: {
+      section: {
+        eyebrow: "Building despite higher interest rates",
+        heading: "Would you like to build, convert or rebuild?",
+        text: "Many developers are putting their projects on hold right now. We keep planning, currently two residential projects of our own in Rödermark. Good design, sustainable construction with the Quality Seal for Sustainable Buildings (QNG) and suitable subsidised loans can help a project pay off despite higher interest rates. We support you from the first idea through planning law and the building permit to completion and the 3D exposé for marketing.",
+        button: "Yes, I am interested",
+        note: "Design stage of the projects shown, subject to change. Funding depends on the individual case.",
+      },
+      bar: {
+        ariaLabel: "Enquire about a project",
+        question: "Would you like to build or convert?",
+        button: "Yes, enquire now",
+        closeAria: "Close this note",
+      },
+      modal: {
+        closeAria: "Close form",
+        title: "Tell us briefly about your project",
+        requiredNote: "Fields marked with * are required. You can leave everything else empty.",
+        intentLabel: "What are you planning?",
+        intentOptions: { neubau: "New build", umbau: "Conversion or refurbishment", offen: "Not decided yet" },
+        supportLabel: "What do you need support with?",
+        supportHint: "You can choose several",
+        supportOptions: {
+          idee: "First idea and feasibility",
+          recht: "Planning law and building permit",
+          planung: "Design and site management",
+          expose: "3D exposé and marketing",
+          alles: "Everything from one source",
+        },
+        optional: "(optional)",
+        nameLabel: "Name",
+        phoneLabel: "Phone number *",
+        phonePlaceholder: "e.g. +49 176 12345678",
+        emailLabel: "Email address *",
+        emailPlaceholder: "your.name@company.com",
+        messageLabel: "Message",
+        messageCounter: "characters",
+        phoneRequired: "Please enter your phone number so that we can reach you.",
+        emailRequired: "Please enter your email address.",
+        privacyBefore: "We use your details only to answer your enquiry. Read more in our ",
+        privacyLink: "privacy policy",
+        privacyAfter: ".",
+        newTab: "(opens in a new tab)",
+        submit: "Send enquiry",
+        sending: "Sending ...",
+        success: "Thank you, your enquiry has reached us. We will get back to you.",
+        closeButton: "Close",
+        errorBefore: "Sorry, sending did not work. Please try again or write to ",
+        errorAfter: ".",
+      },
+    },
     legalShared: {
       modalBadge: "Legal Notice & Transparency",
       closeAria: "Close",
@@ -3492,6 +3630,7 @@ export const content: Record<Language, Translations> = {
       privacy2Heading: "2. Data Controller",
       privacy3Heading: "3. Data Collection & Direct Inquiries",
       privacy3Text: "When you contact us by email, WhatsApp, or via our Microsoft 365 calendar scheduling platform, your submitted information (name, email address, phone number, project details) is processed solely for scheduling and answering your inquiry. We never share your data with third parties without your explicit consent.",
+      privacy3InquiryText: "Enquiry form: When you write to us using the form, we process your phone number and email address as well as the details you give voluntarily (name, project, message) in order to answer your enquiry. The legal basis is Art. 6 para. 1 lit. b GDPR, and for general enquiries Art. 6 para. 1 lit. f GDPR. The details are sent to us through the mail service of our technical service provider Nordible Technologies. We delete them as soon as they are no longer needed for your enquiry and no statutory retention duties apply.",
       privacy4Heading: "4. Hosting & Server Log Files",
       privacy4Text: "This website is hosted by IONOS SE (Elgendorfer Str. 57, 56410 Montabaur, Germany). When visiting our pages, the web server automatically collects technically necessary server log files (browser type, operating system, referrer URL, hostname, time of request, IP address) to guarantee operational security (Art. 6 para. 1 lit. f GDPR).",
       privacy5Heading: "5. Cookies & Consent Management",

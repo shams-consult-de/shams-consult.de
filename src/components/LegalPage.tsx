@@ -153,6 +153,7 @@ export function LegalPage({ type, language = "de", onNavigateHome }: LegalPagePr
                   {lt.privacy3Heading}
                 </h2>
                 <p>{lt.privacy3Text}</p>
+                <p>{lt.privacy3InquiryText}</p>
               </section>
 
               <section className="space-y-2 border-t border-white/5 pt-6">

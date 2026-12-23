@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { CONTACT, getWhatsappHref } from "../lib/contact";
+import { getWhatsappHref } from "../lib/contact";
 import { IMMOSHARE } from "../lib/immoshare";
-import { Language } from "../lib/i18n";
+import { content, Language } from "../lib/i18n";
+import { INQUIRY_SECTION_ID, MODEL_STARTED_EVENT, openInquiryModal } from "../lib/inquiry";
 import { Icon } from "./icon";
 import { SectionAnchorLink } from "./SectionAnchorLink";
 import { ShareButtons } from "./ShareButtons";
@@ -53,7 +54,10 @@ function ProjectBlock({ language, project }: ProjectBlockProps) {
           ) : (
             <button
               type="button"
-              onClick={() => setActive(true)}
+              onClick={() => {
+                setActive(true);
+                window.dispatchEvent(new Event(MODEL_STARTED_EVENT));
+              }}
               className="group relative block h-full w-full cursor-pointer text-left"
             >
               <img
@@ -85,13 +89,14 @@ function ProjectBlock({ language, project }: ProjectBlockProps) {
           >
             {t.open} <span aria-hidden="true">↗</span>
           </a>
-          <a
-            href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(t.mailSubject)}`}
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold transition-colors hover:border-[#DC2626] hover:text-[#DC2626]"
+          <button
+            type="button"
+            onClick={() => openInquiryModal(project.name)}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold transition-colors hover:border-[#DC2626] hover:text-[#DC2626]"
           >
             <Icon name="envelope" />
             {t.mail}
-          </a>
+          </button>
           <a
             href={getWhatsappHref(t.whatsappText)}
             target="_blank"
@@ -112,12 +117,51 @@ function ProjectBlock({ language, project }: ProjectBlockProps) {
   );
 }
 
+/** Aufruf an Bauträger und Projektentwickler, direkt nach den beiden Projekten. */
+function InquirySection({ language }: { language: Language }) {
+  const t = content[language].projectInquiry.section;
+
+  return (
+    <section
+      id={INQUIRY_SECTION_ID}
+      aria-labelledby={`${INQUIRY_SECTION_ID}-heading`}
+      className="scroll-mt-24 bg-zinc-950 py-20 text-white sm:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl space-y-5">
+          <p className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-950/40 px-3 py-1.5 font-mono text-xs font-medium text-red-300">
+            <Icon name="chart-line" className="text-red-400" />
+            <span>{t.eyebrow}</span>
+          </p>
+          <h2
+            id={`${INQUIRY_SECTION_ID}-heading`}
+            className="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl lg:text-4xl"
+          >
+            {t.heading}
+          </h2>
+          <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">{t.text}</p>
+          <button
+            type="button"
+            onClick={() => openInquiryModal()}
+            className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl bg-[#DC2626] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-red-950/40 transition-colors hover:bg-[#B91C1C] active:scale-[0.98]"
+          >
+            <Icon name="paper-plane" />
+            {t.button}
+          </button>
+          <p className="text-xs text-zinc-400">{t.note}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function CurrentProjectSection({ language = "de" }: { language?: Language }) {
   return (
     <>
       {IMMOSHARE.projects.map((project) => (
         <ProjectBlock key={project.id} language={language} project={project} />
       ))}
+      <InquirySection language={language} />
     </>
   );
 }

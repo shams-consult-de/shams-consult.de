@@ -164,6 +164,9 @@ export function LegalModal({ type, language = "de", onClose }: LegalModalProps) 
                 <p>
                   {lt.privacy3Text}
                 </p>
+                <p className="mt-2">
+                  {lt.privacy3InquiryText}
+                </p>
               </div>
 
               <div>

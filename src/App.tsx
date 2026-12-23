@@ -38,6 +38,8 @@ import { ShareBar } from "./components/ShareBar";
 import { Footer } from "./components/Footer";
 import { LegalModal, LegalModalType } from "./components/LegalModal";
 import { LeadMagnetModal } from "./components/LeadMagnetModal";
+import { ProjectInquiryModal } from "./components/ProjectInquiryModal";
+import { InquiryFloatingBar } from "./components/InquiryFloatingBar";
 import { LegalPage, LegalPageType } from "./components/LegalPage";
 import { NotFoundPage } from "./components/NotFoundPage";
 import { CookieBanner } from "./components/CookieBanner";
@@ -1378,6 +1380,7 @@ export function App() {
             <div id="current-project" className="scroll-mt-24">
               <CurrentProjectSection language={language} />
             </div>
+            <InquiryFloatingBar language={language} />
 
             {/* 1b. Architecture & Planning Law Video Guide */}
             <div id="video-guide" className="scroll-mt-24">
@@ -1502,6 +1505,7 @@ export function App() {
       {/* 9. Frictionless Legal Modals & Brochure Lead Magnet */}
       <LegalModal type={legalModal} language={language} onClose={() => setLegalModal(null)} />
       <LeadMagnetModal language={language} />
+      <ProjectInquiryModal language={language} />
 
       {/* 10. Science-Backed Mobile Sticky Quick-Action Bar (Thumb Zone) */}
       {!isVCardPage && (

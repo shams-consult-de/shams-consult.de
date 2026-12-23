@@ -67,3 +67,101 @@ export async function sendLeadNotification(
     return { success: false, error: "Network error during lead dispatch" };
   }
 }
+
+export interface ProjectInquiryPayload {
+  email: string;
+  phone: string;
+  /** Vorhaben in Klartext, z. B. "Neu bauen". */
+  intent?: string;
+  /** Gewünschte Unterstützung in Klartext. */
+  support?: string[];
+  name?: string;
+  message?: string;
+  /** Projekt, von dem aus angefragt wurde, z. B. "Dieburger Straße 70". */
+  origin?: string;
+  honeypot?: string;
+}
+
+const NOT_SPECIFIED = "Nicht angegeben";
+const INQUIRY_TIMEOUT_MS = 20000;
+
+/** Kampagnen-Parameter aus der aufgerufenen Adresse, falls vorhanden. */
+function readUtmLines(): string[] {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    return ["utm_source", "utm_campaign"]
+      .map((key) => {
+        const value = params.get(key)?.trim().slice(0, 100);
+        return value ? `${key}: ${value}` : "";
+      })
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Projektanfrage von der Homepage. Nutzt denselben Endpunkt und dieselbe Client-ID wie die Broschüre.
+ * Meldet nur dann Erfolg, wenn der Maildienst den Versand bestätigt hat.
+ */
+export async function sendProjectInquiry(
+  payload: ProjectInquiryPayload
+): Promise<LeadCaptureResponse> {
+  const mailApiUrl = envConfig.mailApiUrl;
+  const clientId = envConfig.mailClientId;
+
+  const intent = payload.intent?.trim() || NOT_SPECIFIED;
+  const name = payload.name?.trim() || NOT_SPECIFIED;
+  const phone = payload.phone.trim();
+  const email = payload.email.trim();
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), INQUIRY_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(mailApiUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-client-id": clientId,
+      },
+      signal: controller.signal,
+      body: JSON.stringify({
+        clientId,
+        fullName: payload.name?.trim() || "Projektanfrage (Website)",
+        email,
+        phone,
+        brochureDownload: false,
+        projectType: `Projektanfrage Homepage: ${intent}`,
+        description: [
+          "Neue Projektanfrage über die Homepage",
+          `Vorhaben: ${intent}`,
+          `Unterstützung: ${payload.support?.length ? payload.support.join(", ") : NOT_SPECIFIED}`,
+          `Name: ${name}`,
+          `Telefon: ${phone}`,
+          `E-Mail: ${email}`,
+          `Nachricht: ${payload.message?.trim() || NOT_SPECIFIED}`,
+          payload.origin ? `Ausgangspunkt: ${payload.origin}` : "",
+          ...readUtmLines(),
+        ]
+          .filter(Boolean)
+          .join("\n"),
+        website_url: payload.honeypot || undefined,
+        honeypot: payload.honeypot || undefined,
+      }),
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || data?.success === false) {
+      console.warn("Project inquiry dispatch failed with status", response.status);
+      return { success: false, error: data?.error || "Inquiry dispatch failed" };
+    }
+
+    return { success: true, message: "Inquiry sent successfully" };
+  } catch {
+    console.warn("Project inquiry dispatch error");
+    return { success: false, error: "Network error during inquiry dispatch" };
+  } finally {
+    clearTimeout(timeout);
+  }
+}

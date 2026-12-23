@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback } from "react";
 import { Icon } from "./icon";
 import { sendLeadNotification } from "../services/emailService";
 import { content, Language } from "../lib/i18n";
+import { isValidEmail, isValidPhone } from "../lib/validation";
+import { isInquiryModalOpen, urlTargetsInquiryArea } from "../lib/inquiry";
 
 interface LeadMagnetModalProps {
   language?: Language;
@@ -58,8 +60,11 @@ export function LeadMagnetModal({
   // Timed reveal after 12 seconds for first-time visitors (if uncontrolled)
   useEffect(() => {
     if (isControlled) return;
+    // Nicht über dem Anfrageformular einblenden und nicht bei gezieltem Aufruf der Projekte oder der Anfrage
+    if (urlTargetsInquiryArea()) return;
 
     const timer = setTimeout(() => {
+      if (isInquiryModalOpen()) return;
       try {
         const modalShown = localStorage.getItem("shams_brochure_modal_shown");
         if (!modalShown) {
@@ -118,37 +123,6 @@ export function LeadMagnetModal({
     document.body.removeChild(link);
   };
 
-  const validateEmail = (val: string) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    return emailRegex.test(val.trim());
-  };
-
-  const validatePhone = (val: string) => {
-    const trimmed = val.trim();
-    if (!trimmed) return true; // Optional field: passes if blank
-
-    // Allowed characters: leading '+' or '00', digits, spaces, hyphens, slashes, parentheses, dots
-    const allowedCharsRegex = /^(\+|00)?[0-9\s/().-]+$/;
-    if (!allowedCharsRegex.test(trimmed)) {
-      return false;
-    }
-
-    // Extract raw digits
-    const digitsOnly = trimmed.replace(/\D/g, "");
-
-    // Must be between 6 digits (shortest valid landline) and 15 digits (ITU-T E.164 max)
-    if (digitsOnly.length < 6 || digitsOnly.length > 15) {
-      return false;
-    }
-
-    // Reject obvious dummy inputs (all identical digits like 0000000 or 1111111)
-    if (/^(\d)\1+$/.test(digitsOnly)) {
-      return false;
-    }
-
-    return true;
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage("");
@@ -158,12 +132,12 @@ export function LeadMagnetModal({
     const lm = content[language].leadMagnetModal;
     let hasError = false;
 
-    if (!email.trim() || !validateEmail(email)) {
+    if (!email.trim() || !isValidEmail(email)) {
       setEmailError(lm.invalidEmail);
       hasError = true;
     }
 
-    if (phone.trim() && !validatePhone(phone)) {
+    if (phone.trim() && !isValidPhone(phone)) {
       setPhoneError(lm.invalidPhone);
       hasError = true;
     }

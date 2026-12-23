@@ -22,6 +22,7 @@ export function MobileStickyActionBar({
 
   return (
     <aside
+      id="mobile-sticky-action-bar"
       aria-label="Schnellkontakt und Zielgruppen"
       className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-zinc-950/95 backdrop-blur-xl border-t border-white/10 shadow-2xl px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] transition-transform duration-300"
     >
