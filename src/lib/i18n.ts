@@ -1,4 +1,4 @@
-import { IMMOSHARE } from "./immoshare";
+import { IMMOSHARE } from "./immoshare.ts";
 
 const currentProjectNames = IMMOSHARE.projects.map((project) => project.name);
 
